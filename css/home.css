@@ -1,0 +1,168 @@
+/* Pliette homepage. Page-level layout only (hm- prefix); components come from pliette.css.
+   Layout: a sticky bar, a typographic hero on a creased sheet, then ruled sections that alternate
+   between the linen ground and two full-width bands (burgundy for One of a kind and Newsletter). */
+
+.hm-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky); background: var(--color-bg); }
+.hm-section { padding-block: var(--space-8); }
+@media (min-width: 768px) { .hm-section { padding-block: var(--space-9); } }
+.hm-head { display: grid; gap: var(--space-4); margin-block-end: var(--space-6); }
+.hm-head__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); }
+.hm-head__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; color: var(--color-brand); margin: 0; text-wrap: balance; }
+.hm-head__text { margin: 0; max-width: 56ch; color: var(--color-text-muted); }
+.hm-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-weight: 600; font-size: 0.9375rem; color: var(--color-brand); text-decoration: none; }
+.hm-link .pl-icon { width: 20px; height: 20px; transition: transform var(--t-hover) var(--ease-out); }
+[dir="rtl"] .hm-link .pl-icon { transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) { .hm-link:hover { color: var(--color-accent); } .hm-link:hover .pl-icon { transform: translateX(4px); } }
+
+/* crease rule that draws once when its section first comes into view */
+.hm-rule { height: 1px; background: var(--color-brand); clip-path: inset(0); transition: clip-path var(--t-reveal) var(--ease-out); }
+.hm-rule.is-waiting { clip-path: inset(0 100% 0 0); transition: none; }
+[dir="rtl"] .hm-rule.is-waiting { clip-path: inset(0 0 0 100%); }
+
+/* image slot waiting for a real photograph */
+.hm-ph { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: var(--space-3); background-color: var(--color-surface); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%, 100% 1px; background-position: 33.33% 0, 66.66% 0, 0 50%; background-repeat: no-repeat; font: 400 var(--text-data)/1.5 var(--font-data); color: var(--color-text-muted); }
+
+
+/* facts row under the hero */
+.hm-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block-end: var(--border); }
+.hm-facts li { display: grid; gap: 2px; padding: var(--space-5) var(--space-4); border-inline-start: var(--border); border-block-start: var(--border); }
+.hm-facts li:nth-child(odd) { border-inline-start: 0; }
+.hm-facts li:nth-child(-n+2) { border-block-start: 0; }
+.hm-facts b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; color: var(--color-brand); }
+.hm-facts span { font-size: var(--text-small); color: var(--color-text-muted); }
+@media (min-width: 900px) { .hm-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hm-facts li { border-block-start: 0; border-inline-start: var(--border); } .hm-facts li:nth-child(odd) { border-inline-start: var(--border); } .hm-facts li:first-child { border-inline-start: 0; } }
+
+/* ───────── 03 Categories: an index, not a grid of tiles ───────── */
+.hm-cats { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-cats { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .hm-cats__intro { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 120px); align-self: start; } }
+.hm-cats__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-cats__list { margin: 0; padding: 0; list-style: none; border-block-start: var(--border-strong); }
+.hm-cat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-5) var(--space-3); border-block-end: var(--border); color: inherit; text-decoration: none; transition: background-color var(--t-hover) ease; }
+.hm-cat__name { font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1; color: var(--color-brand); }
+.hm-cat__desc { grid-column: 1; font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-cat__end { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: var(--space-4); color: var(--color-brand); }
+.hm-cat__end .pl-icon { transition: transform var(--t-hover) var(--ease-out); }
+[dir="rtl"] .hm-cat__end .pl-icon { transform: scaleX(-1); }
+.hm-cat::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 28px; height: 28px; background: var(--color-accent); clip-path: polygon(100% 0, 100% 0, 100% 0); transition: clip-path var(--t-hover) var(--ease-out); }
+.hm-cat:focus-visible { outline-offset: -2px; }
+.hm-cat:focus-visible::after { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+@media (hover: hover) and (pointer: fine) {
+  .hm-cat:hover { background: var(--color-surface); }
+  .hm-cat:hover::after { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .hm-cat:hover .hm-cat__end .pl-icon { transform: translateX(4px); }
+}
+
+/* ───────── 04 Edits: typographic covers on brand patterns ───────── */
+.hm-edits { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 300px); gap: var(--grid-gap); overflow-x: auto; scroll-snap-type: x proximity; padding-block-end: var(--space-3); margin: 0; padding-inline: 0; list-style: none; }
+.hm-edits > li { scroll-snap-align: start; min-width: 0; }
+@media (min-width: 1100px) { .hm-edits { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+.hm-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-4); }
+.hm-cover__word { font-family: var(--font-display); font-style: italic; font-size: clamp(2.25rem, 3.2vw, 3rem); line-height: 0.95; }
+.hm-cover__kind { font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; }
+/* every edit cover is the same crease grid (the fold pattern, one at a time); only the ground changes */
+.hm-cover { --crease: rgb(92 20 38 / 0.16); background-image: linear-gradient(var(--crease), var(--crease)), linear-gradient(var(--crease), var(--crease)), linear-gradient(var(--crease), var(--crease)); background-size: 1px 100%, 1px 100%, 100% 1px; background-position: 33.33% 0, 66.66% 0, 0 50%; background-repeat: no-repeat; }
+.hm-cover--soft { background-color: var(--pl-blush); color: var(--pl-burgundy); }
+.hm-cover--summer { background-color: var(--pl-sheet); color: var(--pl-burgundy); }
+.hm-cover--lounge { background-color: var(--pl-linen); color: var(--pl-burgundy); border: var(--border); }
+.hm-cover--signature { background-color: var(--pl-burgundy); color: var(--pl-sheet); --crease: rgb(233 196 192 / 0.22); }
+.hm-cover--gift { background-color: var(--pl-deep); color: var(--pl-sheet); --crease: rgb(233 196 192 / 0.22); }
+.hm-cover--signature .hm-cover__kind, .hm-cover--gift .hm-cover__kind { color: var(--pl-blush); }
+
+/* ───────── 05 One of a kind ───────── */
+.hm-one { background: var(--color-brand); color: var(--color-on-brand); }
+.hm-one__in { display: grid; gap: var(--space-7) var(--grid-gap); grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 900px) { .hm-one__in { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.hm-one__num { font-family: var(--font-display); font-size: clamp(6rem, 22vw, 15rem); line-height: 0.82; margin: 0; color: var(--color-on-brand); }
+.hm-one__num i { color: var(--color-accent-soft); }
+.hm-one__copy { display: grid; gap: var(--space-4); justify-items: start; }
+.hm-one__copy .pl-h1 { color: var(--color-on-brand); }
+.hm-one__copy .pl-data { color: var(--color-accent-soft); }
+.hm-one__rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; width: 100%; border-block-start: 1px solid rgb(233 196 192 / 0.4); }
+.hm-one__rules li { display: flex; gap: var(--space-3); align-items: baseline; padding-block: var(--space-3); border-block-end: 1px solid rgb(233 196 192 / 0.4); }
+.hm-one__rules .pl-seal { background: var(--color-accent-soft); flex: none; }
+
+/* ───────── choice chips built on real radio inputs (06 and 07) ───────── */
+.hm-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hm-opt { position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); min-width: var(--tap-min); justify-content: center; padding: 0 16px; font-weight: 500; font-size: 0.9375rem; color: var(--color-brand); border: var(--border); background: var(--color-surface); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.hm-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hm-opt:has(input:checked) { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+.hm-opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .hm-opt:hover { border-color: var(--color-brand); } }
+.hm-fs { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--space-3); }
+.hm-fs legend { padding: 0; margin-block-end: var(--space-3); font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--leading-heading); color: var(--color-brand); }
+.hm-fs .pl-help { max-width: 52ch; }
+
+/* ───────── 06 Discover your style ───────── */
+.hm-quiz { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-quiz { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.hm-quiz__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-quiz__panel { display: grid; gap: var(--space-5); padding: var(--space-5); background: var(--color-surface); border: var(--border-strong); min-height: 320px; align-content: space-between; }
+.hm-quiz__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.hm-quiz__dots { display: flex; gap: 6px; }
+.hm-quiz__dots i { width: 28px; height: 3px; background: var(--color-line); }
+.hm-quiz__dots i.is-on { background: var(--color-brand); }
+.hm-quiz__nav { display: flex; justify-content: space-between; gap: var(--space-3); }
+.hm-result { display: grid; gap: var(--space-3); }
+.hm-result dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--space-4); margin: 0; font-size: 0.9375rem; }
+.hm-result dt { font: 400 var(--text-data)/1.9 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.hm-result dd { margin: 0; font-weight: 500; }
+
+/* ───────── 07 Gift finder ───────── */
+.hm-gift { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); padding: var(--space-5); border: var(--border-strong); position: relative; }
+.hm-gift::after { content: ""; position: absolute; inset-block-start: -1px; inset-inline-end: -1px; width: 44px; height: 44px; background: var(--color-accent); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .hm-gift::after { clip-path: polygon(0 0, 100% 0, 0 100%); }
+@media (min-width: 900px) { .hm-gift { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding: var(--space-7); } }
+.hm-gift__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-gift__form { display: grid; gap: var(--space-6); }
+.hm-gift__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); border-block-start: var(--border); padding-block-start: var(--space-5); }
+.hm-note { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); border: var(--border); font-size: var(--text-small); }
+
+/* ───────── 08 Story ───────── */
+.hm-story__list { margin: 0; padding: 0; list-style: none; width: 100%; border-block-start: var(--border); }
+.hm-story__list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-block-end: var(--border); }
+.hm-story__list .pl-icon { color: var(--color-brand); }
+.hm-story__list b { display: block; font-weight: 600; }
+.hm-story__list span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-frame { position: relative; }
+
+/* ───────── 09 Trust ───────── */
+.hm-trust { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-trust { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.hm-grades { margin: 0; padding: 0; list-style: none; border-block-start: var(--border-strong); }
+.hm-grades li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-block: var(--space-4); border-block-end: var(--border); }
+.hm-grades b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--color-brand); }
+.hm-grades span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-proofs { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.hm-proofs li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); background: var(--color-surface); }
+.hm-proofs .pl-icon { color: var(--color-brand); }
+.hm-proofs b { font-weight: 600; }
+.hm-proofs span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-tbc { font: 400 var(--text-data)/1.6 var(--font-data); color: var(--color-error); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-rule.is-waiting { clip-path: inset(0); }
+  .hm-link .pl-icon, .hm-cat__end .pl-icon { transition: none; }
+}
+
+/* ── page shell and section variants (replace the inline styles of the design phase) ── */
+:root { color-scheme: light; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--pl-burgundy); }
+#top:focus { outline: none; }
+.hm-section--tight { padding-block-start: 0; }
+@media (min-width: 768px) { .hm-section--tight { padding-block-start: 0; } }
+.hm-rule--full { width: 100%; }
+.hm-grades .pl-badge { justify-self: start; }
+.pl-card__corner--soft { background: var(--color-accent-soft); }
+.pl-footer__brand .pl-small { max-width: 32ch; }
+.hm-nl { padding-block-end: var(--space-8); }
+
+/* ── finder results: the matching pieces, shown in place ── */
+.hm-matches { display: grid; gap: var(--space-3); }
+.hm-matches__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.hm-matches__list > li { min-width: 0; }
+.hm-matches .pl-text { margin: 0; }
+
+/* focus ring on burgundy and deep grounds: blush, because rose there is under 3:1 */
+.hm-one, .pl-newsletter, .pl-menu, .hm-top.is-dark { --color-focus: var(--pl-blush); }
+/* a category with nothing in it yet steps back */
+.hm-cat.is-empty .hm-cat__name { color: var(--color-text-muted); }

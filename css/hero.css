@@ -1,0 +1,151 @@
+/* The Discovery Room: cinematic homepage hero (dr- prefix).
+   Every colour is a brand token or a mix of two brand tokens. No new palette.
+   The resting state below is the finished scene: it is what shows with no JavaScript,
+   with reduced motion, and on every visit after the first. The intro only animates into it. */
+
+.dr {
+  --dr-wall: color-mix(in srgb, var(--pl-burgundy) 62%, var(--pl-deep));
+  --dr-shade: color-mix(in srgb, var(--pl-burgundy) 28%, var(--pl-deep));
+  --dr-glow: rgb(233 196 192 / 0.2);
+  --dr-edge: rgb(233 196 192 / 0.5);
+  position: relative;
+  min-height: max(620px, min(calc(100svh - var(--top-h, 97px)), 900px));
+  display: grid; overflow: hidden; isolation: isolate;
+  background: var(--pl-deep); color: var(--pl-sheet);
+}
+
+/* the room stays put while the page slides over it; the wrapper is the sticky element */
+.dr-root { position: sticky; top: var(--top-h, 97px); z-index: 0; }
+
+/* first visit, before the script arrives: hold the room in darkness so the intro has somewhere to start */
+.dr-pending .dr__scene, .dr-pending .dr__in { visibility: hidden; }
+
+/* ── scene: wall, niches, floor ── */
+.dr__scene { position: absolute; inset: -4%; z-index: -1; }
+.dr__room { position: absolute; inset: 0; background: linear-gradient(180deg, var(--pl-deep) 0%, var(--dr-wall) 46%, var(--dr-shade) 74%); }
+.dr__niche { position: absolute; inset-block: 13% 26%; width: 22%; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, var(--pl-deep), var(--dr-shade)); box-shadow: inset 14px 0 28px -14px rgb(0 0 0 / 0.55), inset -1px 0 0 rgb(233 196 192 / 0.1); }
+.dr__niche:nth-child(1) { inset-inline-start: 8%; }
+.dr__niche:nth-child(2) { inset-inline-start: 36%; }
+.dr__niche:nth-child(3) { inset-inline-start: 64%; }
+.dr__floor { position: absolute; inset: 74% 0 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--pl-burgundy) 50%, var(--pl-deep)), var(--pl-deep) 85%); border-block-start: 1px solid rgb(233 196 192 / 0.16); }
+/* room photograph: graded to the brand ramp (deep, burgundy, rose) in build/process-hero-images.py.
+   Its floor line sits at 72.5% of its height, which is where the case stands. */
+.dr__plate { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* ── display case ── */
+.dr__case-wrap { isolation: isolate; position: absolute; inset-block-end: 13%; inset-inline-end: 17%; width: clamp(200px, 22vw, 300px); }
+.dr__light { position: absolute; inset-block-end: 46px; inset-inline-start: -35%; width: 170%; height: 1100px; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, transparent 0%, var(--dr-glow) 62%, rgb(233 196 192 / 0.06) 100%); mix-blend-mode: screen; pointer-events: none; }
+.dr__pool { position: absolute; inset-block-end: -34px; inset-inline-start: -55%; width: 210%; height: 110px; background: radial-gradient(closest-side, rgb(233 196 192 / 0.26), transparent); pointer-events: none; }
+.dr__glass { position: relative; aspect-ratio: 3 / 4.1; border: 1px solid var(--dr-edge); background: linear-gradient(104deg, rgb(251 248 244 / 0.12) 0 11%, transparent 11% 58%, rgb(251 248 244 / 0.06) 58% 66%, transparent 66%); }
+.dr__glass::before { content: ""; position: absolute; inset-inline: -1px; inset-block-end: 100%; height: 16px; transform-origin: bottom; transform: skewX(-50deg); border: 1px solid var(--dr-edge); border-block-end: 0; background: rgb(251 248 244 / 0.06); }
+.dr__glass::after { content: ""; position: absolute; inset-block: -1px; left: 100%; width: 19px; transform-origin: left; transform: skewY(-40deg); border: 1px solid var(--dr-edge); border-inline-start: 0; background: rgb(251 248 244 / 0.04); }
+/* The piece is a cut-out with its own alpha, so the room shows through the glass around it.
+   The stage carries a blush haze behind it, so a dark or red piece still separates from the wall. */
+.dr__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; perspective: 900px; background: radial-gradient(62% 50% at 50% 50%, rgb(233 196 192 / 0.36), transparent); }
+/* Two real photographs, front and back. At rest one shows. Without the script, or with reduced motion,
+   they cross-fade; with it, hero.js turns them and sets transform and opacity itself (.is-3d). */
+.dr__piece { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: opacity var(--t-ui) ease; -webkit-user-drag: none; user-select: none; }
+.dr__piece--back { opacity: 0; }
+.dr.is-back .dr__piece--front { opacity: 0; }
+.dr.is-back .dr__piece--back { opacity: 1; }
+.dr__stage.is-3d .dr__piece { transition: none; }
+.dr__sweep { position: absolute; inset: -10% -40%; background: linear-gradient(104deg, transparent 40%, rgb(251 248 244 / 0.2) 50%, transparent 60%); opacity: 0; pointer-events: none; }
+.dr.is-live .dr__glass.can-turn { cursor: grab; touch-action: pan-y; }
+.dr.is-live .dr__glass.is-dragging { cursor: grabbing; }
+/* the turn control is lettered on the plinth */
+.dr__flip { position: absolute; inset-block-end: 0; inset-inline: -10px; height: 46px; z-index: 2; display: flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 0; background: transparent; border: 0; color: var(--pl-blush); font: 400 var(--text-data)/1 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity var(--t-ui) ease, color var(--t-hover) ease; }
+.dr.is-live .dr__flip { opacity: 1; visibility: visible; }   /* no dead control before the script is running */
+.dr__flip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dr__flip:focus-visible { outline: 2px solid var(--pl-blush); outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .dr__flip:hover { color: var(--pl-sheet); } }
+.dr__plinth { position: relative; height: 46px; margin-inline: -10px; background: linear-gradient(90deg, var(--dr-shade), var(--dr-wall) 45%, var(--dr-shade)); border-block-start: 1px solid rgb(233 196 192 / 0.28); }
+.dr__plinth::after { content: ""; position: absolute; inset-block: 0; left: 100%; width: 19px; transform-origin: left; transform: skewY(-40deg); background: var(--pl-deep); }
+.dr__refl { position: absolute; inset-block-start: 100%; inset-inline: 0; height: 90px; overflow: hidden; opacity: 0.22; -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); pointer-events: none; }
+.dr__refl img { width: 100%; transform: scaleY(-1); filter: blur(3px); }
+
+/* ── hotspot and its tag card ── */
+.dr__hot { position: absolute; inset-block-start: 40%; inset-inline-start: 44%; width: var(--tap-min); height: var(--tap-min); margin: -22px; padding: 0; background: transparent; border: 0; cursor: pointer; z-index: 3; }
+.dr__hot::before { content: ""; position: absolute; inset: 15px; border-radius: var(--radius-round); background: var(--pl-sheet); box-shadow: 0 0 0 1px var(--pl-burgundy); }
+.dr__hot::after { content: ""; position: absolute; inset: 15px; border-radius: var(--radius-round); border: 1px solid var(--pl-sheet); animation: dr-pulse 2.6s var(--ease-out) 3;   /* three calls for attention, then still */ }
+@keyframes dr-pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.6); opacity: 0; } }
+.dr:not(.is-live) .dr__hot { display: none; }   /* no dead control before the script is running */
+.dr__hot:focus-visible { outline: 2px solid var(--pl-blush); outline-offset: -6px; }
+.dr__card { position: absolute; inset-block-start: 40%; inset-inline-end: calc(100% + 34px); width: 216px; z-index: 4; display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--pl-sheet); color: var(--pl-burgundy); font: 400 var(--text-data)/1.6 var(--font-data); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); transform-origin: 100% 20%; transition: opacity var(--t-hover) var(--ease-out), transform var(--t-hover) var(--ease-out), visibility 0s; }
+.dr__card::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 18px; height: 18px; background: linear-gradient(225deg, transparent 50%, var(--pl-rose) 50%); }
+.dr__card[hidden] { display: grid !important; visibility: hidden; opacity: 0; transform: scale(0.96); transition: opacity 120ms ease, transform 120ms ease, visibility 0s 120ms; }
+.dr__card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-3); margin: 0; }
+.dr__card dt { color: var(--pl-mauve); } .dr__card dd { margin: 0; }
+.dr__card a { color: var(--pl-burgundy); font: 600 0.875rem/1 var(--font-text); min-height: var(--tap-min); display: inline-flex; align-items: center; text-underline-offset: 4px; }
+
+/* ── curtains: gathered at the sides at rest ── */
+.dr__drape { position: absolute; inset-block: 0; width: 50%; pointer-events: none; }
+.dr__drape--l { inset-inline-start: 0; } .dr__drape--r { inset-inline-end: 0; }
+.dr__curtain { position: absolute; inset: 0; transform: scaleX(0.16); }
+.dr__drape--l .dr__curtain { transform-origin: left center; } .dr__drape--r .dr__curtain { transform-origin: right center; }
+.dr__curtain i { position: absolute; inset: 0 -2%; background: linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 22%, transparent 78%, rgb(0 0 0 / 0.5)), repeating-linear-gradient(90deg, var(--dr-shade) 0, var(--pl-burgundy) 10px, color-mix(in srgb, var(--pl-burgundy) 74%, var(--pl-rose)) 14px, var(--dr-shade) 24px); }
+@keyframes dr-sway { from { transform: skewX(-0.5deg) translateX(-2px); } to { transform: skewX(0.5deg) translateX(2px); } }
+
+/* ── intro layers: invisible at rest ── */
+.dr__ribbon { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.dr__mark { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+.dr__mark svg { width: min(72%, 560px); }
+.dr__skip { position: absolute; inset-block-start: var(--space-4); inset-inline-end: var(--gutter); z-index: 6; min-height: var(--tap-min); padding: 0 var(--space-4); font: 500 var(--text-data)/1 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--pl-sheet); background: rgb(42 15 22 / 0.6); border: 1px solid var(--dr-edge); cursor: pointer; }
+.dr__skip:focus-visible { outline: 2px solid var(--pl-blush); outline-offset: 3px; }
+
+/* ── copy ── */
+.dr__in { position: relative; z-index: 5; width: 100%; display: grid; align-items: center; padding-block: var(--space-8); pointer-events: none; }
+.dr__copy { display: grid; gap: var(--space-5); justify-items: start; max-width: 720px; padding-inline-start: clamp(0px, 9vw, 150px); pointer-events: auto; }
+.dr__eyebrow { margin: 0; font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--pl-blush); }
+.dr__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.5rem, 4.8vw, 4.5rem); line-height: 1.02; margin: 0; color: var(--pl-sheet); }
+.dr__line { display: block; overflow: hidden; padding-block-end: 0.1em; margin-block-end: -0.1em; }
+.dr__line > span { display: block; }
+.dr__sub { margin: 0; max-width: 40ch; font-size: 1.0625rem; color: var(--pl-blush); }
+.dr__cta .pl-btn { letter-spacing: 0.08em; font-size: 0.8125rem; padding-inline: var(--space-6); }
+.dr__cta .pl-btn:focus-visible { outline-color: var(--pl-blush); }
+
+/* ── phones and tablets: case on top, copy below, lighter motion ── */
+@media (max-width: 899px) {
+  .dr { --case-w: clamp(168px, 26vw, 220px); min-height: 640px; }   /* height follows the case and the copy, so no dead band opens between them on tall screens */
+  .dr__niche { width: 46%; }
+  .dr__niche:nth-child(1) { inset-inline-start: -32%; } .dr__niche:nth-child(2) { inset-inline-start: 27%; } .dr__niche:nth-child(3) { inset-inline-start: 86%; }
+  .dr__niche { inset-block: 6% 48%; }
+  .dr__floor { inset-block-start: 52%; }
+  /* the photograph fills the top of the hero only: its floor line lands on the plinth, then it fades into the dark where the copy sits */
+  .dr__room--plate { background: var(--pl-deep); }
+  .dr__plate { height: calc((var(--case-w) * 1.3667 + 82px) / 0.725);   /* keeps the floor line under the plinth as the case grows */
+                object-position: 94% 100%; -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent); mask-image: linear-gradient(180deg, #000 74%, transparent); }
+  .dr__case-wrap { inset-block-end: auto; inset-block-start: 56px; inset-inline: 0; margin-inline: auto; width: var(--case-w); }
+  .dr__in { align-items: end; padding-block: calc(56px + var(--case-w) * 1.3667 + 46px + 36px) var(--space-7); }   /* case top + glass + plinth + a breath */
+  .dr__copy { padding-inline-start: 0; }
+  .dr__curtain { transform: scaleX(0.08); }
+}
+
+/* below 1200px there is no free wall beside the case, so the card sits on the case like a placard and never covers the copy */
+@media (max-width: 1199px) {
+  .dr__card { inset-block-start: 46%; inset-inline: 50% auto; margin-inline-start: -108px; transform-origin: 50% 0; }
+}
+
+/* live state: the curtains sway once and settle (desktop pointers only); nothing keeps drifting */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .dr.is-live .dr__curtain i { animation: dr-sway 7s ease-in-out 2 alternate; }
+}
+
+/* the page content rides over the room with a folded leading edge */
+.dr-after { position: relative; z-index: 1; background: var(--color-bg); margin-block-start: -40px; clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); padding-block-start: 40px; }
+.dr-after .hm-section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+/* top bar reads light-on-dark while it sits over the room */
+.hm-top .lg-dark { display: none; }
+.hm-top.is-dark { --color-bg: var(--pl-deep); --color-text: var(--pl-sheet); --color-brand: var(--pl-sheet); --color-line: rgb(233 196 192 / 0.22); --color-accent: var(--pl-blush); }
+.hm-top.is-dark .pl-strip { background: var(--pl-burgundy); color: var(--pl-sheet); }
+.hm-top.is-dark .lg-light { display: none; } .hm-top.is-dark .lg-dark { display: block; }
+.hm-top.is-dark .pl-menu { background: var(--pl-burgundy); }
+.hm-top { transition: background-color var(--t-ui) ease; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+[id] { scroll-margin-top: calc(var(--top-h, 97px) + 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr__hot::after, .dr.is-live .dr__curtain i { animation: none; }
+  .dr__card, .dr__card[hidden] { transform: none; }
+}
+.dr-after--flat { margin-block-start: 0; clip-path: none; padding-block-start: 0; }
