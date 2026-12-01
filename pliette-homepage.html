@@ -1,0 +1,916 @@
+<title>Pliette Homepage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Markazi+Text:wght@400;500&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+/* Pliette design system v1.0
+   Tokens first, then base, then components (pl- prefix, BEM).
+   Logical properties throughout, so the same CSS serves English (ltr) and Arabic (rtl). */
+
+/* ───────── Tokens ───────── */
+:root {
+  /* palette (brand guidelines, section 06) */
+  --pl-burgundy: #5C1426;
+  --pl-rose: #B5475A;
+  --pl-blush: #E9C4C0;
+  --pl-sheet: #FBF8F4;
+  --pl-linen: #F1ECE6;
+  --pl-crease: #DCD2C9;
+  --pl-mauve: #6F5A5E;
+  --pl-deep: #2A0F16;
+  --pl-seal: #A3243B;
+
+  /* semantic colour: components use only these */
+  --color-bg: var(--pl-linen);
+  --color-surface: var(--pl-sheet);
+  --color-text: var(--pl-deep);
+  --color-text-muted: var(--pl-mauve);
+  --color-brand: var(--pl-burgundy);
+  --color-brand-strong: var(--pl-deep);
+  --color-on-brand: var(--pl-sheet);
+  --color-accent: var(--pl-rose);
+  --color-accent-soft: var(--pl-blush);
+  --color-line: var(--pl-crease);
+  --color-seal: var(--pl-seal);
+  --color-error: var(--pl-seal);
+  --color-positive: #2F5D45;
+  --color-focus: var(--pl-rose);
+  --color-scrim: rgb(42 15 22 / 0.4);
+
+  /* type */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "DM Mono", ui-monospace, Consolas, monospace;
+  --font-display-ar: "Markazi Text", "Noto Naskh Arabic", serif;
+  --font-text-ar: "Readex Pro", "Noto Sans Arabic", system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 6vw, 4rem);     /* 44 → 64 */
+  --text-h1: clamp(2rem, 4vw, 2.5rem);            /* 32 → 40 */
+  --text-h2: clamp(1.5rem, 3vw, 1.75rem);         /* 24 → 28 */
+  --text-body: 1rem;                              /* 16 */
+  --text-small: 0.875rem;                         /* 14 */
+  --text-label: 0.8125rem;                        /* 13 */
+  --text-data: 0.75rem;                           /* 12 */
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.6;
+  --leading-body-ar: 1.9;
+
+  /* space: 4px base */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+
+  /* layout */
+  --container: 1280px;
+  --container-narrow: 720px;
+  --gutter: 16px;
+  --grid-gap: 16px;
+  --control-height: 48px;
+  --tap-min: 44px;
+
+  /* shape and depth: paper is cut square and lies flat */
+  --radius: 0;
+  --radius-round: 999px;        /* seal dot and count only */
+  --shadow: none;
+  --border: 1px solid var(--color-line);
+  --border-strong: 1px solid var(--color-brand);
+
+  /* image ratios */
+  --ratio-product: 4 / 5;
+  --ratio-editorial: 3 / 4;
+  --ratio-detail: 1 / 1;
+  --ratio-banner: 16 / 9;
+
+  /* motion (motion system) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 120ms; --t-hover: 180ms; --t-ui: 240ms; --t-reveal: 600ms; --t-unfold: 800ms; --stagger: 60ms;
+
+  /* layers */
+  --z-sticky: 10; --z-overlay: 20; --z-drawer: 30;
+}
+/* breakpoints: 480 (large phone) · 768 (tablet) · 1024 (desktop) · 1280 (wide) */
+@media (min-width: 768px)  { :root { --gutter: 24px; --grid-gap: 24px; } }
+@media (min-width: 1280px) { :root { --gutter: 32px; } }
+
+/* ───────── Base ───────── */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-text); font-size: var(--text-body); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+:lang(ar) { font-family: var(--font-text-ar); line-height: var(--leading-body-ar); letter-spacing: 0; }
+img, svg { display: block; max-width: 100%; }
+svg { direction: ltr; }
+a { color: var(--color-brand); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pl-display { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display); line-height: var(--leading-tight); color: var(--color-brand); margin: 0; text-wrap: balance; }
+.pl-h1 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-h1); line-height: var(--leading-heading); color: var(--color-brand); margin: 0; text-wrap: balance; }
+.pl-h2 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-h2); line-height: var(--leading-heading); color: var(--color-brand); margin: 0; }
+:lang(ar).pl-display, :lang(ar) .pl-display, :lang(ar).pl-h1, :lang(ar) .pl-h1, :lang(ar).pl-h2, :lang(ar) .pl-h2 { font-family: var(--font-display-ar); line-height: 1.35; }
+.pl-text { margin: 0; max-width: 62ch; }
+.pl-small { margin: 0; font-size: var(--text-small); }
+.pl-data { margin: 0; font-family: var(--font-data); font-size: var(--text-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+:lang(ar).pl-data, :lang(ar) .pl-data { font-family: var(--font-text-ar); letter-spacing: 0; }
+.pl-rule { height: 1px; border: 0; margin: 0; background: var(--color-brand); }
+.pl-icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pl-seal { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-seal); }
+
+/* ───────── Layout ───────── */
+.pl-container { max-width: var(--container); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.pl-container--narrow { max-width: var(--container-narrow); }
+.pl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--grid-gap); }
+@media (min-width: 768px)  { .pl-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pl-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.pl-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--grid-gap); }
+@media (min-width: 768px)  { .pl-products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pl-products { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pl-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.pl-cluster { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+/* ───────── Buttons ───────── */
+.pl-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-height); padding: 0 var(--space-5); font: 600 0.9375rem/1 var(--font-text); color: var(--color-on-brand); background: var(--color-brand); border: 1px solid var(--color-brand); border-radius: var(--radius); text-decoration: none; cursor: pointer; transition: transform var(--t-press) var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+:lang(ar).pl-btn, :lang(ar) .pl-btn { font-family: var(--font-text-ar); }
+.pl-btn:active { transform: scale(0.97); }
+.pl-btn--secondary { background: transparent; color: var(--color-brand); }
+.pl-btn--quiet { background: transparent; border-color: transparent; color: var(--color-brand); padding-inline: var(--space-2); text-decoration: underline; text-underline-offset: 4px; }
+.pl-btn--on-brand { background: var(--color-on-brand); border-color: var(--color-on-brand); color: var(--color-brand); }
+.pl-btn--block { display: flex; width: 100%; }
+.pl-btn[disabled], .pl-btn[aria-disabled="true"] { background: var(--color-line); border-color: var(--color-line); color: var(--color-text-muted); cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pl-btn:not([disabled]):hover { background: var(--color-brand-strong); border-color: var(--color-brand-strong); color: var(--color-on-brand); }
+  .pl-btn--quiet:not([disabled]):hover { background: transparent; border-color: transparent; color: var(--color-accent); }
+  .pl-btn--on-brand:not([disabled]):hover { background: var(--color-accent-soft); border-color: var(--color-accent-soft); color: var(--color-brand); }
+}
+/* result state: "Add to bag" → "Added" */
+.pl-btn__label, .pl-btn__done { transition: opacity 160ms ease, transform 160ms var(--ease-out); }
+.pl-btn--swap { position: relative; }
+.pl-btn__done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-2); opacity: 0; transform: translateY(4px); }
+.pl-btn.is-done .pl-btn__label { opacity: 0; transform: translateY(-4px); }
+.pl-btn.is-done .pl-btn__done { opacity: 1; transform: none; }
+.pl-btn.is-done .pl-seal { background: var(--color-accent-soft); }
+
+.pl-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); height: var(--tap-min); padding: 0; background: transparent; border: 0; color: var(--color-brand); cursor: pointer; position: relative; transition: color 160ms ease; }
+@media (hover: hover) and (pointer: fine) { .pl-icon-btn:hover { color: var(--color-accent); } }
+.pl-count { position: absolute; inset-block-start: 4px; inset-inline-end: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--radius-round); background: var(--color-brand); color: var(--color-on-brand); font: 500 11px/18px var(--font-data); text-align: center; }
+
+/* ───────── Badges ───────── */
+.pl-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; font: 500 11px/1 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-brand); background: var(--color-surface); border: var(--border); white-space: nowrap; }
+.pl-badge--solid { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+.pl-badge--sold { color: var(--color-text-muted); }
+
+/* ───────── Wishlist toggle ───────── */
+.pl-wish { display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); height: var(--tap-min); padding: 0; background: var(--color-surface); border: var(--border); color: var(--color-brand); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.pl-wish .pl-icon { width: 20px; height: 20px; transition: fill 160ms ease; }
+.pl-wish[aria-pressed="true"] .pl-icon { fill: currentColor; }
+@media (hover: hover) and (pointer: fine) { .pl-wish:hover { color: var(--color-accent); } }
+
+/* ───────── Product card ───────── */
+.pl-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; min-width: 0; }
+.pl-card__media { position: relative; overflow: hidden; aspect-ratio: var(--ratio-product); background: var(--color-surface); }
+.pl-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 200ms ease; }
+.pl-card__corner { position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 36px; height: 36px; background: var(--color-accent); clip-path: polygon(100% 0, 100% 0, 100% 0); transition: clip-path var(--t-hover) var(--ease-out); pointer-events: none; }
+[dir="rtl"] .pl-card__corner { clip-path: polygon(0 0, 0 0, 0 0); }
+.pl-card__badges { position: absolute; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1); pointer-events: none; }
+.pl-card__wish { position: absolute; inset-block-end: var(--space-2); inset-inline-end: var(--space-2); z-index: 2; }
+.pl-card__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.pl-card__brand { font: 500 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.pl-card__name { font-size: 0.9375rem; font-weight: 500; color: var(--color-text); text-decoration: none; }
+.pl-card__name::after { content: ""; position: absolute; inset: 0; z-index: 1; }      /* whole card is the link */
+.pl-card__meta { font: 400 var(--text-data)/1.6 var(--font-data); color: var(--color-brand); }
+.pl-card__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-block-start: var(--space-1); }
+.pl-card__price { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pl-card__stock { display: inline-flex; align-items: center; gap: 6px; font: 400 var(--text-data)/1 var(--font-data); color: var(--color-brand); white-space: nowrap; }
+.pl-card--sold .pl-card__media img { opacity: 0.5; }
+.pl-card--sold .pl-card__price, .pl-card--sold .pl-card__stock { color: var(--color-text-muted); }
+.pl-card:has(.pl-card__name:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.pl-card__name:focus-visible { outline: none; }
+.pl-card:has(.pl-card__name:focus-visible) .pl-card__corner { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .pl-card:has(.pl-card__name:focus-visible) .pl-card__corner { clip-path: polygon(0 0, 100% 0, 0 100%); }
+@media (hover: hover) and (pointer: fine) {
+  .pl-card:not(.pl-card--sold):hover .pl-card__media img { transform: scale(1.03); }
+  .pl-card:hover .pl-card__corner { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  [dir="rtl"] .pl-card:hover .pl-card__corner { clip-path: polygon(0 0, 100% 0, 0 100%); }
+}
+
+/* ───────── Collection card ───────── */
+.pl-collection { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); color: inherit; text-decoration: none; min-width: 0; }
+.pl-collection__media { position: relative; overflow: hidden; aspect-ratio: var(--ratio-editorial); background: var(--color-surface); }
+.pl-collection__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 200ms ease; }
+.pl-collection__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3); border-block-start: var(--border-strong); padding-block-start: var(--space-3); }
+.pl-collection__title { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--leading-heading); color: var(--color-brand); }
+:lang(ar) .pl-collection__title { font-family: var(--font-display-ar); }
+@media (hover: hover) and (pointer: fine) {
+  .pl-collection:hover .pl-collection__media img { transform: scale(1.03); }
+  .pl-collection:hover .pl-card__corner { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  [dir="rtl"] .pl-collection:hover .pl-card__corner { clip-path: polygon(0 0, 100% 0, 0 100%); }
+}
+
+/* ───────── Editorial section ───────── */
+.pl-editorial { display: grid; gap: var(--space-5) var(--grid-gap); grid-template-columns: minmax(0, 1fr); align-items: center; }
+.pl-editorial__media { aspect-ratio: var(--ratio-editorial); overflow: hidden; background: var(--color-surface); }
+.pl-editorial__media img { width: 100%; height: 100%; object-fit: cover; }
+.pl-editorial__body { display: grid; gap: var(--space-4); justify-items: start; }
+@media (min-width: 768px) {
+  .pl-editorial { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pl-editorial--flip .pl-editorial__media { order: 2; }
+  .pl-editorial__body { padding-inline: var(--space-5); }
+}
+
+/* ───────── Product gallery ───────── */
+.pl-gallery { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+.pl-gallery__main { position: relative; aspect-ratio: var(--ratio-product); overflow: hidden; background: var(--color-surface); margin: 0; }
+.pl-gallery__main img { width: 100%; height: 100%; object-fit: cover; }
+.pl-gallery__caption { position: absolute; inset-block-end: 0; inset-inline: 0; display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--color-surface); font: 400 var(--text-data)/1.5 var(--font-data); color: var(--color-brand); }
+.pl-gallery__thumbs { display: flex; gap: var(--space-2); overflow-x: auto; padding: 3px; margin: -3px; list-style: none; }
+.pl-gallery__thumb { flex: none; width: 64px; aspect-ratio: var(--ratio-detail); padding: 0; background: var(--color-surface); border: 1px solid var(--color-line); cursor: pointer; }
+.pl-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pl-gallery__thumb[aria-current="true"] { border-color: var(--color-brand); box-shadow: inset 0 0 0 1px var(--color-brand); }
+@media (min-width: 768px) {
+  .pl-gallery { grid-template-columns: 72px minmax(0, 1fr); }
+  .pl-gallery__thumbs { flex-direction: column; overflow: visible; order: -1; }
+  .pl-gallery__thumb { width: 100%; }
+}
+
+/* ───────── Forms ───────── */
+.pl-field { display: grid; gap: 6px; }
+.pl-label { font-size: var(--text-label); font-weight: 600; }
+.pl-input, .pl-select { width: 100%; min-height: var(--control-height); padding: 0 14px; font: 400 1rem/1.2 var(--font-text); color: var(--color-text); background: var(--color-surface); border: var(--border); border-radius: var(--radius); transition: border-color 160ms ease; }
+:lang(ar).pl-input, :lang(ar) .pl-input { font-family: var(--font-text-ar); }
+.pl-input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.pl-input:focus-visible, .pl-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-brand); }
+.pl-input[aria-invalid="true"] { border-color: var(--color-error); }
+.pl-help { margin: 0; font-size: var(--text-label); color: var(--color-text-muted); }
+.pl-help--error { color: var(--color-error); }
+.pl-help--ok { color: var(--color-positive); }
+.pl-check { display: flex; align-items: center; gap: 10px; min-height: var(--tap-min); font-size: 0.9375rem; cursor: pointer; }
+.pl-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--pl-burgundy); }
+.pl-check__count { margin-inline-start: auto; font: 400 var(--text-data)/1 var(--font-data); color: var(--color-text-muted); }
+
+/* ───────── Search ───────── */
+.pl-search { display: flex; align-items: center; gap: var(--space-2); border-block-end: var(--border-strong); color: var(--color-brand); }
+.pl-search__input { flex: 1; min-width: 0; min-height: var(--control-height); padding: 0; font: 400 1.0625rem/1.2 var(--font-text); color: var(--color-text); background: transparent; border: 0; }
+.pl-search__input::placeholder { color: var(--color-text-muted); opacity: 1; }
+.pl-search__input:focus-visible { outline: none; }
+.pl-search:focus-within { box-shadow: 0 1px 0 0 var(--color-brand); }
+.pl-search__input::-webkit-search-cancel-button { display: none; }
+
+/* ───────── Chips and filters ───────── */
+.pl-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--tap-min); min-width: var(--tap-min); padding: 0 14px; font: 500 0.875rem/1 var(--font-text); color: var(--color-brand); background: transparent; border: var(--border); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.pl-chip[aria-pressed="true"] { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+@media (hover: hover) and (pointer: fine) { .pl-chip:hover { border-color: var(--color-brand); } }
+.pl-filters { display: grid; gap: var(--space-5); align-content: start; }
+.pl-filters__group { display: grid; gap: var(--space-2); border: 0; padding: 0; margin: 0; min-width: 0; }
+.pl-filters__legend { padding: 0; margin-block-end: var(--space-2); font: 500 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.pl-filters__range { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-2); align-items: center; }
+.pl-filters__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); border-block-end: var(--border); padding-block-end: var(--space-3); }
+
+/* ───────── Navigation ───────── */
+.pl-strip { margin: 0; padding: var(--space-2) var(--gutter); background: var(--color-brand); color: var(--color-on-brand); text-align: center; font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; }
+.pl-nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; background: var(--color-bg); border-block-end: var(--border); }
+.pl-nav__logo { display: block; width: 116px; margin-inline-start: -8px; }
+.pl-nav__links { display: none; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.pl-nav__link { display: inline-flex; align-items: center; min-height: var(--tap-min); font-size: 0.9375rem; color: var(--color-text); text-decoration: none; border-block-end: 1px solid transparent; transition: color 160ms ease, border-color 160ms ease; }
+.pl-nav__link[aria-current="page"] { color: var(--color-brand); border-color: var(--color-brand); }
+@media (hover: hover) and (pointer: fine) { .pl-nav__link:hover { color: var(--color-brand); border-color: var(--color-brand); } }
+.pl-nav__actions { display: flex; align-items: center; }
+@media (min-width: 1024px) { .pl-nav__links { display: flex; } .pl-nav__toggle { display: none; } }
+.pl-menu { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: var(--z-drawer); margin: 0; padding: var(--space-5) var(--space-5) var(--space-6); list-style: none; display: grid; gap: var(--space-2); background: var(--color-brand); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 180ms var(--ease-out), visibility 0s 180ms; }
+.pl-menu a { display: inline-flex; min-height: var(--tap-min); align-items: center; font-family: var(--font-display); font-size: 1.75rem; color: var(--color-on-brand); text-decoration: none; }
+:lang(ar) .pl-menu a { font-family: var(--font-display-ar); }
+.pl-menu li { opacity: 0; transform: translateY(-6px); transition: opacity 120ms ease, transform 120ms ease; }
+.pl-nav.is-open .pl-menu { clip-path: inset(0); visibility: visible; transition: clip-path 260ms var(--ease-out), visibility 0s; }
+.pl-nav.is-open .pl-menu li { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out) calc(var(--i, 0) * 40ms + 60ms), transform 220ms var(--ease-out) calc(var(--i, 0) * 40ms + 60ms); }
+
+/* ───────── Newsletter ───────── */
+.pl-newsletter { display: grid; gap: var(--space-5); padding: var(--space-7) var(--space-5); background: var(--color-brand); color: var(--color-on-brand); }
+.pl-newsletter .pl-h1 { color: var(--color-on-brand); }
+.pl-newsletter .pl-data { color: var(--color-accent-soft); }
+.pl-newsletter__form { display: grid; gap: var(--space-2); grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+.pl-newsletter .pl-label { color: var(--color-on-brand); }
+.pl-newsletter .pl-input { background: transparent; border-color: var(--color-accent-soft); color: var(--color-on-brand); }
+.pl-newsletter .pl-input::placeholder { color: var(--color-accent-soft); }
+.pl-newsletter .pl-input:focus-visible { outline-color: var(--color-accent-soft); border-color: var(--color-on-brand); }
+.pl-newsletter .pl-help { color: var(--color-accent-soft); min-height: 1.4em; }
+@media (min-width: 480px) { .pl-newsletter__form { grid-template-columns: minmax(0, 1fr) auto; } .pl-newsletter__form .pl-label, .pl-newsletter__form .pl-help { grid-column: 1 / -1; } }
+@media (min-width: 768px) { .pl-newsletter { padding: var(--space-8) var(--space-7); } }
+
+/* ───────── Footer ───────── */
+.pl-footer { display: grid; gap: var(--space-6); padding-block: var(--space-7) var(--space-5); border-block-start: var(--border-strong); }
+.pl-footer__cols { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .pl-footer__cols { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); } }
+.pl-footer__brand { grid-column: 1 / -1; display: grid; gap: var(--space-3); justify-items: start; }
+@media (min-width: 768px) { .pl-footer__brand { grid-column: auto; } }
+.pl-footer__logo { width: 132px; margin-inline-start: -9px; }
+.pl-footer__list { display: grid; gap: 2px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.pl-footer__list a { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.9375rem; color: var(--color-text); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .pl-footer__list a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: 4px; } }
+.pl-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-block-start: var(--border); padding-block-start: var(--space-4); }
+
+/* ───────── Reduced motion: keep colour and opacity, drop movement ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .pl-btn, .pl-btn__label, .pl-btn__done, .pl-card__media img, .pl-collection__media img, .pl-menu li { transform: none !important; }
+  .pl-card__corner { transition: none; }
+  .pl-menu { clip-path: none; opacity: 0; transition: opacity 150ms ease, visibility 0s 150ms; }
+  .pl-nav.is-open .pl-menu { opacity: 1; transition: opacity 150ms ease, visibility 0s; }
+}
+
+/* Pliette homepage. Page-level layout only (hm- prefix); components come from pliette.css.
+   Layout: a sticky bar, a typographic hero on a creased sheet, then ruled sections that alternate
+   between the linen ground and two full-width bands (burgundy for One of a kind and Newsletter). */
+
+.hm-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky); background: var(--color-bg); }
+.hm-section { padding-block: var(--space-8); }
+@media (min-width: 768px) { .hm-section { padding-block: var(--space-9); } }
+.hm-head { display: grid; gap: var(--space-4); margin-block-end: var(--space-6); }
+.hm-head__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-3) var(--space-5); }
+.hm-head__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; color: var(--color-brand); margin: 0; text-wrap: balance; }
+.hm-head__text { margin: 0; max-width: 56ch; color: var(--color-text-muted); }
+.hm-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-weight: 600; font-size: 0.9375rem; color: var(--color-brand); text-decoration: none; }
+.hm-link .pl-icon { width: 20px; height: 20px; transition: transform var(--t-hover) var(--ease-out); }
+[dir="rtl"] .hm-link .pl-icon { transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) { .hm-link:hover { color: var(--color-accent); } .hm-link:hover .pl-icon { transform: translateX(4px); } }
+
+/* crease rule that draws once when its section first comes into view */
+.hm-rule { height: 1px; background: var(--color-brand); clip-path: inset(0); transition: clip-path var(--t-reveal) var(--ease-out); }
+.hm-rule.is-waiting { clip-path: inset(0 100% 0 0); transition: none; }
+[dir="rtl"] .hm-rule.is-waiting { clip-path: inset(0 0 0 100%); }
+
+/* image slot waiting for a real photograph */
+.hm-ph { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: var(--space-3); background-color: var(--color-surface); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%, 100% 1px; background-position: 33.33% 0, 66.66% 0, 0 50%; background-repeat: no-repeat; font: 400 var(--text-data)/1.5 var(--font-data); color: var(--color-text-muted); }
+
+/* ───────── 01 Hero ───────── */
+.hm-hero { position: relative; background-color: var(--color-surface); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%; background-position: 33.33% 0, 66.66% 0; background-repeat: no-repeat; border-block-end: var(--border-strong); overflow: hidden; }
+.hm-hero::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: clamp(48px, 7vw, 96px); aspect-ratio: 1; background: var(--color-accent); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .hm-hero::after { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hm-hero__in { display: grid; gap: var(--space-7) var(--grid-gap); grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: var(--space-8); }
+.hm-hero__copy { display: grid; gap: var(--space-5); justify-items: start; }
+.hm-hero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.25rem, 10vw, 7.5rem); line-height: 0.98; letter-spacing: -0.01em; color: var(--color-brand); margin: 0; }
+.hm-line { display: block; overflow: hidden; padding-block-end: 0.08em; }
+.hm-line > span { display: block; }
+.hm-hero__sub { margin: 0; max-width: 46ch; font-size: 1.0625rem; }
+.hm-still { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; justify-self: center; }
+.hm-tissue { position: absolute; inset: 0 0 14% 16%; background-color: var(--color-bg); border: var(--border); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%, 100% 1px; background-position: 33.33% 0, 66.66% 0, 0 50%; background-repeat: no-repeat; clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+.hm-tissue::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 44px; height: 44px; background: linear-gradient(225deg, transparent 50%, var(--color-accent-soft) 50%); }
+.hm-sealer { position: absolute; inset-block-start: 22%; inset-inline-end: 22%; width: 64px; height: 64px; border-radius: var(--radius-round); background: var(--color-brand); display: flex; align-items: center; justify-content: center; }
+.hm-sealer svg { width: 30px; }
+.hm-tag { position: absolute; inset-block-end: 0; inset-inline-start: 0; width: 62%; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-4) var(--space-4); background: var(--color-surface); border: var(--border-strong); font: 400 var(--text-data)/1.7 var(--font-data); color: var(--color-brand); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); }
+.hm-tag::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 30px; height: 30px; background: linear-gradient(225deg, transparent 50%, var(--color-accent) 50%); }
+.hm-tag svg { width: 74%; margin-inline-start: -7%; }
+.hm-tag ul { margin: 0; padding: var(--space-3) 0 0; list-style: none; border-block-start: var(--border); }
+@media (min-width: 900px) { .hm-hero__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--space-9); } .hm-still { justify-self: end; } }
+
+/* hero entrance: plays once on load, then everything is at rest */
+@keyframes hm-rise { from { transform: translateY(108%); } }
+@keyframes hm-fade { from { opacity: 0; } }
+@keyframes hm-unfold { from { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); } to { clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%); } }
+.hm-line > span { animation: hm-rise var(--t-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 70ms + var(--d, 120ms)); }
+.hm-hero__sub, .hm-hero__cta { animation: hm-fade 400ms var(--ease-out) backwards; animation-delay: calc(var(--d, 120ms) + 320ms); }
+.hm-still { animation: hm-unfold var(--t-unfold) var(--ease-out) backwards; animation-delay: calc(var(--d, 120ms) + 100ms); }
+.is-intro { --d: 760ms; }
+
+/* intro: three panels fold away, once per session */
+.hm-intro { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; }
+.is-intro .hm-intro { display: block; }
+.hm-intro i { position: absolute; top: 0; bottom: 0; width: 33.5%; background: var(--color-brand); animation: hm-third 520ms var(--ease-in-out) forwards; animation-delay: calc(var(--i) * 110ms); }
+.hm-intro i:nth-child(2) { left: 33.3%; background: #4C101F; }
+.hm-intro i:nth-child(3) { left: 66.6%; }
+@keyframes hm-third { to { clip-path: inset(0 100% 0 0); } }
+
+/* facts row under the hero */
+.hm-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block-end: var(--border); }
+.hm-facts li { display: grid; gap: 2px; padding: var(--space-5) var(--space-4); border-inline-start: var(--border); border-block-start: var(--border); }
+.hm-facts li:nth-child(odd) { border-inline-start: 0; }
+.hm-facts li:nth-child(-n+2) { border-block-start: 0; }
+.hm-facts b { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.15; color: var(--color-brand); }
+.hm-facts span { font-size: var(--text-small); color: var(--color-text-muted); }
+@media (min-width: 900px) { .hm-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hm-facts li { border-block-start: 0; border-inline-start: var(--border); } .hm-facts li:nth-child(odd) { border-inline-start: var(--border); } .hm-facts li:first-child { border-inline-start: 0; } }
+
+/* ───────── 03 Categories: an index, not a grid of tiles ───────── */
+.hm-cats { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-cats { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .hm-cats__intro { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 120px); align-self: start; } }
+.hm-cats__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-cats__list { margin: 0; padding: 0; list-style: none; border-block-start: var(--border-strong); }
+.hm-cat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-5) var(--space-3); border-block-end: var(--border); color: inherit; text-decoration: none; transition: background-color var(--t-hover) ease; }
+.hm-cat__name { font-family: var(--font-display); font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1; color: var(--color-brand); }
+.hm-cat__desc { grid-column: 1; font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-cat__end { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; gap: var(--space-4); color: var(--color-brand); }
+.hm-cat__end .pl-icon { transition: transform var(--t-hover) var(--ease-out); }
+[dir="rtl"] .hm-cat__end .pl-icon { transform: scaleX(-1); }
+.hm-cat::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 28px; height: 28px; background: var(--color-accent); clip-path: polygon(100% 0, 100% 0, 100% 0); transition: clip-path var(--t-hover) var(--ease-out); }
+.hm-cat:focus-visible { outline-offset: -2px; }
+.hm-cat:focus-visible::after { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+@media (hover: hover) and (pointer: fine) {
+  .hm-cat:hover { background: var(--color-surface); }
+  .hm-cat:hover::after { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+  .hm-cat:hover .hm-cat__end .pl-icon { transform: translateX(4px); }
+}
+
+/* ───────── 04 Edits: typographic covers on brand patterns ───────── */
+.hm-edits { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 300px); gap: var(--grid-gap); overflow-x: auto; scroll-snap-type: x proximity; padding-block-end: var(--space-3); margin: 0; padding-inline: 0; list-style: none; }
+.hm-edits > li { scroll-snap-align: start; min-width: 0; }
+@media (min-width: 1100px) { .hm-edits { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+.hm-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-4); }
+.hm-cover__word { font-family: var(--font-display); font-style: italic; font-size: clamp(2.25rem, 3.2vw, 3rem); line-height: 0.95; }
+.hm-cover__kind { font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; }
+.hm-cover--soft { background: var(--pl-blush); color: var(--pl-burgundy); background-image: linear-gradient(rgb(92 20 38 / 0.18), rgb(92 20 38 / 0.18)), linear-gradient(rgb(92 20 38 / 0.18), rgb(92 20 38 / 0.18)); background-size: 1px 100%, 100% 1px; background-position: 66.66% 0, 0 50%; background-repeat: no-repeat; }
+.hm-cover--summer { background: var(--pl-sheet); color: var(--pl-burgundy); background-image: linear-gradient(135deg, var(--pl-rose) 25%, transparent 25%), linear-gradient(315deg, var(--pl-blush) 25%, transparent 25%); background-size: 56px 56px; }
+.hm-cover--summer .hm-cover__word, .hm-cover--summer .hm-cover__kind { background: var(--pl-sheet); align-self: flex-start; padding: 2px 8px; margin-inline-start: -8px; }
+.hm-cover--lounge { background: var(--pl-linen); color: var(--pl-burgundy); border: var(--border); background-image: repeating-linear-gradient(90deg, transparent 0 23px, var(--pl-crease) 23px 24px); }
+.hm-cover--signature { background: var(--pl-burgundy); color: var(--pl-sheet); background-image: linear-gradient(225deg, var(--pl-rose) 12%, transparent 12%); background-size: 64px 64px; }
+.hm-cover--gift { background: var(--pl-deep); color: var(--pl-sheet); background-image: linear-gradient(var(--pl-rose), var(--pl-rose)), linear-gradient(var(--pl-rose), var(--pl-rose)); background-size: 10px 100%, 100% 10px; background-position: 62% 0, 0 58%; background-repeat: no-repeat; }
+.hm-cover--signature .hm-cover__kind, .hm-cover--gift .hm-cover__kind { color: var(--pl-blush); }
+
+/* ───────── 05 One of a kind ───────── */
+.hm-one { background: var(--color-brand); color: var(--color-on-brand); }
+.hm-one__in { display: grid; gap: var(--space-7) var(--grid-gap); grid-template-columns: minmax(0, 1fr); align-items: end; }
+@media (min-width: 900px) { .hm-one__in { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.hm-one__num { font-family: var(--font-display); font-size: clamp(6rem, 22vw, 15rem); line-height: 0.82; margin: 0; color: var(--color-on-brand); }
+.hm-one__num i { color: var(--color-accent-soft); }
+.hm-one__copy { display: grid; gap: var(--space-4); justify-items: start; }
+.hm-one__copy .pl-h1 { color: var(--color-on-brand); }
+.hm-one__copy .pl-data { color: var(--color-accent-soft); }
+.hm-one__rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; width: 100%; border-block-start: 1px solid rgb(233 196 192 / 0.4); }
+.hm-one__rules li { display: flex; gap: var(--space-3); align-items: baseline; padding-block: var(--space-3); border-block-end: 1px solid rgb(233 196 192 / 0.4); }
+.hm-one__rules .pl-seal { background: var(--color-accent-soft); flex: none; }
+
+/* ───────── choice chips built on real radio inputs (06 and 07) ───────── */
+.hm-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hm-opt { position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 16px; font-weight: 500; font-size: 0.9375rem; color: var(--color-brand); border: var(--border); background: var(--color-surface); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.hm-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hm-opt:has(input:checked) { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+.hm-opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .hm-opt:hover { border-color: var(--color-brand); } }
+.hm-fs { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--space-3); }
+.hm-fs legend { padding: 0; margin-block-end: var(--space-3); font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--leading-heading); color: var(--color-brand); }
+.hm-fs .pl-help { max-width: 52ch; }
+
+/* ───────── 06 Discover your style ───────── */
+.hm-quiz { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-quiz { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.hm-quiz__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-quiz__panel { display: grid; gap: var(--space-5); padding: var(--space-5); background: var(--color-surface); border: var(--border-strong); min-height: 320px; align-content: space-between; }
+.hm-quiz__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.hm-quiz__dots { display: flex; gap: 6px; }
+.hm-quiz__dots i { width: 28px; height: 3px; background: var(--color-line); }
+.hm-quiz__dots i.is-on { background: var(--color-brand); }
+.hm-quiz__nav { display: flex; justify-content: space-between; gap: var(--space-3); }
+.hm-result { display: grid; gap: var(--space-3); }
+.hm-result dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--space-4); margin: 0; font-size: 0.9375rem; }
+.hm-result dt { font: 400 var(--text-data)/1.9 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.hm-result dd { margin: 0; font-weight: 500; }
+
+/* ───────── 07 Gift finder ───────── */
+.hm-gift { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); padding: var(--space-5); border: var(--border-strong); position: relative; }
+.hm-gift::after { content: ""; position: absolute; inset-block-start: -1px; inset-inline-end: -1px; width: 44px; height: 44px; background: var(--color-accent); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .hm-gift::after { clip-path: polygon(0 0, 100% 0, 0 100%); }
+@media (min-width: 900px) { .hm-gift { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding: var(--space-7); } }
+.hm-gift__intro { display: grid; gap: var(--space-4); align-content: start; }
+.hm-gift__form { display: grid; gap: var(--space-6); }
+.hm-gift__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); border-block-start: var(--border); padding-block-start: var(--space-5); }
+.hm-note { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); border: var(--border); font-size: var(--text-small); }
+
+/* ───────── 08 Story ───────── */
+.hm-story__list { margin: 0; padding: 0; list-style: none; width: 100%; border-block-start: var(--border); }
+.hm-story__list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-block-end: var(--border); }
+.hm-story__list .pl-icon { color: var(--color-brand); }
+.hm-story__list b { display: block; font-weight: 600; }
+.hm-story__list span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-frame { position: relative; }
+
+/* ───────── 09 Trust ───────── */
+.hm-trust { display: grid; gap: var(--space-6) var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .hm-trust { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.hm-grades { margin: 0; padding: 0; list-style: none; border-block-start: var(--border-strong); }
+.hm-grades li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-4); align-items: start; padding-block: var(--space-4); border-block-end: var(--border); }
+.hm-grades b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; color: var(--color-brand); }
+.hm-grades span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-proofs { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--grid-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.hm-proofs li { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); background: var(--color-surface); }
+.hm-proofs .pl-icon { color: var(--color-brand); }
+.hm-proofs b { font-weight: 600; }
+.hm-proofs span { font-size: var(--text-small); color: var(--color-text-muted); }
+.hm-tbc { font: 400 var(--text-data)/1.6 var(--font-data); color: var(--color-error); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-line > span, .hm-still { animation: hm-fade 150ms ease backwards; }
+  .hm-intro { display: none !important; }
+  .hm-rule.is-waiting { clip-path: inset(0); }
+  .hm-link .pl-icon, .hm-cat__end .pl-icon { transition: none; }
+}
+
+:root{color-scheme:light}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--color-brand)}
+</style>
+
+<div class="hm-intro" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+
+<div class="hm-top">
+  <p class="pl-strip">Every piece is one of one</p>
+  <div class="pl-container">
+    <nav class="pl-nav" aria-label="Main">
+      <a class="pl-nav__logo" href="#top" aria-label="Pliette home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2798.7 1107" role="img" aria-label="Pliette"><g transform="translate(120 120)"><defs><clipPath id="wp1l"><polygon points="-60,-60 1566.4,-60 1167.1,927 -60,927"/></clipPath><clipPath id="wp1r"><polygon points="1566.4,-60 2618.7,-60 2618.7,927 1167.1,927"/></clipPath></defs><g clip-path="url(#wp1l)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#5C1426"/></g><g clip-path="url(#wp1r)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#B5475A"/></g></g></svg></a>
+      <ul class="pl-nav__links">
+        <li><a class="pl-nav__link" href="#new">New arrivals</a></li><li><a class="pl-nav__link" href="#categories">Categories</a></li><li><a class="pl-nav__link" href="#edits">The edits</a></li><li><a class="pl-nav__link" href="#one">One of a kind</a></li><li><a class="pl-nav__link" href="#gift">Gift finder</a></li>
+      </ul>
+      <div class="pl-nav__actions">
+        <a class="pl-icon-btn" href="#top" aria-label="Search"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+        <a class="pl-icon-btn" href="#top" aria-label="Wishlist"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z"/></svg></a>
+        <a class="pl-icon-btn" href="#top" aria-label="Bag"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg></a>
+        <button class="pl-icon-btn pl-nav__toggle" data-pl-menu-button aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      </div>
+      <ul class="pl-menu" id="menu"><li style="--i:0"><a href="#new">New arrivals</a></li><li style="--i:1"><a href="#categories">Categories</a></li><li style="--i:2"><a href="#edits">The edits</a></li><li style="--i:3"><a href="#one">One of a kind</a></li><li style="--i:4"><a href="#gift">Gift finder</a></li></ul>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <!-- 01 Hero -->
+  <section class="hm-hero" aria-labelledby="hero-title">
+    <div class="pl-container hm-hero__in">
+      <div class="hm-hero__copy">
+        <p class="pl-data">Curated finds in lingerie, sleepwear, swimwear and homewear</p>
+        <h1 class="hm-hero__title" id="hero-title"><span class="hm-line"><span style="--i:0">Found once.</span></span><span class="hm-line"><span style="--i:1"><i>Folded with care.</i></span></span></h1>
+        <p class="hm-hero__sub">We choose single pieces from well-known labels, check every seam and tell you exactly what condition each one is in. When a piece is gone, it is gone.</p>
+        <div class="pl-cluster hm-hero__cta"><a class="pl-btn" href="#new">See new arrivals</a><a class="pl-btn pl-btn--secondary" href="#trust">How we grade condition</a></div>
+      </div>
+      <div class="hm-still" aria-hidden="true">
+        <div class="hm-tissue"></div>
+        <span class="hm-sealer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 78" role="img" aria-label="Pliette tag mark"><path d="M3 3H43L59 19V75H3Z" fill="none" stroke="#FBF8F4" stroke-width="2.5" stroke-linejoin="round"/><path d="M43 3V19H59Z" fill="#E9C4C0" stroke="#FBF8F4" stroke-width="2.5" stroke-linejoin="round"/><path transform="translate(13.81 56.85) scale(0.05507)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119Z" fill="#FBF8F4"/></svg></span>
+        <div class="hm-tag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2798.7 1107" role="img" aria-label="Pliette"><g transform="translate(120 120)"><defs><clipPath id="wp3l"><polygon points="-60,-60 1566.4,-60 1167.1,927 -60,927"/></clipPath><clipPath id="wp3r"><polygon points="1566.4,-60 2618.7,-60 2618.7,927 1167.1,927"/></clipPath></defs><g clip-path="url(#wp3l)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#5C1426"/></g><g clip-path="url(#wp3r)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#B5475A"/></g></g></svg><ul><li>Chosen by hand</li><li>Condition stated</li><li>1 of 1 <span class="pl-seal"></span></li></ul></div>
+      </div>
+    </div>
+  </section>
+  <div class="pl-container">
+    <ul class="hm-facts">
+      <li><b>Hand-picked</b><span>From labels you already know</span></li>
+      <li><b>Four grades</b><span>Condition stated on every piece</span></li>
+      <li><b>One of one</b><span>No restocks, no repeats</span></li>
+      <li><b>Measured flat</b><span>Sizes given in centimetres</span></li>
+    </ul>
+  </div>
+
+  <!-- 02 New arrivals -->
+  <section class="hm-section" id="new" aria-labelledby="new-title">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><div class="hm-head__row"><h2 class="hm-head__title" id="new-title">This week's finds</h2><a class="hm-link" href="#new">All new arrivals <svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div><p class="hm-head__text">The newest pieces, listed once. Each card shows the brand, size, condition and how many exist.</p></div>
+      <div class="pl-products">
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWT</span><span class="pl-badge pl-badge--solid">New in</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z"/></svg></button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New with tags</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div></article>
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">LN</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z"/></svg></button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Like new</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div></article>
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWOT</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist"><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z"/></svg></button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New, no tags</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">&lt;n&gt; available</span></div></div></article>
+        <article class="pl-card pl-card--sold"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge pl-badge--sold">Sold</span></div></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Pre-loved</span><div class="pl-card__row"><span class="pl-card__price">Sold</span><span class="pl-card__stock">Gone to a good home</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Categories -->
+  <section class="hm-section" id="categories" aria-labelledby="cat-title">
+    <div class="pl-container hm-cats">
+      <div class="hm-cats__intro"><div class="hm-rule"></div><h2 class="hm-head__title" id="cat-title">Find it by kind</h2><p class="hm-head__text">Six drawers. Open one to see every piece in it, newest first.</p></div>
+      <ul class="hm-cats__list">
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Lingerie</span><span class="hm-cat__desc">Bras, bralettes, bodysuits and sets</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Underwear</span><span class="hm-cat__desc">Briefs, shorts and everyday basics</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Homewear</span><span class="hm-cat__desc">Lounge sets, knits and soft layers</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Sleepwear</span><span class="hm-cat__desc">Pyjamas, slips and nightdresses</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Swimwear</span><span class="hm-cat__desc">One-pieces, two-pieces and cover-ups</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Robes</span><span class="hm-cat__desc">Satin, cotton and towelling</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 The curated edit -->
+  <section class="hm-section" id="edits" aria-labelledby="edits-title">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><div class="hm-head__row"><h2 class="hm-head__title" id="edits-title">The edits</h2><a class="hm-link" href="#edits">All edits <svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div><p class="hm-head__text">Small groups of pieces chosen around one idea. They change as pieces arrive and sell.</p></div>
+      <ul class="hm-edits">
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--soft"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Soft</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Soft Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--summer"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Summer</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Summer Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--lounge"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Lounge</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Lounge Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--signature"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Signature</span></div><span class="pl-card__corner" style="background:var(--color-accent-soft)"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Signature Finds</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--gift"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Gift</span></div><span class="pl-card__corner" style="background:var(--color-accent-soft)"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Gift Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 One of a kind -->
+  <section class="hm-section hm-one" id="one" aria-labelledby="one-title">
+    <div class="pl-container hm-one__in">
+      <p class="hm-one__num" aria-hidden="true">1 <i>of</i> 1</p>
+      <div class="hm-one__copy">
+        <p class="pl-data">One of a kind</p>
+        <h2 class="pl-h1" id="one-title">When there is one, <i>we say one.</i></h2>
+        <p class="pl-text">Most of what we find comes as a single piece in a single size. We do not restock, and we do not invent urgency.</p>
+        <ul class="hm-one__rules">
+          <li><span class="pl-seal"></span><span>The 1 of 1 mark appears only when exactly one piece exists.</span></li>
+          <li><span class="pl-seal"></span><span>If we hold more than one, the card shows the real number.</span></li>
+          <li><span class="pl-seal"></span><span>Sold pieces stay visible and are marked as sold.</span></li>
+        </ul>
+        <a class="pl-btn pl-btn--on-brand" href="#one">See single pieces</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Discover your style -->
+  <section class="hm-section" id="style" aria-labelledby="style-title">
+    <div class="pl-container hm-quiz" data-hm-quiz>
+      <div class="hm-quiz__intro"><div class="hm-rule"></div><h2 class="hm-head__title" id="style-title">Discover your style</h2><p class="hm-head__text">Four short questions. Skip any you like. We use your answers to narrow the pieces we show you.</p></div>
+      <div class="hm-quiz__panel">
+        <div class="hm-quiz__bar"><span class="pl-data" data-hm-count aria-live="polite">Question 1 of 4</span><span class="hm-quiz__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div>
+          <fieldset class="hm-fs" data-step data-q="Mood"><legend>What are you drawn to?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-mood" value="Soft and delicate">Soft and delicate</label><label class="hm-opt"><input type="radio" name="q-mood" value="Clean and minimal">Clean and minimal</label><label class="hm-opt"><input type="radio" name="q-mood" value="Rich and classic">Rich and classic</label><label class="hm-opt"><input type="radio" name="q-mood" value="Bright and playful">Bright and playful</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Occasion" hidden><legend>What is it for?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-occ" value="Every day">Every day</label><label class="hm-opt"><input type="radio" name="q-occ" value="Sleep">Sleep</label><label class="hm-opt"><input type="radio" name="q-occ" value="At home">At home</label><label class="hm-opt"><input type="radio" name="q-occ" value="Holiday">Holiday</label><label class="hm-opt"><input type="radio" name="q-occ" value="A special occasion">A special occasion</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Kind" hidden><legend>Which kind of piece?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-kind" value="Lingerie">Lingerie</label><label class="hm-opt"><input type="radio" name="q-kind" value="Underwear">Underwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Homewear">Homewear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Sleepwear">Sleepwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Swimwear">Swimwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Robes">Robes</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Budget" hidden><legend>What would you like to spend?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-bud" value="&lt;lowest band&gt;">&lt;lowest band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="&lt;middle band&gt;">&lt;middle band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="&lt;highest band&gt;">&lt;highest band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="No limit">No limit</label></div><p class="pl-help">Price bands in EGP are set once real prices exist.</p></fieldset>
+          <div class="hm-result" data-step hidden><h3 class="pl-h2" tabindex="-1">Here is what you chose</h3><dl data-hm-summary></dl><p class="pl-help">On the live site this opens the listing filtered by these answers. No products are connected yet, so there is nothing to show.</p><div><button class="pl-btn pl-btn--secondary" type="button" data-hm-restart>Start again</button></div></div>
+        </div>
+        <div class="hm-quiz__nav"><button class="pl-btn pl-btn--quiet" type="button" data-hm-back>Back</button><button class="pl-btn" type="button" data-hm-next>Next</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Gift finder -->
+  <section class="hm-section" id="gift" aria-labelledby="gift-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="hm-gift">
+        <div class="hm-gift__intro"><p class="pl-data">Gift finder</p><h2 class="hm-head__title" id="gift-title">Choosing for her?</h2><p class="hm-head__text">Answer what you know and leave the rest. We will point you to pieces that are hard to get wrong.</p>
+          <div class="hm-note"><b>Not sure of her size?</b><span>Robes and accessories are the safest choices. They fit across several sizes.</span></div></div>
+        <form class="hm-gift__form" data-hm-gift>
+          <fieldset class="hm-fs" data-q="Occasion"><legend>What is the occasion?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-occ" value="Birthday">Birthday</label><label class="hm-opt"><input type="radio" name="g-occ" value="Anniversary">Anniversary</label><label class="hm-opt"><input type="radio" name="g-occ" value="Wedding or engagement">Wedding or engagement</label><label class="hm-opt"><input type="radio" name="g-occ" value="No occasion">No occasion</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Gift"><legend>What kind of gift?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-kind" value="A robe">A robe</label><label class="hm-opt"><input type="radio" name="g-kind" value="Sleepwear">Sleepwear</label><label class="hm-opt"><input type="radio" name="g-kind" value="Homewear">Homewear</label><label class="hm-opt"><input type="radio" name="g-kind" value="Accessories">Accessories</label><label class="hm-opt"><input type="radio" name="g-kind" value="Help me choose">Help me choose</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Her size"><legend>Do you know her size?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-size" value="XS">XS</label><label class="hm-opt"><input type="radio" name="g-size" value="S">S</label><label class="hm-opt"><input type="radio" name="g-size" value="M">M</label><label class="hm-opt"><input type="radio" name="g-size" value="L">L</label><label class="hm-opt"><input type="radio" name="g-size" value="XL">XL</label><label class="hm-opt"><input type="radio" name="g-size" value="I do not know">I do not know</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Her taste"><legend>What does she usually wear?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-taste" value="Soft colours">Soft colours</label><label class="hm-opt"><input type="radio" name="g-taste" value="Dark colours">Dark colours</label><label class="hm-opt"><input type="radio" name="g-taste" value="Prints">Prints</label><label class="hm-opt"><input type="radio" name="g-taste" value="I am not sure">I am not sure</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Budget"><legend>What would you like to spend?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-bud" value="&lt;lowest band&gt;">&lt;lowest band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="&lt;middle band&gt;">&lt;middle band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="&lt;highest band&gt;">&lt;highest band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="No limit">No limit</label></div></fieldset>
+          <div class="hm-gift__foot"><button class="pl-btn" type="submit">Find a gift</button><span class="pl-small">Every order is folded in tissue and sealed.</span></div>
+          <div class="hm-result hm-note" data-hm-gift-result hidden><b>Your answers</b><dl></dl><span>On the live site this opens matching pieces. No products are connected yet.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Brand story -->
+  <section class="hm-section" id="story" aria-labelledby="story-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="pl-editorial pl-editorial--flip">
+        <div class="pl-editorial__media hm-frame"><div class="hm-ph">Photo · hands folding a piece into tissue, no face or body</div></div>
+        <div class="pl-editorial__body"><div class="hm-rule" style="width:100%"></div><p class="pl-data">Our story</p><h2 class="hm-head__title" id="story-title">We keep <i>very few</i> of the pieces we look at.</h2>
+          <p class="pl-text">Pliette began with a simple habit: looking carefully. We search for pieces from labels with a name for quality, turn each one inside out, and only list what we would be glad to receive ourselves.</p>
+          <ul class="hm-story__list">
+            <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><div><b>Chosen by hand</b><span>Every piece is picked by a person, one at a time.</span></div></li>
+            <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-2 6 2 9 0s6-2 9 0M3 12c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0"/></svg><div><b>Checked seam by seam</b><span>Fabric, stitching, elastic, fastenings and labels.</span></div></li>
+            <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/><circle cx="8" cy="7.5" r="1.1"/></svg><div><b>Described as it is</b><span>Condition, measurements and any flaw, in plain words.</span></div></li>
+          </ul>
+          <a class="hm-link" href="#story">Read how we choose <svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Trust and transparency -->
+  <section class="hm-section" id="trust" aria-labelledby="trust-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><h2 class="hm-head__title" id="trust-title">Nothing left unsaid</h2><p class="hm-head__text">Before you buy, you know the condition, the measurements, the fabric and the terms.</p></div>
+      <div class="hm-trust">
+        <ul class="hm-grades" aria-label="Condition grades">
+          <li><span class="pl-badge" style="justify-self:start">NWT</span><div><b>New with tags</b><span>Never worn. The original tags are still attached.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">NWOT</span><div><b>New, no tags</b><span>Never worn. Tags removed or missing.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">LN</span><div><b>Like new</b><span>Worn once or twice. No visible signs of wear.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">PL</span><div><b>Pre-loved</b><span>Worn. Any sign of wear is photographed and described.</span></div></li>
+        </ul>
+        <ul class="hm-proofs">
+          <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4.5M15 8v3M19 8v2"/></svg><b>Measured flat</b><span>Each piece is measured in centimetres, next to the size on its label.</span></li>
+          <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c3-2 6 2 9 0s6-2 9 0M3 12c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0"/></svg><b>Fabric as labelled</b><span>Composition is copied from the care label, never guessed.</span></li>
+          <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><b>Flaws shown</b><span>A flaw gets its own photograph and a line in the description.</span></li>
+          <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg><b>Exchanges</b><span>The terms are shown on every product page before you pay.</span><span class="hm-tbc">&lt;exchange window and conditions to be decided&gt;</span></li>
+          <li><svg class="pl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.500l5 5L20 6.500"/></svg><b>Underwear and swimwear</b><span class="hm-tbc">&lt;rule to be decided, for example: sold only when new&gt;</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Newsletter -->
+  <section id="newsletter" aria-labelledby="nl-title">
+    <div class="pl-container" style="padding-block-end:var(--space-8)">
+      <div class="pl-newsletter">
+        <div class="pl-stack"><p class="pl-data">First look</p><h2 class="pl-h1" id="nl-title">New finds, <i>before they are gone.</i></h2><p class="pl-text">One email when new pieces arrive. Each piece is listed once, so early matters.</p></div>
+        <form class="pl-newsletter__form" data-pl-newsletter data-msg-invalid="Enter an email address like name@example.com." novalidate>
+          <label class="pl-label" for="nl">Email address</label>
+          <input class="pl-input" id="nl" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nl-help" required>
+          <button class="pl-btn pl-btn--on-brand" type="submit">Subscribe</button>
+          <p class="pl-help" id="nl-help" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 11 Footer -->
+<div class="pl-container">
+  <footer class="pl-footer">
+    <div class="pl-footer__cols">
+      <div class="pl-footer__brand"><div class="pl-footer__logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2798.7 1107" role="img" aria-label="Pliette"><g transform="translate(120 120)"><defs><clipPath id="wp4l"><polygon points="-60,-60 1566.4,-60 1167.1,927 -60,927"/></clipPath><clipPath id="wp4r"><polygon points="1566.4,-60 2618.7,-60 2618.7,927 1167.1,927"/></clipPath></defs><g clip-path="url(#wp4l)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#5C1426"/></g><g clip-path="url(#wp4r)"><path transform="translate(-36 719)" d="M36 148V-340V-528H178V-365H185Q196 -424 218.0 -463.5Q240 -503 274.5 -522.5Q309 -542 358 -542Q420 -542 463.5 -510.5Q507 -479 529.5 -417.5Q552 -356 552 -266Q552 -169 526.5 -107.0Q501 -45 457.0 -15.5Q413 14 357 14Q312 14 277.5 -5.0Q243 -24 220.5 -63.5Q198 -103 189 -163H180Q185 -134 189.0 -102.5Q193 -71 195.5 -40.5Q198 -10 198 18V148ZM296 -119Q328 -119 348.5 -139.0Q369 -159 378.5 -191.5Q388 -224 388 -260Q388 -300 377.5 -332.5Q367 -365 346.5 -384.5Q326 -404 296 -404Q277 -404 259.0 -395.5Q241 -387 227.0 -369.5Q213 -352 204.5 -325.0Q196 -298 196 -260V-254Q196 -224 202.0 -202.0Q208 -180 218.0 -164.0Q228 -148 241.0 -138.0Q254 -128 268.0 -123.5Q282 -119 296 -119ZM570.0 0V-700H732.0V0ZM764.0 0V-528H926.0V0ZM844.0 -566Q798.0 -566 773.5 -585.5Q749.0 -605 749.0 -642Q749.0 -680 773.5 -699.5Q798.0 -719 844.0 -719Q891.0 -719 915.5 -699.0Q940.0 -679 940.0 -642Q940.0 -606 915.5 -586.0Q891.0 -566 844.0 -566ZM1209.0 14Q1134.0 14 1083.5 -7.5Q1033.0 -29 1002.0 -66.5Q971.0 -104 957.5 -152.0Q944.0 -200 944.0 -253Q944.0 -310 958.5 -362.0Q973.0 -414 1003.5 -454.5Q1034.0 -495 1082.5 -518.5Q1131.0 -542 1199.0 -542Q1267.0 -542 1315.5 -518.5Q1364.0 -495 1393.0 -453.0Q1422.0 -411 1430.5 -356.0Q1439.0 -301 1428.0 -237L1045.0 -231V-319L1304.0 -324L1283.0 -273Q1289.0 -319 1281.5 -350.5Q1274.0 -382 1254.0 -398.5Q1234.0 -415 1199.0 -415Q1162.0 -415 1140.0 -396.0Q1118.0 -377 1109.0 -342.5Q1100.0 -308 1100.0 -261Q1100.0 -180 1127.0 -143.0Q1154.0 -106 1210.0 -106Q1234.0 -106 1250.0 -112.0Q1266.0 -118 1276.0 -129.5Q1286.0 -141 1290.0 -157.5Q1294.0 -174 1293.0 -195L1441.0 -187Q1444.0 -154 1434.5 -119.0Q1425.0 -84 1399.0 -54.0Q1373.0 -24 1326.5 -5.0Q1280.0 14 1209.0 14ZM1666.0 12Q1573.0 12 1527.5 -35.5Q1482.0 -83 1482.0 -183V-402H1424.0V-504H1427.0Q1489.0 -512 1515.0 -545.5Q1541.0 -579 1547.0 -647V-649H1642.0V-528H1763.0V-398H1642.0V-198Q1642.0 -160 1660.5 -144.0Q1679.0 -128 1706.0 -128Q1720.0 -128 1735.0 -132.0Q1750.0 -136 1763.0 -143V-2Q1732.0 7 1708.0 9.5Q1684.0 12 1666.0 12ZM1994.0 12Q1901.0 12 1855.5 -35.5Q1810.0 -83 1810.0 -183V-402H1752.0V-504H1755.0Q1817.0 -512 1843.0 -545.5Q1869.0 -579 1875.0 -647V-649H1970.0V-528H2091.0V-398H1970.0V-198Q1970.0 -160 1988.5 -144.0Q2007.0 -128 2034.0 -128Q2048.0 -128 2063.0 -132.0Q2078.0 -136 2091.0 -143V-2Q2060.0 7 2036.0 9.5Q2012.0 12 1994.0 12ZM2362.0 14Q2287.0 14 2236.5 -7.5Q2186.0 -29 2155.0 -66.5Q2124.0 -104 2110.5 -152.0Q2097.0 -200 2097.0 -253Q2097.0 -310 2111.5 -362.0Q2126.0 -414 2156.5 -454.5Q2187.0 -495 2235.5 -518.5Q2284.0 -542 2352.0 -542Q2420.0 -542 2468.5 -518.5Q2517.0 -495 2546.0 -453.0Q2575.0 -411 2583.5 -356.0Q2592.0 -301 2581.0 -237L2198.0 -231V-319L2457.0 -324L2436.0 -273Q2442.0 -319 2434.5 -350.5Q2427.0 -382 2407.0 -398.5Q2387.0 -415 2352.0 -415Q2315.0 -415 2293.0 -396.0Q2271.0 -377 2262.0 -342.5Q2253.0 -308 2253.0 -261Q2253.0 -180 2280.0 -143.0Q2307.0 -106 2363.0 -106Q2387.0 -106 2403.0 -112.0Q2419.0 -118 2429.0 -129.5Q2439.0 -141 2443.0 -157.5Q2447.0 -174 2446.0 -195L2594.0 -187Q2597.0 -154 2587.5 -119.0Q2578.0 -84 2552.0 -54.0Q2526.0 -24 2479.5 -5.0Q2433.0 14 2362.0 14Z" fill="#B5475A"/></g></g></svg></div><p class="pl-small" style="max-width:32ch">Found once. Folded with care. Every piece is chosen by hand and described honestly.</p></div>
+      <nav aria-label="Shop"><p class="pl-data">Shop</p><ul class="pl-footer__list"><li><a href="#new">New arrivals</a></li><li><a href="#categories">Categories</a></li><li><a href="#edits">The edits</a></li><li><a href="#one">One of a kind</a></li><li><a href="#gift">Gift finder</a></li></ul></nav>
+      <nav aria-label="Help"><p class="pl-data">Help</p><ul class="pl-footer__list"><li><a href="#trust">Condition guide</a></li><li><a href="#trust">Size guide</a></li><li><a href="#trust">Shipping</a></li><li><a href="#trust">Exchanges</a></li></ul></nav>
+      <nav aria-label="About"><p class="pl-data">About</p><ul class="pl-footer__list"><li><a href="#story">Our story</a></li><li><a href="#top">Contact</a></li><li><a href="#top" lang="ar">العربية</a></li></ul></nav>
+    </div>
+    <div class="pl-footer__base"><span class="pl-data">© Pliette</span><span class="pl-data">Cairo, Egypt</span></div>
+  </footer>
+</div>
+
+<script>
+/* Pliette component behaviour. No dependencies. Everything is opt-in through data attributes,
+   so server-rendered (Blade) markup works without it and gains behaviour when it loads. */
+(function () {
+  'use strict';
+
+  // Toggle buttons: wishlist hearts and filter chips. State lives in aria-pressed.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-pl-toggle]');
+    if (!t) return;
+    var on = t.getAttribute('aria-pressed') !== 'true';
+    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var label = t.getAttribute(on ? 'data-label-on' : 'data-label-off');
+    if (label) t.setAttribute('aria-label', label);
+    t.dispatchEvent(new CustomEvent('pl:toggle', { bubbles: true, detail: { pressed: on } }));
+  });
+
+  // Mobile menu: the nav gets .is-open, the button mirrors it in aria-expanded. Escape closes.
+  document.querySelectorAll('[data-pl-menu-button]').forEach(function (btn) {
+    var nav = btn.closest('.pl-nav');
+    function set(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', btn.getAttribute(open ? 'data-label-close' : 'data-label-open'));
+    }
+    btn.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+    nav.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); } });
+  });
+
+  // Gallery: a thumb swaps the main image, its alt text and the caption.
+  document.querySelectorAll('[data-pl-gallery]').forEach(function (g) {
+    var main = g.querySelector('[data-pl-gallery-main]');
+    var label = g.querySelector('[data-pl-gallery-label]');
+    var count = g.querySelector('[data-pl-gallery-count]');
+    var thumbs = [].slice.call(g.querySelectorAll('.pl-gallery__thumb'));
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        thumbs.forEach(function (o) { o.removeAttribute('aria-current'); });
+        t.setAttribute('aria-current', 'true');
+        var img = t.querySelector('img');
+        main.src = t.getAttribute('data-full') || img.src;
+        main.alt = img.alt;
+        if (label) label.textContent = t.getAttribute('data-label') || '';
+        if (count) count.textContent = (i + 1) + ' / ' + thumbs.length;
+      });
+    });
+  });
+
+  // Search: show the clear button only when there is text.
+  document.querySelectorAll('[data-pl-search]').forEach(function (s) {
+    var input = s.querySelector('.pl-search__input');
+    var clear = s.querySelector('[data-pl-search-clear]');
+    if (!input || !clear) return;
+    function sync() { clear.hidden = !input.value; }
+    input.addEventListener('input', sync);
+    clear.addEventListener('click', function () { input.value = ''; sync(); input.focus(); input.dispatchEvent(new Event('input', { bubbles: true })); });
+    sync();
+  });
+
+  // Clear all filters inside the nearest [data-pl-filters].
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-pl-filters-clear]');
+    if (!c) return;
+    var root = c.closest('[data-pl-filters]');
+    root.querySelectorAll('[aria-pressed="true"]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    root.querySelectorAll('input[type="checkbox"]').forEach(function (b) { b.checked = false; });
+    root.querySelectorAll('input[type="number"]').forEach(function (b) { b.value = ''; });
+  });
+
+  // Email validation message for newsletter forms. Submission itself is the backend's job:
+  // the form fires "pl:subscribe" and the page decides what to do with it.
+  document.querySelectorAll('[data-pl-newsletter]').forEach(function (f) {
+    var input = f.querySelector('input[type="email"]');
+    var help = f.querySelector('.pl-help');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = input.value.trim() !== '' && input.checkValidity();
+      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) { help.textContent = f.getAttribute('data-msg-invalid'); input.focus(); return; }
+      help.textContent = '';
+      f.dispatchEvent(new CustomEvent('pl:subscribe', { bubbles: true, detail: { email: input.value.trim(), help: help } }));
+    });
+  });
+
+  // Swap button: shows its "done" label for a moment when the page calls plDone(button).
+  window.plDone = function (btn, ms) {
+    btn.classList.add('is-done');
+    clearTimeout(btn._plT);
+    btn._plT = setTimeout(function () { btn.classList.remove('is-done'); }, ms || 1600);
+  };
+})();
+
+</script>
+<script>
+/* Pliette homepage behaviour: intro once per session, section rules that draw once,
+   the style quiz and the gift finder. Neither finder has product data yet, so both end
+   in a summary of the customer's choices instead of results. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Intro: three panels fold away, once per session. Any tap, key or scroll ends it.
+  var seen = false;
+  try { seen = sessionStorage.getItem('pl-intro') === '1'; sessionStorage.setItem('pl-intro', '1'); } catch (e) {}
+  if (!reduce && !seen) {
+    root.classList.add('is-intro');
+    var end = function () { root.classList.remove('is-intro'); ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { window.removeEventListener(n, end); }); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { window.addEventListener(n, end, { passive: true }); });
+    setTimeout(end, 1700);
+  }
+
+  // Section rules draw across the first time their section is seen. Only the rule waits:
+  // headings and content are always visible.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('is-waiting'); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.hm-rule').forEach(function (r) {
+      if (r.getBoundingClientRect().top > window.innerHeight) { r.classList.add('is-waiting'); void r.offsetWidth; io.observe(r); }
+    });
+  }
+
+  function picked(scope) {
+    var out = [];
+    scope.querySelectorAll('fieldset[data-q]').forEach(function (f) {
+      var c = f.querySelector('input:checked');
+      out.push([f.getAttribute('data-q'), c ? c.value : null]);
+    });
+    return out;
+  }
+  function fillSummary(dl, rows, empty) {
+    dl.textContent = '';
+    rows.forEach(function (r) {
+      var dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0]; dd.textContent = r[1] || empty;
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+
+  // 06 Style quiz: one question at a time, Back and Next, then a summary.
+  var quiz = document.querySelector('[data-hm-quiz]');
+  if (quiz) {
+    var steps = [].slice.call(quiz.querySelectorAll('[data-step]'));
+    var dots = [].slice.call(quiz.querySelectorAll('.hm-quiz__dots i'));
+    var count = quiz.querySelector('[data-hm-count]');
+    var back = quiz.querySelector('[data-hm-back]');
+    var next = quiz.querySelector('[data-hm-next]');
+    var at = 0, last = steps.length - 1;
+    var show = function (i, focus) {
+      at = i;
+      steps.forEach(function (s, n) { s.hidden = n !== i; });
+      dots.forEach(function (d, n) { d.classList.toggle('is-on', n <= i); });
+      back.disabled = i === 0;
+      next.hidden = i === last;
+      count.textContent = i === last ? 'Your choices' : 'Question ' + (i + 1) + ' of ' + last;
+      if (i === last) fillSummary(quiz.querySelector('[data-hm-summary]'), picked(quiz), 'No preference');
+      if (focus) { var t = steps[i].querySelector('input, [tabindex]'); if (t) t.focus({ preventScroll: true }); }
+    };
+    back.addEventListener('click', function () { if (at > 0) show(at - 1, true); });
+    next.addEventListener('click', function () { if (at < last) show(at + 1, true); });
+    quiz.querySelector('[data-hm-restart]').addEventListener('click', function () {
+      quiz.querySelectorAll('input:checked').forEach(function (c) { c.checked = false; });
+      show(0, true);
+    });
+    show(0, false);
+  }
+
+  // 07 Gift finder: all questions visible, one button, then a summary line.
+  var gift = document.querySelector('[data-hm-gift]');
+  if (gift) {
+    gift.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var box = gift.querySelector('[data-hm-gift-result]');
+      fillSummary(box.querySelector('dl'), picked(gift), 'Not chosen');
+      box.hidden = false;
+      box.setAttribute('tabindex', '-1');
+      box.focus({ preventScroll: false });
+    });
+  }
+})();
+
+</script>
+<script>
+// design-phase wiring: no mailing service is connected
+document.addEventListener('pl:subscribe',function(e){e.detail.help.textContent='Design preview. No address was stored.';});
+</script>

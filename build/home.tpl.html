@@ -1,0 +1,258 @@
+<title>Pliette Homepage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Markazi+Text:wght@400;500&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+{{css:public/css/pliette.css}}
+{{css:public/css/home.css}}
+{{css:build/legacy-hero.css}}
+:root{color-scheme:light}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--color-brand)}
+</style>
+
+<div class="hm-intro" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+
+<div class="hm-top">
+  <p class="pl-strip">Every piece is one of one</p>
+  <div class="pl-container">
+    <nav class="pl-nav" aria-label="Main">
+      <a class="pl-nav__logo" href="#top" aria-label="Pliette home">{{svg:logo/pliette-wordmark-primary.svg}}</a>
+      <ul class="pl-nav__links">
+        <li><a class="pl-nav__link" href="#new">New arrivals</a></li><li><a class="pl-nav__link" href="#categories">Categories</a></li><li><a class="pl-nav__link" href="#edits">The edits</a></li><li><a class="pl-nav__link" href="#one">One of a kind</a></li><li><a class="pl-nav__link" href="#gift">Gift finder</a></li>
+      </ul>
+      <div class="pl-nav__actions">
+        <a class="pl-icon-btn" href="#top" aria-label="Search">{{icon:search}}</a>
+        <a class="pl-icon-btn" href="#top" aria-label="Wishlist">{{icon:wishlist}}</a>
+        <a class="pl-icon-btn" href="#top" aria-label="Bag">{{icon:bag}}</a>
+        <button class="pl-icon-btn pl-nav__toggle" data-pl-menu-button aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">{{icon:menu}}</button>
+      </div>
+      <ul class="pl-menu" id="menu"><li style="--i:0"><a href="#new">New arrivals</a></li><li style="--i:1"><a href="#categories">Categories</a></li><li style="--i:2"><a href="#edits">The edits</a></li><li style="--i:3"><a href="#one">One of a kind</a></li><li style="--i:4"><a href="#gift">Gift finder</a></li></ul>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <!-- 01 Hero -->
+  <section class="hm-hero" aria-labelledby="hero-title">
+    <div class="pl-container hm-hero__in">
+      <div class="hm-hero__copy">
+        <p class="pl-data">Curated finds in lingerie, sleepwear, swimwear and homewear</p>
+        <h1 class="hm-hero__title" id="hero-title"><span class="hm-line"><span style="--i:0">Found once.</span></span><span class="hm-line"><span style="--i:1"><i>Folded with care.</i></span></span></h1>
+        <p class="hm-hero__sub">We choose single pieces from well-known labels, check every seam and tell you exactly what condition each one is in. When a piece is gone, it is gone.</p>
+        <div class="pl-cluster hm-hero__cta"><a class="pl-btn" href="#new">See new arrivals</a><a class="pl-btn pl-btn--secondary" href="#trust">How we grade condition</a></div>
+      </div>
+      <div class="hm-still" aria-hidden="true">
+        <div class="hm-tissue"></div>
+        <span class="hm-sealer">{{svg:logo/pliette-mark-reversed.svg}}</span>
+        <div class="hm-tag">{{svg:logo/pliette-wordmark-primary.svg}}<ul><li>Chosen by hand</li><li>Condition stated</li><li>1 of 1 <span class="pl-seal"></span></li></ul></div>
+      </div>
+    </div>
+  </section>
+  <div class="pl-container">
+    <ul class="hm-facts">
+      <li><b>Hand-picked</b><span>From labels you already know</span></li>
+      <li><b>Four grades</b><span>Condition stated on every piece</span></li>
+      <li><b>One of one</b><span>No restocks, no repeats</span></li>
+      <li><b>Measured flat</b><span>Sizes given in centimetres</span></li>
+    </ul>
+  </div>
+
+  <!-- 02 New arrivals -->
+  <section class="hm-section" id="new" aria-labelledby="new-title">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><div class="hm-head__row"><h2 class="hm-head__title" id="new-title">This week's finds</h2><a class="hm-link" href="#new">All new arrivals {{icon:arrow}}</a></div><p class="hm-head__text">The newest pieces, listed once. Each card shows the brand, size, condition and how many exist.</p></div>
+      <div class="pl-products">
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWT</span><span class="pl-badge pl-badge--solid">New in</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New with tags</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div></article>
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">LN</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Like new</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div></article>
+        <article class="pl-card"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWOT</span></div><button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New, no tags</span><div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">&lt;n&gt; available</span></div></div></article>
+        <article class="pl-card pl-card--sold"><div class="pl-card__media"><div class="hm-ph">Photo · front, laid flat</div><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge pl-badge--sold">Sold</span></div></div>
+          <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#new">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Pre-loved</span><div class="pl-card__row"><span class="pl-card__price">Sold</span><span class="pl-card__stock">Gone to a good home</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Categories -->
+  <section class="hm-section" id="categories" aria-labelledby="cat-title">
+    <div class="pl-container hm-cats">
+      <div class="hm-cats__intro"><div class="hm-rule"></div><h2 class="hm-head__title" id="cat-title">Find it by kind</h2><p class="hm-head__text">Six drawers. Open one to see every piece in it, newest first.</p></div>
+      <ul class="hm-cats__list">
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Lingerie</span><span class="hm-cat__desc">Bras, bralettes, bodysuits and sets</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Underwear</span><span class="hm-cat__desc">Briefs, shorts and everyday basics</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Homewear</span><span class="hm-cat__desc">Lounge sets, knits and soft layers</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Sleepwear</span><span class="hm-cat__desc">Pyjamas, slips and nightdresses</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Swimwear</span><span class="hm-cat__desc">One-pieces, two-pieces and cover-ups</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+        <li><a class="hm-cat" href="#categories"><span class="hm-cat__name">Robes</span><span class="hm-cat__desc">Satin, cotton and towelling</span><span class="hm-cat__end"><span class="pl-data">&lt;n&gt; pieces</span>{{icon:arrow}}</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 The curated edit -->
+  <section class="hm-section" id="edits" aria-labelledby="edits-title">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><div class="hm-head__row"><h2 class="hm-head__title" id="edits-title">The edits</h2><a class="hm-link" href="#edits">All edits {{icon:arrow}}</a></div><p class="hm-head__text">Small groups of pieces chosen around one idea. They change as pieces arrive and sell.</p></div>
+      <ul class="hm-edits">
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--soft"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Soft</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Soft Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--summer"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Summer</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Summer Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--lounge"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Lounge</span></div><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Lounge Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--signature"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Signature</span></div><span class="pl-card__corner" style="background:var(--color-accent-soft)"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Signature Finds</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+        <li><a class="pl-collection" href="#edits"><div class="pl-collection__media"><div class="hm-cover hm-cover--gift"><span class="hm-cover__kind">Edit</span><span class="hm-cover__word">Gift</span></div><span class="pl-card__corner" style="background:var(--color-accent-soft)"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Gift Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 One of a kind -->
+  <section class="hm-section hm-one" id="one" aria-labelledby="one-title">
+    <div class="pl-container hm-one__in">
+      <p class="hm-one__num" aria-hidden="true">1 <i>of</i> 1</p>
+      <div class="hm-one__copy">
+        <p class="pl-data">One of a kind</p>
+        <h2 class="pl-h1" id="one-title">When there is one, <i>we say one.</i></h2>
+        <p class="pl-text">Most of what we find comes as a single piece in a single size. We do not restock, and we do not invent urgency.</p>
+        <ul class="hm-one__rules">
+          <li><span class="pl-seal"></span><span>The 1 of 1 mark appears only when exactly one piece exists.</span></li>
+          <li><span class="pl-seal"></span><span>If we hold more than one, the card shows the real number.</span></li>
+          <li><span class="pl-seal"></span><span>Sold pieces stay visible and are marked as sold.</span></li>
+        </ul>
+        <a class="pl-btn pl-btn--on-brand" href="#one">See single pieces</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Discover your style -->
+  <section class="hm-section" id="style" aria-labelledby="style-title">
+    <div class="pl-container hm-quiz" data-hm-quiz>
+      <div class="hm-quiz__intro"><div class="hm-rule"></div><h2 class="hm-head__title" id="style-title">Discover your style</h2><p class="hm-head__text">Four short questions. Skip any you like. We use your answers to narrow the pieces we show you.</p></div>
+      <div class="hm-quiz__panel">
+        <div class="hm-quiz__bar"><span class="pl-data" data-hm-count aria-live="polite">Question 1 of 4</span><span class="hm-quiz__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div>
+          <fieldset class="hm-fs" data-step data-q="Mood"><legend>What are you drawn to?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-mood" value="Soft and delicate">Soft and delicate</label><label class="hm-opt"><input type="radio" name="q-mood" value="Clean and minimal">Clean and minimal</label><label class="hm-opt"><input type="radio" name="q-mood" value="Rich and classic">Rich and classic</label><label class="hm-opt"><input type="radio" name="q-mood" value="Bright and playful">Bright and playful</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Occasion" hidden><legend>What is it for?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-occ" value="Every day">Every day</label><label class="hm-opt"><input type="radio" name="q-occ" value="Sleep">Sleep</label><label class="hm-opt"><input type="radio" name="q-occ" value="At home">At home</label><label class="hm-opt"><input type="radio" name="q-occ" value="Holiday">Holiday</label><label class="hm-opt"><input type="radio" name="q-occ" value="A special occasion">A special occasion</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Kind" hidden><legend>Which kind of piece?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-kind" value="Lingerie">Lingerie</label><label class="hm-opt"><input type="radio" name="q-kind" value="Underwear">Underwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Homewear">Homewear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Sleepwear">Sleepwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Swimwear">Swimwear</label><label class="hm-opt"><input type="radio" name="q-kind" value="Robes">Robes</label></div></fieldset>
+          <fieldset class="hm-fs" data-step data-q="Budget" hidden><legend>What would you like to spend?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="q-bud" value="&lt;lowest band&gt;">&lt;lowest band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="&lt;middle band&gt;">&lt;middle band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="&lt;highest band&gt;">&lt;highest band&gt;</label><label class="hm-opt"><input type="radio" name="q-bud" value="No limit">No limit</label></div><p class="pl-help">Price bands in EGP are set once real prices exist.</p></fieldset>
+          <div class="hm-result" data-step hidden><h3 class="pl-h2" tabindex="-1">Here is what you chose</h3><dl data-hm-summary></dl><p class="pl-help">On the live site this opens the listing filtered by these answers. No products are connected yet, so there is nothing to show.</p><div><button class="pl-btn pl-btn--secondary" type="button" data-hm-restart>Start again</button></div></div>
+        </div>
+        <div class="hm-quiz__nav"><button class="pl-btn pl-btn--quiet" type="button" data-hm-back>Back</button><button class="pl-btn" type="button" data-hm-next>Next</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Gift finder -->
+  <section class="hm-section" id="gift" aria-labelledby="gift-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="hm-gift">
+        <div class="hm-gift__intro"><p class="pl-data">Gift finder</p><h2 class="hm-head__title" id="gift-title">Choosing for her?</h2><p class="hm-head__text">Answer what you know and leave the rest. We will point you to pieces that are hard to get wrong.</p>
+          <div class="hm-note"><b>Not sure of her size?</b><span>Robes and accessories are the safest choices. They fit across several sizes.</span></div></div>
+        <form class="hm-gift__form" data-hm-gift>
+          <fieldset class="hm-fs" data-q="Occasion"><legend>What is the occasion?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-occ" value="Birthday">Birthday</label><label class="hm-opt"><input type="radio" name="g-occ" value="Anniversary">Anniversary</label><label class="hm-opt"><input type="radio" name="g-occ" value="Wedding or engagement">Wedding or engagement</label><label class="hm-opt"><input type="radio" name="g-occ" value="No occasion">No occasion</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Gift"><legend>What kind of gift?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-kind" value="A robe">A robe</label><label class="hm-opt"><input type="radio" name="g-kind" value="Sleepwear">Sleepwear</label><label class="hm-opt"><input type="radio" name="g-kind" value="Homewear">Homewear</label><label class="hm-opt"><input type="radio" name="g-kind" value="Accessories">Accessories</label><label class="hm-opt"><input type="radio" name="g-kind" value="Help me choose">Help me choose</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Her size"><legend>Do you know her size?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-size" value="XS">XS</label><label class="hm-opt"><input type="radio" name="g-size" value="S">S</label><label class="hm-opt"><input type="radio" name="g-size" value="M">M</label><label class="hm-opt"><input type="radio" name="g-size" value="L">L</label><label class="hm-opt"><input type="radio" name="g-size" value="XL">XL</label><label class="hm-opt"><input type="radio" name="g-size" value="I do not know">I do not know</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Her taste"><legend>What does she usually wear?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-taste" value="Soft colours">Soft colours</label><label class="hm-opt"><input type="radio" name="g-taste" value="Dark colours">Dark colours</label><label class="hm-opt"><input type="radio" name="g-taste" value="Prints">Prints</label><label class="hm-opt"><input type="radio" name="g-taste" value="I am not sure">I am not sure</label></div></fieldset>
+          <fieldset class="hm-fs" data-q="Budget"><legend>What would you like to spend?</legend><div class="hm-opts">
+            <label class="hm-opt"><input type="radio" name="g-bud" value="&lt;lowest band&gt;">&lt;lowest band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="&lt;middle band&gt;">&lt;middle band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="&lt;highest band&gt;">&lt;highest band&gt;</label><label class="hm-opt"><input type="radio" name="g-bud" value="No limit">No limit</label></div></fieldset>
+          <div class="hm-gift__foot"><button class="pl-btn" type="submit">Find a gift</button><span class="pl-small">Every order is folded in tissue and sealed.</span></div>
+          <div class="hm-result hm-note" data-hm-gift-result hidden><b>Your answers</b><dl></dl><span>On the live site this opens matching pieces. No products are connected yet.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Brand story -->
+  <section class="hm-section" id="story" aria-labelledby="story-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="pl-editorial pl-editorial--flip">
+        <div class="pl-editorial__media hm-frame"><div class="hm-ph">Photo · hands folding a piece into tissue, no face or body</div></div>
+        <div class="pl-editorial__body"><div class="hm-rule" style="width:100%"></div><p class="pl-data">Our story</p><h2 class="hm-head__title" id="story-title">We keep <i>very few</i> of the pieces we look at.</h2>
+          <p class="pl-text">Pliette began with a simple habit: looking carefully. We search for pieces from labels with a name for quality, turn each one inside out, and only list what we would be glad to receive ourselves.</p>
+          <ul class="hm-story__list">
+            <li>{{icon:search}}<div><b>Chosen by hand</b><span>Every piece is picked by a person, one at a time.</span></div></li>
+            <li>{{icon:fabric}}<div><b>Checked seam by seam</b><span>Fabric, stitching, elastic, fastenings and labels.</span></div></li>
+            <li>{{icon:tag}}<div><b>Described as it is</b><span>Condition, measurements and any flaw, in plain words.</span></div></li>
+          </ul>
+          <a class="hm-link" href="#story">Read how we choose {{icon:arrow}}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Trust and transparency -->
+  <section class="hm-section" id="trust" aria-labelledby="trust-title" style="padding-block-start:0">
+    <div class="pl-container">
+      <div class="hm-head"><div class="hm-rule"></div><h2 class="hm-head__title" id="trust-title">Nothing left unsaid</h2><p class="hm-head__text">Before you buy, you know the condition, the measurements, the fabric and the terms.</p></div>
+      <div class="hm-trust">
+        <ul class="hm-grades" aria-label="Condition grades">
+          <li><span class="pl-badge" style="justify-self:start">NWT</span><div><b>New with tags</b><span>Never worn. The original tags are still attached.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">NWOT</span><div><b>New, no tags</b><span>Never worn. Tags removed or missing.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">LN</span><div><b>Like new</b><span>Worn once or twice. No visible signs of wear.</span></div></li>
+          <li><span class="pl-badge" style="justify-self:start">PL</span><div><b>Pre-loved</b><span>Worn. Any sign of wear is photographed and described.</span></div></li>
+        </ul>
+        <ul class="hm-proofs">
+          <li>{{icon:size}}<b>Measured flat</b><span>Each piece is measured in centimetres, next to the size on its label.</span></li>
+          <li>{{icon:fabric}}<b>Fabric as labelled</b><span>Composition is copied from the care label, never guessed.</span></li>
+          <li>{{icon:search}}<b>Flaws shown</b><span>A flaw gets its own photograph and a line in the description.</span></li>
+          <li>{{icon:exchange}}<b>Exchanges</b><span>The terms are shown on every product page before you pay.</span><span class="hm-tbc">&lt;exchange window and conditions to be decided&gt;</span></li>
+          <li>{{icon:check}}<b>Underwear and swimwear</b><span class="hm-tbc">&lt;rule to be decided, for example: sold only when new&gt;</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Newsletter -->
+  <section id="newsletter" aria-labelledby="nl-title">
+    <div class="pl-container" style="padding-block-end:var(--space-8)">
+      <div class="pl-newsletter">
+        <div class="pl-stack"><p class="pl-data">First look</p><h2 class="pl-h1" id="nl-title">New finds, <i>before they are gone.</i></h2><p class="pl-text">One email when new pieces arrive. Each piece is listed once, so early matters.</p></div>
+        <form class="pl-newsletter__form" data-pl-newsletter data-msg-invalid="Enter an email address like name@example.com." novalidate>
+          <label class="pl-label" for="nl">Email address</label>
+          <input class="pl-input" id="nl" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nl-help" required>
+          <button class="pl-btn pl-btn--on-brand" type="submit">Subscribe</button>
+          <p class="pl-help" id="nl-help" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 11 Footer -->
+<div class="pl-container">
+  <footer class="pl-footer">
+    <div class="pl-footer__cols">
+      <div class="pl-footer__brand"><div class="pl-footer__logo">{{svg:logo/pliette-wordmark-primary.svg}}</div><p class="pl-small" style="max-width:32ch">Found once. Folded with care. Every piece is chosen by hand and described honestly.</p></div>
+      <nav aria-label="Shop"><p class="pl-data">Shop</p><ul class="pl-footer__list"><li><a href="#new">New arrivals</a></li><li><a href="#categories">Categories</a></li><li><a href="#edits">The edits</a></li><li><a href="#one">One of a kind</a></li><li><a href="#gift">Gift finder</a></li></ul></nav>
+      <nav aria-label="Help"><p class="pl-data">Help</p><ul class="pl-footer__list"><li><a href="#trust">Condition guide</a></li><li><a href="#trust">Size guide</a></li><li><a href="#trust">Shipping</a></li><li><a href="#trust">Exchanges</a></li></ul></nav>
+      <nav aria-label="About"><p class="pl-data">About</p><ul class="pl-footer__list"><li><a href="#story">Our story</a></li><li><a href="#top">Contact</a></li><li><a href="#top" lang="ar">العربية</a></li></ul></nav>
+    </div>
+    <div class="pl-footer__base"><span class="pl-data">© Pliette</span><span class="pl-data">Cairo, Egypt</span></div>
+  </footer>
+</div>
+
+<script>
+{{js:public/js/pliette.js}}
+</script>
+<script>
+{{js:public/js/home.js}}
+</script>
+<script>
+// design-phase wiring: no mailing service is connected
+(function(){var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Intro: three panels fold away, once per session. Any tap, key or scroll ends it.
+  var seen = false;
+  try { seen = sessionStorage.getItem('pl-intro') === '1'; sessionStorage.setItem('pl-intro', '1'); } catch (e) {}
+  if (!reduce && !seen && document.querySelector('.hm-intro')) {
+    root.classList.add('is-intro');
+    var end = function () { root.classList.remove('is-intro'); ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { window.removeEventListener(n, end); }); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (n) { window.addEventListener(n, end, { passive: true }); });
+    setTimeout(end, 1700);
+  }
+
+})();
+document.addEventListener('pl:subscribe',function(e){e.detail.help.textContent='Design preview. No address was stored.';});
+</script>

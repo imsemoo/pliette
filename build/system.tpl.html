@@ -1,0 +1,337 @@
+<title>Pliette Design System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Markazi+Text:wght@400;500&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+{{css:public/css/pliette.css}}
+/* ── documentation shell (ds-), not part of the shipped CSS.
+   Layout: one column of ruled sections; each component is a live stage followed by its rules. */
+:root{color-scheme:light}
+.ds{padding-block:48px 80px}
+.ds-cover{display:grid;gap:12px;padding-block-end:32px;border-block-end:var(--border-strong)}
+.ds-cover svg{width:min(100%,300px);margin-inline-start:-14px}
+.ds-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 24px;margin:16px 0 0;padding:0;list-style:none}
+.ds-toc a{display:flex;min-height:40px;align-items:center;border-block-end:var(--border);text-decoration:none;font-size:.9375rem}
+.ds-part{margin-block-start:72px;font-family:var(--font-data);font-size:var(--text-data);letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.ds-sec{margin-block-start:56px;display:grid;gap:16px;scroll-margin-top:16px}
+.ds-part + .ds-sec{margin-block-start:16px}
+.ds-head{display:grid;gap:6px;border-block-start:var(--border-strong);padding-block-start:14px}
+.ds-head p{margin:0;max-width:64ch;color:var(--color-text-muted)}
+.ds-stage{min-width:0;background:var(--color-surface);padding:24px}
+.ds-stage--bg{background:var(--color-bg);border:var(--border)}
+.ds-stage--flush{padding:0}
+.ds-notes{display:grid;gap:8px}
+.ds-notes ul{margin:0;padding-inline-start:18px;display:grid;gap:4px;font-size:.9375rem;max-width:74ch}
+.ds-code{margin:0;font-family:var(--font-data);font-size:var(--text-data);color:var(--color-brand);overflow-wrap:anywhere}
+.ds-two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.ds-phone{max-width:390px;border:var(--border);background:var(--color-bg);min-height:330px}
+.ds-phone .pl-nav{padding-inline:16px}
+.ds-phone .pl-nav__links{display:none}
+.ds-phone .pl-nav__toggle{display:inline-flex}
+.ds-scroll{overflow-x:auto}
+.ds-table{border-collapse:collapse;width:100%;font-size:.9063rem}
+.ds-table th,.ds-table td{text-align:start;padding:10px 12px;border-block-end:var(--border);vertical-align:top}
+.ds-table th{font-family:var(--font-data);font-weight:400;font-size:var(--text-data);letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.ds-table td.k{font-family:var(--font-data);font-size:var(--text-data);white-space:nowrap;color:var(--color-brand)}
+.ds-chip{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-inline-end:8px;border:var(--border)}
+.ds-space{display:grid;gap:8px}
+.ds-space div{display:grid;grid-template-columns:110px 60px minmax(0,1fr);gap:12px;align-items:center;font-family:var(--font-data);font-size:var(--text-data);color:var(--color-brand)}
+.ds-space i{display:block;height:12px;background:var(--color-brand)}
+.ds-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--grid-gap)}
+.ds-cols span{height:64px;background:var(--color-accent-soft)}
+@media (max-width:767px){.ds-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.ds-cols span:nth-child(n+5){display:none}}
+.ds-ratios{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.ds-ratios div{width:110px;background:var(--color-line);display:flex;align-items:flex-end;padding:8px;font-family:var(--font-data);font-size:var(--text-data);color:var(--color-brand)}
+.ds-footer{margin-block-start:72px;border-block-start:var(--border-strong);padding-block-start:16px;font-size:.875rem;color:var(--color-text-muted);max-width:72ch}
+</style>
+
+<div class="pl-container ds">
+  <header class="ds-cover">
+    {{svg:logo/pliette-wordmark-primary.svg}}
+    <p class="pl-data">Phase 04 · Website design system · v1.0</p>
+    <h1 class="pl-display">Design system</h1>
+    <p class="pl-text">The tokens and components the Pliette website is built from. Everything on this page is rendered by one stylesheet and one small script, the same two files the site will load.</p>
+    <ul class="ds-toc">
+      <li><a href="#colour">Colour tokens</a></li><li><a href="#type">Type tokens</a></li><li><a href="#space">Spacing</a></li><li><a href="#grid">Grid and breakpoints</a></li><li><a href="#shape">Shape, depth, ratios</a></li>
+      <li><a href="#nav">Navigation</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#card">Product card</a></li><li><a href="#badges">Product badges</a></li><li><a href="#collection">Collection card</a></li><li><a href="#editorial">Editorial section</a></li>
+      <li><a href="#gallery">Product gallery</a></li><li><a href="#search">Search</a></li><li><a href="#filters">Filters</a></li><li><a href="#wishlist">Wishlist</a></li><li><a href="#newsletter">Newsletter</a></li><li><a href="#footer">Footer</a></li><li><a href="#rtl">Arabic check</a></li>
+    </ul>
+  </header>
+
+  <p class="ds-part">Foundations</p>
+
+  <section class="ds-sec" id="colour">
+    <div class="ds-head"><h2 class="pl-h1">Colour tokens</h2><p>Components never use a palette colour directly. They use the semantic tokens below, so a colour decision changes in one place.</p></div>
+    <div class="ds-stage ds-scroll"><table class="ds-table">
+      <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td class="k">--color-bg</td><td><span class="ds-chip" style="background:var(--color-bg)"></span>Linen #F1ECE6</td><td>Page ground</td></tr>
+        <tr><td class="k">--color-surface</td><td><span class="ds-chip" style="background:var(--color-surface)"></span>Sheet #FBF8F4</td><td>Cards, inputs, image placeholders</td></tr>
+        <tr><td class="k">--color-text</td><td><span class="ds-chip" style="background:var(--color-text)"></span>Deep #2A0F16</td><td>Body text</td></tr>
+        <tr><td class="k">--color-text-muted</td><td><span class="ds-chip" style="background:var(--color-text-muted)"></span>Mauve grey #6F5A5E</td><td>Secondary text, placeholders</td></tr>
+        <tr><td class="k">--color-brand</td><td><span class="ds-chip" style="background:var(--color-brand)"></span>Burgundy #5C1426</td><td>Headlines, primary buttons, rules, icons</td></tr>
+        <tr><td class="k">--color-brand-strong</td><td><span class="ds-chip" style="background:var(--color-brand-strong)"></span>Deep #2A0F16</td><td>Primary button hover</td></tr>
+        <tr><td class="k">--color-on-brand</td><td><span class="ds-chip" style="background:var(--color-on-brand)"></span>Sheet #FBF8F4</td><td>Text and icons on burgundy</td></tr>
+        <tr><td class="k">--color-accent</td><td><span class="ds-chip" style="background:var(--color-accent)"></span>Rose #B5475A</td><td>Folded corner, focus ring, link hover</td></tr>
+        <tr><td class="k">--color-accent-soft</td><td><span class="ds-chip" style="background:var(--color-accent-soft)"></span>Blush #E9C4C0</td><td>Labels and borders on burgundy</td></tr>
+        <tr><td class="k">--color-line</td><td><span class="ds-chip" style="background:var(--color-line)"></span>Crease #DCD2C9</td><td>Hairlines, input borders, disabled fill</td></tr>
+        <tr><td class="k">--color-seal</td><td><span class="ds-chip" style="background:var(--color-seal)"></span>Seal #A3243B</td><td>The seal dot, error text</td></tr>
+        <tr><td class="k">--color-positive</td><td><span class="ds-chip" style="background:var(--color-positive)"></span>Forest #2F5D45</td><td>Form success text only</td></tr>
+      </tbody></table></div>
+    <div class="ds-notes"><ul><li>Forest green is the one colour outside the brand palette. It exists so a success message is not red, and it appears nowhere else.</li></ul></div>
+  </section>
+
+  <section class="ds-sec" id="type">
+    <div class="ds-head"><h2 class="pl-h1">Type tokens</h2><p>Seven sizes. Display and headings scale with the viewport, everything else is fixed.</p></div>
+    <div class="ds-stage pl-stack">
+      <div><p class="ds-code">.pl-display · --text-display · 44 to 64 px</p><p class="pl-display">One piece, <i>described honestly.</i></p></div>
+      <div><p class="ds-code">.pl-h1 · --text-h1 · 32 to 40 px</p><p class="pl-h1">This week's finds</p></div>
+      <div><p class="ds-code">.pl-h2 · --text-h2 · 24 to 28 px</p><p class="pl-h2">The Soft Edit</p></div>
+      <div><p class="ds-code">.pl-text · --text-body · 16 px</p><p class="pl-text">We find pieces from well-known labels, check every seam and say exactly what we see.</p></div>
+      <div><p class="ds-code">.pl-small · --text-small · 14 px</p><p class="pl-small">Exchanges are accepted within the period stated in the exchange policy.</p></div>
+      <div><p class="ds-code">.pl-data · --text-data · 12 px</p><p class="pl-data">No. 0000 · Size M · New with tags</p></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="space">
+    <div class="ds-head"><h2 class="pl-h1">Spacing</h2><p>Ten steps on a 4 px base. Gaps inside a component use steps 1 to 4, gaps between sections use 7 to 10.</p></div>
+    <div class="ds-stage ds-space">
+      <div><span>--space-1</span><span>4 px</span><i style="width:4px"></i></div><div><span>--space-2</span><span>8 px</span><i style="width:8px"></i></div><div><span>--space-3</span><span>12 px</span><i style="width:12px"></i></div><div><span>--space-4</span><span>16 px</span><i style="width:16px"></i></div><div><span>--space-5</span><span>24 px</span><i style="width:24px"></i></div>
+      <div><span>--space-6</span><span>32 px</span><i style="width:32px"></i></div><div><span>--space-7</span><span>48 px</span><i style="width:48px"></i></div><div><span>--space-8</span><span>64 px</span><i style="width:64px"></i></div><div><span>--space-9</span><span>96 px</span><i style="width:96px"></i></div><div><span>--space-10</span><span>128 px</span><i style="width:min(128px,100%)"></i></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" id="grid">
+    <div class="ds-head"><h2 class="pl-h1">Grid and breakpoints</h2><p>Twelve columns on desktop, eight on tablets, four on phones. The product grid shows two, three, then four cards.</p></div>
+    <div class="ds-stage"><div class="ds-cols"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <div class="ds-stage ds-scroll"><table class="ds-table">
+      <thead><tr><th>From</th><th>Columns</th><th>Gutter</th><th>Gap</th><th>Product grid</th></tr></thead>
+      <tbody>
+        <tr><td class="k">0</td><td>4</td><td>16 px</td><td>16 px</td><td>2 cards</td></tr>
+        <tr><td class="k">480 px</td><td>4</td><td>16 px</td><td>16 px</td><td>2 cards, newsletter form in one row</td></tr>
+        <tr><td class="k">768 px</td><td>8</td><td>24 px</td><td>24 px</td><td>3 cards</td></tr>
+        <tr><td class="k">1024 px</td><td>12</td><td>24 px</td><td>24 px</td><td>4 cards, full navigation</td></tr>
+        <tr><td class="k">1280 px</td><td>12</td><td>32 px</td><td>24 px</td><td>4 cards</td></tr>
+      </tbody></table></div>
+    <div class="ds-notes"><ul><li>Containers: <span class="ds-code">.pl-container</span> is 1280 px at most, <span class="ds-code">.pl-container--narrow</span> is 720 px for long text.</li><li>Controls are 48 px tall and no tap target is smaller than 44 px.</li></ul></div>
+  </section>
+
+  <section class="ds-sec" id="shape">
+    <div class="ds-head"><h2 class="pl-h1">Shape, depth, ratios</h2><p>Corners are square and nothing casts a shadow. Overlays are separated by a burgundy fill or a hairline, with a scrim behind drawers.</p></div>
+    <div class="ds-stage"><div class="ds-ratios">
+      <div style="aspect-ratio:4/5">4:5 product</div><div style="aspect-ratio:3/4">3:4 editorial</div><div style="aspect-ratio:1/1">1:1 detail</div><div style="aspect-ratio:16/9;width:180px">16:9 banner</div>
+    </div></div>
+    <div class="ds-notes"><ul><li><span class="ds-code">--radius: 0</span> everywhere. <span class="ds-code">--radius-round</span> is only for the seal dot and the bag count.</li><li><span class="ds-code">--shadow: none</span>. Depth comes from the photographs.</li></ul></div>
+  </section>
+
+  <p class="ds-part">Components</p>
+
+  <section class="ds-sec" id="nav">
+    <div class="ds-head"><h2 class="pl-h1">Navigation</h2><p>A strip, then the bar. Links show from 1024 px. Below that a menu button opens a panel that unfolds from the bar.</p></div>
+    <div class="ds-stage ds-stage--flush ds-stage--bg">
+      <p class="pl-strip">Every piece is one of one</p>
+      <nav class="pl-nav" aria-label="Main" style="padding-inline:24px">
+        <a class="pl-nav__logo" href="#nav" aria-label="Pliette home">{{svg:logo/pliette-wordmark-primary.svg}}</a>
+        <ul class="pl-nav__links">
+          <li><a class="pl-nav__link" href="#nav" aria-current="page">New arrivals</a></li><li><a class="pl-nav__link" href="#nav">The edits</a></li><li><a class="pl-nav__link" href="#nav">One of a kind</a></li><li><a class="pl-nav__link" href="#nav">Gift finder</a></li>
+        </ul>
+        <div class="pl-nav__actions">
+          <button class="pl-icon-btn" aria-label="Search">{{icon:search}}</button>
+          <button class="pl-icon-btn" aria-label="Wishlist">{{icon:wishlist}}</button>
+          <button class="pl-icon-btn" aria-label="Bag, 1 item">{{icon:bag}}<span class="pl-count" aria-hidden="true">1</span></button>
+          <button class="pl-icon-btn pl-nav__toggle" data-pl-menu-button aria-expanded="false" aria-controls="menu-a" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">{{icon:menu}}</button>
+        </div>
+        <ul class="pl-menu" id="menu-a"><li style="--i:0"><a href="#nav">New arrivals</a></li><li style="--i:1"><a href="#nav">The edits</a></li><li style="--i:2"><a href="#nav">One of a kind</a></li><li style="--i:3"><a href="#nav">Gift finder</a></li></ul>
+      </nav>
+    </div>
+    <div class="ds-phone">
+      <nav class="pl-nav" aria-label="Main, phone layout">
+        <a class="pl-nav__logo" href="#nav" aria-label="Pliette home">{{svg:logo/pliette-wordmark-primary.svg}}</a>
+        <div class="pl-nav__actions">
+          <button class="pl-icon-btn" aria-label="Search">{{icon:search}}</button>
+          <button class="pl-icon-btn" aria-label="Bag, 1 item">{{icon:bag}}<span class="pl-count" aria-hidden="true">1</span></button>
+          <button class="pl-icon-btn pl-nav__toggle" data-pl-menu-button aria-expanded="false" aria-controls="menu-b" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">{{icon:menu}}</button>
+        </div>
+        <ul class="pl-menu" id="menu-b"><li style="--i:0"><a href="#nav">New arrivals</a></li><li style="--i:1"><a href="#nav">The edits</a></li><li style="--i:2"><a href="#nav">One of a kind</a></li><li style="--i:3"><a href="#nav">Gift finder</a></li></ul>
+      </nav>
+    </div>
+    <div class="ds-notes"><ul><li>The second frame shows the phone layout at any screen size. Press the menu button to open it. Escape closes it.</li><li>The current page is marked with <span class="ds-code">aria-current="page"</span>, which also draws the underline.</li></ul><p class="ds-code">.pl-strip · .pl-nav · .pl-nav__logo · __links · __link · __actions · __toggle · .pl-menu · .pl-icon-btn · .pl-count</p></div>
+  </section>
+
+  <section class="ds-sec" id="buttons">
+    <div class="ds-head"><h2 class="pl-h1">Buttons</h2><p>One primary action per view. Secondary for the alternative, quiet for low-priority links.</p></div>
+    <div class="ds-stage pl-stack">
+      <div class="pl-cluster"><button class="pl-btn">Add to bag</button><button class="pl-btn pl-btn--secondary">View details</button><button class="pl-btn pl-btn--quiet">Size guide</button><button class="pl-btn" disabled>Sold</button></div>
+      <div class="pl-cluster"><button class="pl-btn pl-btn--swap" data-demo-add><span class="pl-btn__label">Add to bag</span><span class="pl-btn__done">Added <span class="pl-seal"></span></span></button><button class="pl-btn pl-btn--secondary">{{icon:wishlist}} Save</button><button class="pl-icon-btn" aria-label="Close">{{icon:close}}</button></div>
+    </div>
+    <div class="ds-stage" style="background:var(--color-brand)"><div class="pl-cluster"><button class="pl-btn pl-btn--on-brand">Shop the edit</button></div></div>
+    <div class="ds-notes"><ul><li>States: hover darkens, press scales to 97%, focus shows a rose ring, disabled turns to crease.</li><li>The swap button confirms a result. Press it to see the label change. This demo adds nothing to a bag.</li></ul><p class="ds-code">.pl-btn · --secondary · --quiet · --on-brand · --block · --swap · .is-done · .pl-icon-btn</p></div>
+  </section>
+
+  <section class="ds-sec" id="card">
+    <div class="ds-head"><h2 class="pl-h1">Product card</h2><p>Photograph, brand, piece name, size and condition, price, and how many exist. The whole card is one link, with the wishlist button on top.</p></div>
+    <div class="ds-stage ds-stage--bg"><div class="pl-products">
+      <article class="pl-card">
+        <div class="pl-card__media"><img src="{{img:A1}}" alt="&lt;Piece name&gt;, front, laid flat"><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWT</span></div>
+          <button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+        <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#card">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New with tags</span>
+          <div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div>
+      </article>
+      <article class="pl-card">
+        <div class="pl-card__media"><img src="{{img:A2}}" alt="&lt;Piece name&gt;, front, laid flat"><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">LN</span><span class="pl-badge pl-badge--solid">New in</span></div>
+          <button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="true" aria-label="Remove from wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+        <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#card">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Like new</span>
+          <div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">1 of 1 <span class="pl-seal"></span></span></div></div>
+      </article>
+      <article class="pl-card">
+        <div class="pl-card__media"><img src="{{img:A3}}" alt="&lt;Piece name&gt;, front, laid flat"><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">PL</span></div>
+          <button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button></div>
+        <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#card">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · Pre-loved</span>
+          <div class="pl-card__row"><span class="pl-card__price">EGP &lt;price&gt;</span><span class="pl-card__stock">&lt;n&gt; available</span></div></div>
+      </article>
+      <article class="pl-card pl-card--sold">
+        <div class="pl-card__media"><img src="{{img:A1}}" alt="&lt;Piece name&gt;, front, laid flat"><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge pl-badge--sold">Sold</span></div></div>
+        <div class="pl-card__body"><span class="pl-card__brand">&lt;Brand&gt;</span><a class="pl-card__name" href="#card">&lt;Piece name&gt;</a><span class="pl-card__meta">Size &lt;size&gt; · New, no tags</span>
+          <div class="pl-card__row"><span class="pl-card__price">Sold</span><span class="pl-card__stock">Gone to a good home</span></div></div>
+      </article>
+    </div></div>
+    <div class="ds-notes"><ul><li>Text in angle brackets is filled from real product data. No sample brands, names or prices are invented here.</li><li>"1 of 1" with the seal dot appears only when stock is exactly one. Otherwise the real count is shown.</li><li>A sold piece stays visible, dimmed, with no wishlist button and no hover zoom.</li><li>Hover or keyboard focus folds the rose corner over.</li></ul><p class="ds-code">.pl-products · .pl-card · --sold · __media · __corner · __badges · __wish · __body · __brand · __name · __meta · __row · __price · __stock</p></div>
+  </section>
+
+  <section class="ds-sec" id="badges">
+    <div class="ds-head"><h2 class="pl-h1">Product badges</h2><p>Four condition codes, always spelled out next to the piece as well. Plus three status badges.</p></div>
+    <div class="ds-stage pl-stack">
+      <div class="pl-cluster"><span class="pl-badge">NWT</span><span class="pl-badge">NWOT</span><span class="pl-badge">LN</span><span class="pl-badge">PL</span></div>
+      <div class="pl-cluster"><span class="pl-badge">1 of 1 <span class="pl-seal"></span></span><span class="pl-badge pl-badge--solid">New in</span><span class="pl-badge pl-badge--sold">Sold</span></div>
+    </div>
+    <div class="ds-notes"><ul><li>NWT is new with tags, NWOT is new without tags, LN is like new, PL is pre-loved.</li><li>No "sale", "hot" or countdown badges exist in the system.</li></ul><p class="ds-code">.pl-badge · --solid · --sold · .pl-seal</p></div>
+  </section>
+
+  <section class="ds-sec" id="collection">
+    <div class="ds-head"><h2 class="pl-h1">Collection card</h2><p>Entry to a category or an edit. A 3:4 image over a ruled title row.</p></div>
+    <div class="ds-stage ds-stage--bg"><div class="ds-two">
+      <a class="pl-collection" href="#collection"><div class="pl-collection__media"><img src="{{img:A1}}" alt=""><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">Sleepwear</span><span class="pl-data">&lt;n&gt; pieces</span></div></a>
+      <a class="pl-collection" href="#collection"><div class="pl-collection__media"><img src="{{img:A3}}" alt=""><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Soft Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a>
+      <a class="pl-collection" href="#collection"><div class="pl-collection__media"><img src="{{img:A2}}" alt=""><span class="pl-card__corner"></span></div><div class="pl-collection__row"><span class="pl-collection__title">The Gift Edit</span><span class="pl-data">&lt;n&gt; pieces</span></div></a>
+    </div></div>
+    <div class="ds-notes"><p class="ds-code">.pl-collection · __media · __row · __title</p></div>
+  </section>
+
+  <section class="ds-sec" id="editorial">
+    <div class="ds-head"><h2 class="pl-h1">Editorial section</h2><p>Image and text side by side from 768 px, stacked below. The flip modifier puts the image second.</p></div>
+    <div class="ds-stage ds-stage--bg">
+      <div class="pl-editorial">
+        <div class="pl-editorial__media"><img src="{{img:A1}}" alt="Folded ivory silk on creased tissue paper"></div>
+        <div class="pl-editorial__body"><hr class="pl-rule" style="width:100%"><p class="pl-data">The edit</p><h3 class="pl-h1">Soft things, <i>chosen slowly.</i></h3><p class="pl-text">Silk, satin and washed cotton in quiet colours. Each piece was picked for how it feels in the hand.</p><a class="pl-btn pl-btn--secondary" href="#editorial">See the edit</a></div>
+      </div>
+    </div>
+    <div class="ds-notes"><p class="ds-code">.pl-editorial · --flip · __media · __body · .pl-rule</p></div>
+  </section>
+
+  <section class="ds-sec" id="gallery">
+    <div class="ds-head"><h2 class="pl-h1">Product gallery</h2><p>One large image with a caption strip, and a thumbnail for each of the six required shots. Thumbnails sit beside the image from 768 px and below it on phones.</p></div>
+    <div class="ds-stage ds-stage--bg"><div style="max-width:560px">
+      <div class="pl-gallery" data-pl-gallery>
+        <figure class="pl-gallery__main"><img data-pl-gallery-main src="{{img:A1}}" alt="&lt;Piece name&gt;, front"><figcaption class="pl-gallery__caption"><span data-pl-gallery-label>Front</span><span data-pl-gallery-count>1 / 4</span></figcaption></figure>
+        <ul class="pl-gallery__thumbs">
+          <li><button class="pl-gallery__thumb" aria-current="true" data-label="Front"><img src="{{img:A1}}" alt="&lt;Piece name&gt;, front"></button></li>
+          <li><button class="pl-gallery__thumb" data-label="Packaging"><img src="{{img:A2}}" alt="&lt;Piece name&gt;, in its box"></button></li>
+          <li><button class="pl-gallery__thumb" data-label="Fabric"><img src="{{img:A3}}" alt="&lt;Piece name&gt;, fabric close-up"></button></li>
+          <li><button class="pl-gallery__thumb" data-label="Folded"><img src="{{img:A1}}" alt="&lt;Piece name&gt;, folded with its tag"></button></li>
+        </ul>
+      </div>
+    </div></div>
+    <div class="ds-notes"><ul><li>The image changes instantly, with no slide or fade. The piece does not move.</li><li>The caption names the shot: front, back, label, fabric, flaw, folded.</li><li>The three placeholder photographs repeat here. Zoom and swipe are not built yet.</li></ul><p class="ds-code">.pl-gallery · __main · __caption · __thumbs · __thumb</p></div>
+  </section>
+
+  <section class="ds-sec" id="search">
+    <div class="ds-head"><h2 class="pl-h1">Search</h2><p>A single underlined field. Results update as the customer types, with no animation.</p></div>
+    <div class="ds-stage"><div style="max-width:560px" class="pl-stack">
+      <form class="pl-search" role="search" data-pl-search onsubmit="return false"><label class="pl-sr" for="q">Search pieces</label>{{icon:search}}<input class="pl-search__input" id="q" type="search" placeholder="Search by brand, piece or size" autocomplete="off"><button type="button" class="pl-icon-btn" data-pl-search-clear aria-label="Clear search" hidden>{{icon:close}}</button></form>
+      <div class="pl-cluster"><span class="pl-data">Try</span><button class="pl-chip">Robes</button><button class="pl-chip">Size M</button><button class="pl-chip">New with tags</button></div>
+    </div></div>
+    <div class="ds-notes"><ul><li>Type to see the clear button appear. Search itself needs the product database and is not connected here.</li></ul><p class="ds-code">.pl-search · __input · .pl-chip</p></div>
+  </section>
+
+  <section class="ds-sec" id="filters">
+    <div class="ds-head"><h2 class="pl-h1">Filters</h2><p>Category and size are chips, condition is a checklist, price is a range. On phones the same panel opens as a full-height drawer.</p></div>
+    <div class="ds-stage"><div class="pl-filters" data-pl-filters style="max-width:560px">
+      <div class="pl-filters__bar"><span class="pl-h2">Filter</span><div class="pl-cluster"><label class="pl-sr" for="sort">Sort by</label><select class="pl-select" id="sort" style="width:auto"><option>Newest first</option><option>Price, low to high</option><option>Price, high to low</option></select><button class="pl-btn pl-btn--quiet" data-pl-filters-clear>Clear all</button></div></div>
+      <fieldset class="pl-filters__group"><legend class="pl-filters__legend">Category</legend><div class="pl-cluster"><button class="pl-chip" data-pl-toggle aria-pressed="false">Lingerie</button><button class="pl-chip" data-pl-toggle aria-pressed="false">Underwear</button><button class="pl-chip" data-pl-toggle aria-pressed="true">Sleepwear</button><button class="pl-chip" data-pl-toggle aria-pressed="false">Homewear</button><button class="pl-chip" data-pl-toggle aria-pressed="false">Swimwear</button><button class="pl-chip" data-pl-toggle aria-pressed="false">Robes</button></div></fieldset>
+      <fieldset class="pl-filters__group"><legend class="pl-filters__legend">Size</legend><div class="pl-cluster"><button class="pl-chip" data-pl-toggle aria-pressed="false">XS</button><button class="pl-chip" data-pl-toggle aria-pressed="false">S</button><button class="pl-chip" data-pl-toggle aria-pressed="true">M</button><button class="pl-chip" data-pl-toggle aria-pressed="false">L</button><button class="pl-chip" data-pl-toggle aria-pressed="false">XL</button></div></fieldset>
+      <fieldset class="pl-filters__group"><legend class="pl-filters__legend">Condition</legend>
+        <label class="pl-check"><input type="checkbox" id="c1" checked> New with tags</label><label class="pl-check"><input type="checkbox" id="c2"> New, no tags</label><label class="pl-check"><input type="checkbox" id="c3"> Like new</label><label class="pl-check"><input type="checkbox" id="c4"> Pre-loved</label></fieldset>
+      <fieldset class="pl-filters__group"><legend class="pl-filters__legend">Price, EGP</legend><div class="pl-filters__range"><div><label class="pl-sr" for="pmin">Lowest price</label><input class="pl-input" id="pmin" type="number" inputmode="numeric" min="0" placeholder="From"></div><span aria-hidden="true">to</span><div><label class="pl-sr" for="pmax">Highest price</label><input class="pl-input" id="pmax" type="number" inputmode="numeric" min="0" placeholder="To"></div></div></fieldset>
+    </div></div>
+    <div class="ds-notes"><ul><li>Chips hold their state in <span class="ds-code">aria-pressed</span>. "Clear all" resets every control in the panel.</li><li>Applying a filter updates the grid at once. The drawer and the link to real results are built with the page.</li></ul><p class="ds-code">.pl-filters · __bar · __group · __legend · __range · .pl-chip · .pl-check · .pl-select · .pl-input</p></div>
+  </section>
+
+  <section class="ds-sec" id="wishlist">
+    <div class="ds-head"><h2 class="pl-h1">Wishlist</h2><p>A heart that fills. The only change is colour, because customers press it often.</p></div>
+    <div class="ds-stage"><div class="pl-cluster">
+      <button class="pl-wish" data-pl-toggle aria-pressed="false" aria-label="Save to wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button>
+      <button class="pl-wish" data-pl-toggle aria-pressed="true" aria-label="Remove from wishlist" data-label-on="Remove from wishlist" data-label-off="Save to wishlist">{{icon:wishlist}}</button>
+      <span class="pl-small">Press either one to toggle it.</span>
+    </div></div>
+    <div class="ds-notes"><ul><li>The accessible name changes with the state: "Save to wishlist" or "Remove from wishlist".</li><li>Saving across visits needs customer accounts, which are not built.</li></ul><p class="ds-code">.pl-wish · [aria-pressed]</p></div>
+  </section>
+
+  <section class="ds-sec" id="newsletter">
+    <div class="ds-head"><h2 class="pl-h1">Newsletter</h2><p>The one full burgundy block on a page. One field, one button, and a message line underneath.</p></div>
+    <div class="pl-newsletter">
+      <div class="pl-stack"><p class="pl-data">First look</p><h3 class="pl-h1">New finds, <i>before they are gone.</i></h3><p class="pl-text">One email when new pieces arrive. Each piece is listed once, so early matters.</p></div>
+      <form class="pl-newsletter__form" data-pl-newsletter data-msg-invalid="Enter an email address like name@example.com." novalidate>
+        <label class="pl-label" for="nl">Email address</label>
+        <input class="pl-input" id="nl" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nl-help" required>
+        <button class="pl-btn pl-btn--on-brand" type="submit">Subscribe</button>
+        <p class="pl-help" id="nl-help" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="ds-notes"><ul><li>Submit it empty to see the error message. With a valid address this demo answers that nothing was stored, because no mailing service is connected.</li></ul><p class="ds-code">.pl-newsletter · __form · .pl-field · .pl-label · .pl-input · .pl-help · --error · --ok</p></div>
+  </section>
+
+  <section class="ds-sec" id="footer">
+    <div class="ds-head"><h2 class="pl-h1">Footer</h2><p>Logo and promise, three link lists, and a base row. Two columns on phones, four from 768 px.</p></div>
+    <div class="ds-stage ds-stage--bg">
+      <footer class="pl-footer" style="border-block-start:0;padding-block-start:0">
+        <div class="pl-footer__cols">
+          <div class="pl-footer__brand"><div class="pl-footer__logo">{{svg:logo/pliette-wordmark-primary.svg}}</div><p class="pl-small" style="max-width:32ch">Found once. Folded with care. Every piece is chosen by hand and described honestly.</p></div>
+          <nav aria-label="Shop"><p class="pl-data">Shop</p><ul class="pl-footer__list"><li><a href="#footer">New arrivals</a></li><li><a href="#footer">The edits</a></li><li><a href="#footer">One of a kind</a></li><li><a href="#footer">Gift finder</a></li></ul></nav>
+          <nav aria-label="Help"><p class="pl-data">Help</p><ul class="pl-footer__list"><li><a href="#footer">Condition guide</a></li><li><a href="#footer">Size guide</a></li><li><a href="#footer">Shipping</a></li><li><a href="#footer">Exchanges</a></li></ul></nav>
+          <nav aria-label="About"><p class="pl-data">About</p><ul class="pl-footer__list"><li><a href="#footer">Our story</a></li><li><a href="#footer">Contact</a></li><li><a href="#footer" lang="ar">العربية</a></li></ul></nav>
+        </div>
+        <div class="pl-footer__base"><span class="pl-data">© Pliette</span><span class="pl-data">Cairo, Egypt</span></div>
+      </footer>
+    </div>
+    <div class="ds-notes"><ul><li>No payment logos, social links or policy text are shown, because none of them are decided yet.</li></ul><p class="ds-code">.pl-footer · __cols · __brand · __logo · __list · __base</p></div>
+  </section>
+
+  <section class="ds-sec" id="rtl">
+    <div class="ds-head"><h2 class="pl-h1">Arabic check</h2><p>The same components inside a right-to-left container. Nothing was restyled: the CSS uses logical properties, and the folded corner mirrors to the top left.</p></div>
+    <div class="ds-stage ds-stage--bg" dir="rtl" lang="ar"><div class="ds-two">
+      <article class="pl-card" style="max-width:260px">
+        <div class="pl-card__media"><img src="{{img:A1}}" alt="&lt;اسم القطعة&gt;، من الأمام"><span class="pl-card__corner"></span><div class="pl-card__badges"><span class="pl-badge">NWT</span></div>
+          <button class="pl-wish pl-card__wish" data-pl-toggle aria-pressed="false" aria-label="احفظي في المفضلة" data-label-on="احذفي من المفضلة" data-label-off="احفظي في المفضلة">{{icon:wishlist}}</button></div>
+        <div class="pl-card__body"><span class="pl-card__brand" style="font-family:var(--font-text-ar);letter-spacing:0">&lt;الماركة&gt;</span><a class="pl-card__name" href="#rtl">&lt;اسم القطعة&gt;</a><span class="pl-card__meta" style="font-family:var(--font-text-ar)">مقاس &lt;المقاس&gt; · جديدة ببطاقتها</span>
+          <div class="pl-card__row"><span class="pl-card__price">&lt;السعر&gt; ج.م</span><span class="pl-card__stock" style="font-family:var(--font-text-ar)">قطعة واحدة <span class="pl-seal"></span></span></div></div>
+      </article>
+      <div class="pl-stack" style="align-content:start">
+        <h3 class="pl-h1">قطعة واحدة، موصوفة بصدق.</h3>
+        <p class="pl-text">بنختار قطع من ماركات معروفة، بنراجع كل تفصيلة، وبنقول اللي شايفينه بالظبط.</p>
+        <div class="pl-cluster"><button class="pl-btn">أضيفي للحقيبة</button><button class="pl-btn pl-btn--secondary">التفاصيل</button></div>
+        <div class="pl-field"><label class="pl-label" for="ar-mail">البريد الإلكتروني</label><input class="pl-input" id="ar-mail" type="email" dir="ltr" placeholder="name@example.com" style="text-align:end"></div>
+      </div>
+    </div></div>
+    <div class="ds-notes"><ul><li>Hover the card: the corner folds from the top left.</li><li>Condition codes stay in Latin letters in both languages. Arabic copy here is a draft and needs a native review.</li></ul></div>
+  </section>
+
+  <p class="ds-footer">Files: <span class="ds-code">public/css/pliette.css</span> and <span class="ds-code">public/js/pliette.js</span>. Class names follow one pattern, block, element and modifier, so each component maps to one Blade component later. Not built yet: cart, checkout, accounts, real search and filtering, and the phone filter drawer.</p>
+</div>
+
+<script>
+{{js:public/js/pliette.js}}
+</script>
+<script>
+// demo wiring for this page only
+document.querySelectorAll('[data-demo-add]').forEach(function(b){b.addEventListener('click',function(){plDone(b);});});
+document.addEventListener('pl:subscribe',function(e){e.detail.help.textContent='Demo only. No address was stored.';});
+</script>

@@ -1,0 +1,17 @@
+/* Pliette brand tokens — approved direction A + C (burgundy) */
+:root {
+  --pl-burgundy: #5C1426;   /* primary: wordmark, type, lines */
+  --pl-rose: #B5475A;       /* fold accent, second half of the wordmark */
+  --pl-blush: #E9C4C0;      /* reversed fold accent, soft surfaces */
+  --pl-sheet: #FBF8F4;      /* lightest surface */
+  --pl-linen: #F1ECE6;      /* page ground */
+  --pl-crease: #DCD2C9;     /* hairlines, borders */
+  --pl-mauve: #6F5A5E;      /* secondary text */
+  --pl-deep: #2A0F16;       /* long body text */
+  --pl-seal: #A3243B;       /* the seal dot only */
+
+  --pl-font-logo: "Bricolage Grotesque", system-ui, sans-serif;      /* logo only, 800 */
+  --pl-font-display: "Instrument Serif", Georgia, serif;             /* headlines */
+  --pl-font-text: "Hanken Grotesk", system-ui, sans-serif;           /* body, UI */
+  --pl-font-data: "DM Mono", ui-monospace, monospace;                /* tags, piece data */
+}

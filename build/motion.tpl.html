@@ -1,0 +1,377 @@
+<title>Pliette Motion System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Markazi+Text:wght@400;500&display=swap">
+<style>
+/* Layout: the brand's linen sheet. A signature stage up top, then ten demo cards: live stage on the left, spec on the right. */
+:root{
+  color-scheme:light;
+  --burgundy:#5C1426; --rose:#B5475A; --blush:#E9C4C0; --sheet:#FBF8F4; --linen:#F1ECE6; --crease:#DCD2C9; --mauve:#6F5A5E; --deep:#2A0F16; --seal:#A3243B;
+  --display:"Instrument Serif",Georgia,serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --data:"DM Mono",ui-monospace,Consolas,monospace;
+  --ar-display:"Markazi Text","Noto Naskh Arabic",serif;
+  /* motion tokens */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --t-press:120ms; --t-hover:180ms; --t-ui:240ms; --t-reveal:600ms; --t-unfold:800ms; --stagger:60ms;
+}
+*{box-sizing:border-box}
+body{background:var(--linen);color:var(--deep);font-family:var(--text);font-size:16px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg{display:block;max-width:100%;height:auto;direction:ltr}
+.mono{font-family:var(--data);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mauve);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1;margin:10px 0 16px;color:var(--burgundy);text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color:var(--burgundy)}
+h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15;margin:0;color:var(--burgundy)}
+p{margin:0}
+.lede{max-width:62ch;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+button{font:inherit;cursor:pointer}
+.ctl{font-family:var(--data);font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--burgundy);border:1px solid var(--burgundy);padding:10px 14px;transition:background-color var(--t-hover) ease,color var(--t-hover) ease}
+.ctl[aria-pressed="true"]{background:var(--burgundy);color:var(--sheet)}
+.ctl:focus-visible,.btn:focus-visible,.card:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ctl:hover{background:var(--burgundy);color:var(--sheet)}}
+section{margin-top:72px}
+.head{border-top:1px solid var(--burgundy);padding-top:14px;margin-bottom:22px;display:grid;gap:6px}
+.head p{color:var(--mauve);max-width:64ch}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+@media (max-width:860px){.c7,.c6,.c5,.c4{grid-column:span 12}}
+.t{min-width:0;background:var(--sheet);padding:22px;display:flex;flex-direction:column;gap:12px}
+.t ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--crease);vertical-align:top}
+th{font-family:var(--data);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mauve)}
+td.num{font-family:var(--data);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* demo card */
+.demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;margin-top:12px}
+@media (max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0;background:var(--sheet);min-height:300px;padding:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.spec{min-width:0;background:var(--sheet);padding:22px;display:flex;flex-direction:column;gap:12px}
+.spec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}
+.spec dt{font-family:var(--data);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mauve);padding-top:3px}
+.spec dd{margin:0}
+.spec .ctl{align-self:flex-start;margin-top:auto}
+.num-h{font-family:var(--data);font-size:12px;color:var(--mauve)}
+
+/* ── 01 logo reveal */
+.lg{position:relative;width:min(100%,460px)}
+.lg-top{position:absolute;inset:0}
+.lg-base{clip-path:polygon(0 0,116% 0,100% 100%,0 100%);transition:clip-path 700ms var(--ease-out)}
+.lg-top{clip-path:polygon(61.1% 0,100% 0,100% 100%,45.1% 100%);transition:clip-path 450ms var(--ease-out) 380ms}
+.pre .lg-base{clip-path:polygon(0 0,0 0,-16% 100%,0 100%)}
+.pre .lg-top{clip-path:polygon(61.1% 0,61.1% 0,45.1% 100%,45.1% 100%)}
+
+/* ── 02 intro */
+.intro{padding:0;align-items:stretch}
+.intro .page{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;background:var(--linen)}
+.intro .lg{width:min(70%,300px);margin-left:-12px}
+.intro .lg-base{transition-delay:560ms}.intro .lg-top{transition-delay:940ms}
+.third{position:absolute;top:0;bottom:0;width:33.5%;clip-path:inset(0 100% 0 0);transition:clip-path 520ms var(--ease-in-out) calc(var(--i)*110ms)}
+.pre .third{clip-path:inset(0)}
+
+/* ── 03 type */
+.hl{font-family:var(--display);font-size:clamp(34px,5vw,56px);line-height:1.08;color:var(--burgundy);margin:0}
+.hl-ar{font-family:var(--ar-display);font-size:clamp(34px,5vw,54px);line-height:1.4;color:var(--burgundy);margin:0}
+.line{display:block;overflow:hidden}
+.line>span{display:block;transition:transform var(--t-reveal) var(--ease-out) calc(var(--i,0)*70ms + var(--d,0ms))}
+.pre .line>span{transform:translateY(108%)}
+.intro .line>span{--d:1000ms}
+
+/* ── 04 image */
+.img-w{width:min(100%,250px);overflow:hidden;clip-path:polygon(0 0,calc(100% + var(--lean,50%)) 0,100% 100%,0 100%);transition:clip-path var(--t-unfold) var(--ease-out)}
+.img-w img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1000ms var(--ease-out)}
+.pre .img-w{clip-path:polygon(0 0,0 0,calc(0% - var(--lean,50%)) 100%,0 100%)}
+.pre .img-w img{transform:scale(1.06)}
+
+/* ── 05 product */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.pc{min-width:0;display:grid;gap:8px;perspective:600px}
+.pc-img{overflow:hidden;transition:opacity 400ms var(--ease-out) calc(var(--i)*var(--stagger)),transform 400ms var(--ease-out) calc(var(--i)*var(--stagger))}
+.pc-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pc-tag{font-family:var(--data);font-size:11px;line-height:1.5;color:var(--burgundy);border:1px solid var(--crease);background:var(--linen);padding:8px;transform-origin:top;transition:opacity 320ms var(--ease-out) calc(var(--i)*var(--stagger) + 200ms),transform 320ms var(--ease-out) calc(var(--i)*var(--stagger) + 200ms)}
+.pc-tag b{display:block;font-weight:500}
+.pre .pc-img{opacity:0;transform:translateY(12px)}
+.pre .pc-tag{opacity:0;transform:rotateX(-80deg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--seal)}
+
+/* ── 06 scroll */
+.scroller{width:100%;height:280px;overflow-y:auto;border:1px solid var(--crease);background:var(--linen)}
+.sc{padding:26px 22px 60px;display:grid;gap:10px}
+.rule{height:1px;background:var(--burgundy);clip-path:inset(0);transition:clip-path var(--t-reveal) var(--ease-out)}
+.pre .rule{clip-path:inset(0 100% 0 0)}
+.sc p.body{max-width:40ch;font-size:15px;transition:opacity 400ms var(--ease-out) 160ms}
+.pre p.body{opacity:0}
+
+/* ── 07 hover */
+.card{width:min(100%,230px);display:grid;gap:8px;position:relative;text-decoration:none;color:inherit}
+.card .ph{overflow:hidden;position:relative}
+.card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 200ms ease}
+.corner{position:absolute;top:0;right:0;width:36px;height:36px;background:var(--rose);clip-path:polygon(100% 0,100% 0,100% 0);transition:clip-path var(--t-hover) var(--ease-out)}
+.card:focus-visible .corner{clip-path:polygon(0 0,100% 0,100% 100%)}
+.card:focus-visible img{transform:scale(1.03)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .corner{clip-path:polygon(0 0,100% 0,100% 100%)}
+  .card:hover img{transform:scale(1.03)}
+}
+
+/* ── 08 button */
+.btn{position:relative;background:var(--burgundy);color:var(--sheet);border:0;padding:14px 26px;font-weight:600;font-size:15px;min-width:170px;transition:transform var(--t-press) var(--ease-out),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--deep)}}
+.btn span{display:block;transition:opacity 160ms ease,transform 160ms var(--ease-out)}
+.btn .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transform:translateY(4px)}
+.btn.done .a{opacity:0;transform:translateY(-4px)}
+.btn.done .b{opacity:1;transform:none}
+.btn .dot{background:var(--blush)}
+
+/* ── 09 nav */
+.navd{width:100%;align-self:flex-start;position:relative}
+.navbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--crease);padding-bottom:12px}
+.navbar svg{width:110px;margin-left:-8px}
+.menu{position:absolute;left:0;right:0;top:100%;background:var(--burgundy);color:var(--sheet);margin:0;padding:18px 20px;list-style:none;display:grid;gap:10px;font-family:var(--display);font-size:26px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path 180ms var(--ease-out),visibility 0s 180ms}
+.menu li{opacity:0;transform:translateY(-6px);transition:opacity 120ms ease,transform 120ms ease}
+.open .menu{clip-path:inset(0);visibility:visible;transition:clip-path 260ms var(--ease-out),visibility 0s}
+.open .menu li{opacity:1;transform:none;transition:opacity 220ms var(--ease-out) calc(var(--i)*40ms + 60ms),transform 220ms var(--ease-out) calc(var(--i)*40ms + 60ms)}
+
+/* ── 10 page */
+.pg{width:100%;align-self:stretch;display:flex;flex-direction:column;gap:14px;position:relative}
+.pg-body{display:grid;gap:8px;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.pg-body.out{opacity:0;transition:opacity 100ms ease}
+.pg-body.in{opacity:0;transform:translateY(8px);transition:none}
+.sheet{position:absolute;inset:-22px;background:var(--burgundy);pointer-events:none;clip-path:polygon(0 0,0 0,calc(0% - var(--lean,30%)) 100%,0 100%)}
+.sheet.cover{clip-path:polygon(0 0,calc(100% + var(--lean,30%)) 0,100% 100%,0 100%);transition:clip-path 420ms var(--ease-in-out)}
+.sheet.leave{clip-path:polygon(calc(100% + var(--lean,30%)) 0,calc(100% + var(--lean,30%)) 0,100% 100%,100% 100%);transition:clip-path 420ms var(--ease-out)}
+
+/* ── replay: initial states apply with no transition */
+.pre .lg-base,.pre .lg-top,.pre .third,.pre .line>span,.pre .img-w,.pre .img-w img,.pre .pc-img,.pre .pc-tag,.pre .rule,.pre p.body{transition:none!important}
+
+/* ── reduced motion: opacity only, no movement, no wipes */
+.rm .lg-base,.rm .lg-top,.rm .line>span,.rm .img-w,.rm .img-w img,.rm .pc-img,.rm .pc-tag,.rm .rule,.rm p.body{clip-path:none!important;transform:none!important;transition:opacity 150ms ease!important}
+.rm .lg-top{clip-path:polygon(61.1% 0,100% 0,100% 100%,45.1% 100%)!important}
+.rm .pre .lg-base,.rm .pre .lg-top,.rm .pre .line>span,.rm .pre .img-w,.rm .pre .pc-img,.rm .pre .pc-tag,.rm .pre .rule,.rm .pre p.body{opacity:0;transition:none!important}
+.rm .third,.rm .sheet{display:none}
+.rm .card img,.rm .btn,.rm .btn span,.rm .menu li,.rm .pg-body{transform:none!important}
+.rm .corner{clip-path:polygon(0 0,100% 0,100% 100%);opacity:0;transition:opacity 150ms ease}
+.rm .card:hover .corner,.rm .card:focus-visible .corner{opacity:1}
+.rm .menu{clip-path:none;opacity:0;transition:opacity 150ms ease,visibility 0s 150ms}
+.rm .open .menu{opacity:1;transition:opacity 150ms ease,visibility 0s}
+footer{margin-top:72px;border-top:1px solid var(--burgundy);padding-top:16px;font-size:14px;color:var(--mauve);max-width:72ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="mono">Phase 03 · Motion identity</p>
+    <h1>The Unfold</h1>
+    <p class="lede">Pliette moves the way its packaging opens. A sheet unfolds along one line, 22° from vertical, the same line that cuts the wordmark. Nothing bounces, nothing drifts, and a piece is never moved for effect.</p>
+    <div class="bar">
+      <button class="ctl" id="rm" aria-pressed="false">Preview reduced motion</button>
+      <button class="ctl" id="all">Replay all</button>
+    </div>
+  </header>
+
+  <section>
+    <div class="head"><h2>Signature motion</h2><p>The burgundy wordmark opens from the left along the fold line. The rose half then turns over from the cut. This two-step is the brand's motion mark and is used once per visit.</p></div>
+    <div class="stage" data-auto style="min-height:340px"><div class="lg"><div class="lg-base">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><div class="lg-top">{{svg:logo/pliette-wordmark-primary.svg}}</div></div></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Principles</h2></div>
+    <div class="g">
+      <div class="t c6"><ul>
+        <li><b>One line.</b> Every reveal opens along the 22° fold line, left to right in English and right to left in Arabic.</li>
+        <li><b>Paper does not bounce.</b> Ease-out for anything arriving, ease-in-out for anything travelling. No springs, no overshoot.</li>
+        <li><b>The piece stays still.</b> Product images are revealed once and never slide, tilt or follow the pointer.</li>
+        <li><b>Rare moments get the long unfold.</b> Frequent actions get 240 ms or less, or nothing.</li>
+        <li><b>Complete at rest.</b> Every page is fully readable with motion switched off.</li>
+      </ul></div>
+      <div class="t c6">
+        <p class="mono">What does not animate</p>
+        <ul>
+          <li>Typing in search and applying filters. Results change instantly.</li>
+          <li>Keyboard navigation and focus movement.</li>
+          <li>Adding to wishlist, beyond a colour change.</li>
+          <li>Price, size and condition text. Facts never move.</li>
+          <li>Anything on scroll after its first reveal. No parallax and no scroll hijacking.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Tokens</h2><p>Two curves and six durations cover the whole site.</p></div>
+    <div class="g">
+      <div class="t c6"><div class="scroll"><table>
+        <thead><tr><th>Duration</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="num">--t-press</td><td class="num">120 ms</td><td>Button press</td></tr>
+          <tr><td class="num">--t-hover</td><td class="num">180 ms</td><td>Hover, folded corner, colour</td></tr>
+          <tr><td class="num">--t-ui</td><td class="num">240 ms</td><td>Menus, drawers, page change</td></tr>
+          <tr><td class="num">--t-reveal</td><td class="num">600 ms</td><td>Headlines, rules, on first view</td></tr>
+          <tr><td class="num">--t-unfold</td><td class="num">800 ms</td><td>Images, logo, intro</td></tr>
+          <tr><td class="num">--stagger</td><td class="num">60 ms</td><td>Between items in a group</td></tr>
+        </tbody></table></div></div>
+      <div class="t c6"><div class="scroll"><table>
+        <thead><tr><th>Easing</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="num">--ease-out</td><td class="num">cubic-bezier(0.23, 1, 0.32, 1)</td><td>Entering, exiting, press</td></tr>
+          <tr><td class="num">--ease-in-out</td><td class="num">cubic-bezier(0.77, 0, 0.175, 1)</td><td>Sheets that travel across the screen</td></tr>
+          <tr><td class="num">ease</td><td class="num">built-in</td><td>Hover colour and image scale</td></tr>
+        </tbody></table></div>
+        <p class="mono">Behaviour</p>
+        <ul><li>Interactive motion uses transitions, so it can be reversed mid-way.</li><li>Only transform, opacity and clip-path are animated.</li><li>Exits take the same path back and run faster than entrances.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Motion system</h2><p>Ten behaviours. Each plays once when it scrolls into view and can be replayed.</p></div>
+
+    <div class="demo">
+      <div class="stage" data-auto><div class="lg"><div class="lg-base">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><div class="lg-top">{{svg:logo/pliette-wordmark-primary.svg}}</div></div></div>
+      <div class="spec"><span class="num-h">01</span><h3>Logo reveal</h3>
+        <dl><dt>Purpose</dt><dd>Delight, first view only</dd><dt>Moves</dt><dd>clip-path wipe, then the rose half from the cut</dd><dt>Timing</dt><dd>700 ms, then 450 ms after a 380 ms delay, ease-out</dd><dt>Reduced</dt><dd>Fades in over 150 ms</dd></dl>
+        <button class="ctl replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage intro" data-auto>
+        <div class="page"><div class="lg"><div class="lg-base">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><div class="lg-top">{{svg:logo/pliette-wordmark-primary.svg}}</div></div>
+          <p class="hl" style="font-size:clamp(24px,3.4vw,36px)"><span class="line"><span style="--i:0">Found once.</span></span><span class="line"><span style="--i:1"><i>Folded with care.</i></span></span></p></div>
+        <div class="third" style="left:0;--i:0;background:var(--burgundy)"></div><div class="third" style="left:33.3%;--i:1;background:#4C101F"></div><div class="third" style="left:66.6%;--i:2;background:var(--burgundy)"></div>
+      </div>
+      <div class="spec"><span class="num-h">02</span><h3>Intro animation</h3>
+        <dl><dt>Purpose</dt><dd>Delight, once per session on the homepage</dd><dt>Moves</dt><dd>Three panels fold away in thirds, then logo and headline</dd><dt>Timing</dt><dd>520 ms per panel, 110 ms apart, ease-in-out. About 1.7 s in total</dd><dt>Reduced</dt><dd>Skipped. The page fades in</dd></dl>
+        <p class="mono">Never blocks. A tap or scroll ends it at once.</p>
+        <button class="ctl replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage" data-auto style="flex-direction:column;align-items:flex-start;gap:18px">
+        <p class="hl"><span class="line"><span style="--i:0">One piece,</span></span><span class="line"><span style="--i:1"><i>described honestly.</i></span></span></p>
+        <p class="hl-ar" dir="rtl" lang="ar" style="align-self:stretch"><span class="line"><span style="--i:2">قطعة واحدة، موصوفة بصدق.</span></span></p>
+      </div>
+      <div class="spec"><span class="num-h">03</span><h3>Typography</h3>
+        <dl><dt>Purpose</dt><dd>Prevents a jarring arrival of large headlines</dd><dt>Moves</dt><dd>Each line rises from behind its own baseline</dd><dt>Timing</dt><dd>600 ms ease-out, 70 ms between lines</dd><dt>Reduced</dt><dd>Lines fade in together</dd></dl>
+        <p class="mono">Arabic moves by line, never by letter.</p>
+        <button class="ctl replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage" data-auto><div class="img-w"><img src="{{img:A1}}" alt="Folded ivory silk on creased tissue paper with a blank swing tag"></div></div>
+      <div class="spec"><span class="num-h">04</span><h3>Image reveal</h3>
+        <dl><dt>Purpose</dt><dd>Brand signature on editorial images</dd><dt>Moves</dt><dd>clip-path wipe at 22°, image settles from 106% to 100%</dd><dt>Timing</dt><dd>800 ms wipe, 1000 ms settle, ease-out</dd><dt>Reduced</dt><dd>Fades in, no scale</dd></dl>
+        <p class="mono">Editorial and hero images only.</p>
+        <button class="ctl replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage" data-auto><div class="cards">
+        <div class="pc" style="--i:0"><div class="pc-img"><img src="{{img:A1}}" alt=""></div><div class="pc-tag"><b>&lt;Brand&gt;</b>&lt;Piece name&gt;<br>Size &lt;size&gt; · NWT<br>1 of 1 <span class="dot"></span></div></div>
+        <div class="pc" style="--i:1"><div class="pc-img"><img src="{{img:A2}}" alt=""></div><div class="pc-tag"><b>&lt;Brand&gt;</b>&lt;Piece name&gt;<br>Size &lt;size&gt; · LN<br>1 of 1 <span class="dot"></span></div></div>
+        <div class="pc" style="--i:2"><div class="pc-img"><img src="{{img:A3}}" alt=""></div><div class="pc-tag"><b>&lt;Brand&gt;</b>&lt;Piece name&gt;<br>Size &lt;size&gt; · NWOT<br>1 of 1 <span class="dot"></span></div></div>
+      </div></div>
+      <div class="spec"><span class="num-h">05</span><h3>Product reveal</h3>
+        <dl><dt>Purpose</dt><dd>Shows that each card is a piece with its tag</dd><dt>Moves</dt><dd>Image rises 12 px and fades, then the tag folds down from its top edge</dd><dt>Timing</dt><dd>400 ms and 320 ms, ease-out, 60 ms between cards</dd><dt>Reduced</dt><dd>Cards fade in, tags do not fold</dd></dl>
+        <p class="mono">First row only. Later rows appear without motion.</p>
+        <button class="ctl replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage"><div class="scroller" id="scroller" tabindex="0" aria-label="Scrollable example">
+        <div class="sc"><div class="rule"></div><p class="mono">New arrivals</p><p class="hl" style="font-size:30px"><span class="line"><span>This week's finds.</span></span></p><p class="body">Scroll inside this panel. Each section draws its rule and raises its headline once.</p></div>
+        <div class="sc"><div class="rule"></div><p class="mono">The edits</p><p class="hl" style="font-size:30px"><span class="line"><span>Chosen around a mood.</span></span></p><p class="body">After the first reveal a section stays put, however often it is scrolled past.</p></div>
+        <div class="sc"><div class="rule"></div><p class="mono">One of a kind</p><p class="hl" style="font-size:30px"><span class="line"><span>When it is gone, it is gone.</span></span></p><p class="body">Nothing is pinned, and the scroll speed is never changed.</p></div>
+      </div></div>
+      <div class="spec"><span class="num-h">06</span><h3>Scroll transitions</h3>
+        <dl><dt>Purpose</dt><dd>Marks the start of each section</dd><dt>Moves</dt><dd>The crease rule draws across, the headline rises, body text fades</dd><dt>Timing</dt><dd>600 ms ease-out, once per section</dd><dt>Reduced</dt><dd>Everything is visible from the start</dd></dl>
+        <button class="ctl" id="sc-replay">Replay</button></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage"><a class="card" href="#" id="hovercard"><div class="ph"><img src="{{img:A1}}" alt="Folded ivory silk piece"><span class="corner"></span></div><span class="mono">Hover or focus the card</span></a></div>
+      <div class="spec"><span class="num-h">07</span><h3>Hover interactions</h3>
+        <dl><dt>Purpose</dt><dd>Feedback that the card is a link</dd><dt>Moves</dt><dd>The rose corner folds over, the image grows to 103%</dd><dt>Timing</dt><dd>180 ms ease-out corner, 200 ms ease image</dd><dt>Reduced</dt><dd>Corner fades in, image does not scale</dd></dl>
+        <p class="mono">Pointer devices only. Touch shows no hover state.</p></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage"><button class="btn" id="addbtn"><span class="a">Add to bag</span><span class="b">Added <span class="dot"></span></span></button></div>
+      <div class="spec"><span class="num-h">08</span><h3>Button feedback</h3>
+        <dl><dt>Purpose</dt><dd>Confirms the press and the result</dd><dt>Moves</dt><dd>Presses to 97%, the label swaps with a 4 px shift</dd><dt>Timing</dt><dd>120 ms press, 160 ms label, ease-out</dd><dt>Reduced</dt><dd>Label swaps by fade, no scale</dd></dl>
+        <p class="mono">Press the button. This demo does not add anything to a bag.</p></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage"><div class="navd" id="navd">
+        <div class="navbar">{{svg:logo/pliette-wordmark-primary.svg}}<button class="ctl" id="menubtn" aria-expanded="false" aria-controls="menu">Menu</button></div>
+        <ul class="menu" id="menu"><li style="--i:0">New arrivals</li><li style="--i:1">The edits</li><li style="--i:2">One of a kind</li><li style="--i:3">Gift finder</li></ul>
+      </div></div>
+      <div class="spec"><span class="num-h">09</span><h3>Navigation transitions</h3>
+        <dl><dt>Purpose</dt><dd>Shows where the menu comes from</dd><dt>Moves</dt><dd>The panel unfolds down from the bar, items follow 40 ms apart</dd><dt>Timing</dt><dd>260 ms open, 180 ms close, ease-out</dd><dt>Reduced</dt><dd>Panel fades in and out</dd></dl>
+        <p class="mono">Closing can interrupt opening at any point.</p></div>
+    </div>
+
+    <div class="demo">
+      <div class="stage"><div class="pg" id="pg">
+        <div class="bar" style="margin:0"><button class="ctl" id="pg-quick">Change page</button><button class="ctl" id="pg-edit">Enter an edit</button></div>
+        <div class="pg-body" id="pg-body"><p class="mono" id="pg-k">Page</p><p class="hl" style="font-size:clamp(30px,4vw,44px)" id="pg-h">New arrivals</p><div class="rule" style="clip-path:none"></div></div>
+        <div class="sheet" id="sheet"></div>
+      </div></div>
+      <div class="spec"><span class="num-h">10</span><h3>Page transitions</h3>
+        <dl><dt>Purpose</dt><dd>Bridges two pages without a flash</dd><dt>Everyday</dt><dd>Old content fades in 100 ms, new content rises 8 px in 200 ms</dd><dt>Rare</dt><dd>Entering an edit: a burgundy sheet crosses at 22°, 420 ms each way</dd><dt>Reduced</dt><dd>Both become a 150 ms crossfade</dd></dl>
+        <p class="mono">The sheet is never used for ordinary navigation.</p></div>
+    </div>
+  </section>
+
+  <footer>All motion here runs on CSS transitions with a few lines of script and no animation library. Timing is judged by eye in a desktop browser. It still needs a check on a mid-range Android phone before it is built into the site.</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, q=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var rmBtn=document.getElementById('rm');
+  function setRm(on){root.classList.toggle('rm',on);rmBtn.setAttribute('aria-pressed',on?'true':'false');}
+  setRm(q.matches);
+  rmBtn.addEventListener('click',function(){setRm(!root.classList.contains('rm'));});
+  function lean(el){if(el.offsetWidth)el.style.setProperty('--lean',(el.offsetHeight*0.4045/el.offsetWidth*100).toFixed(1)+'%');}
+  function play(stage){
+    stage.querySelectorAll('.img-w').forEach(lean);
+    stage.classList.add('pre'); void stage.offsetWidth; stage.classList.remove('pre');
+  }
+  document.querySelectorAll('.replay').forEach(function(b){b.addEventListener('click',function(){play(b.closest('.demo').querySelector('.stage'));});});
+  document.getElementById('all').addEventListener('click',function(){document.querySelectorAll('.stage[data-auto]').forEach(play);});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);io.unobserve(e.target);}});},{threshold:.5});
+    document.querySelectorAll('.stage[data-auto]').forEach(function(s){io.observe(s);});
+  }
+  // 06 scroll: a section reveals once its top passes 70% of the panel height, including sections jumped past
+  var sc=document.getElementById('scroller'), secs=[].slice.call(sc.querySelectorAll('.sc'));
+  function checkScroll(){var edge=sc.scrollTop+sc.clientHeight*0.7;secs.forEach(function(s){if(s.classList.contains('pre')&&s.offsetTop-sc.offsetTop<edge)s.classList.remove('pre');});}
+  function armScroll(){sc.scrollTop=0;secs.forEach(function(s){s.classList.add('pre');});void sc.offsetWidth;checkScroll();}
+  sc.addEventListener('scroll',checkScroll,{passive:true});
+  armScroll();
+  document.getElementById('sc-replay').addEventListener('click',armScroll);
+  document.getElementById('hovercard').addEventListener('click',function(e){e.preventDefault();});
+  // 08 button
+  var ab=document.getElementById('addbtn'),at;
+  ab.addEventListener('click',function(){ab.classList.add('done');clearTimeout(at);at=setTimeout(function(){ab.classList.remove('done');},1600);});
+  // 09 nav
+  var nd=document.getElementById('navd'),mb=document.getElementById('menubtn');
+  mb.addEventListener('click',function(){var o=nd.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');mb.textContent=o?'Close':'Menu';});
+  // 10 page
+  var pages=[['Page','New arrivals'],['Page','One of a kind'],['Edit','The Soft Edit']],pi=0;
+  var body=document.getElementById('pg-body'),sheet=document.getElementById('sheet'),busy=false;
+  function swap(i){pi=i;document.getElementById('pg-k').textContent=pages[i][0];document.getElementById('pg-h').textContent=pages[i][1];}
+  function quick(i){if(busy)return;busy=true;body.classList.add('out');setTimeout(function(){swap(i);body.classList.remove('out');body.classList.add('in');void body.offsetWidth;body.classList.remove('in');busy=false;},110);}
+  document.getElementById('pg-quick').addEventListener('click',function(){quick(pi===0?1:0);});
+  document.getElementById('pg-edit').addEventListener('click',function(){
+    if(busy)return; if(root.classList.contains('rm')){quick(2);return;}
+    busy=true;lean(sheet);sheet.className='sheet';void sheet.offsetWidth;sheet.classList.add('cover');
+    setTimeout(function(){swap(2);sheet.classList.remove('cover');sheet.classList.add('leave');
+      setTimeout(function(){sheet.className='sheet';busy=false;},440);},440);
+  });
+})();
+</script>

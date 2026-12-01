@@ -1,0 +1,181 @@
+{
+  "_note": "Stand-in for the database until the Laravel backend exists. Only real pieces go in products. Field names match the columns the backend is expected to have. Styled (generated) images carry \"styled\": true and are labelled on the page; the real photographs stay under images.real for the product page, where condition is judged.",
+  "products": [
+    {
+      "id": 1,
+      "slug": "agent-provocateur-may-soiree-corset-wine-red",
+      "brand": "Agent Provocateur",
+      "name": "May Soiree corset",
+      "colour": "Wine red",
+      "category": "lingerie",
+      "fabric": "Lace; silk, cotton, nylon",
+      "fabric_source": "listing",
+      "size": "4",
+      "size_note": "L / 40 / 12, cup D/E",
+      "size_letter": "l",
+      "condition": "Very good",
+      "grade": "LN",
+      "price": 37999,
+      "stock": 1,
+      "featured": true,
+      "images": {
+        "front": {
+          "src": "img/piece-corset-scene-600.webp",
+          "srcset": "img/piece-corset-scene-600.webp 600w, img/piece-corset-scene-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the Agent Provocateur May Soiree corset on an ivory dress form in a dark burgundy room, front three-quarters"
+        },
+        "back": {
+          "src": "img/piece-corset-scene-back-600.webp",
+          "srcset": "img/piece-corset-scene-back-600.webp 600w, img/piece-corset-scene-back-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the same corset from the back, with its satin lace-up panel and ribbon ties"
+        },
+        "real": {
+          "front": {
+            "src": "img/piece-corset-600.webp",
+            "srcset": "img/piece-corset-360.webp 360w, img/piece-corset-600.webp 600w",
+            "width": 600,
+            "height": 804,
+            "alt": "Agent Provocateur May Soiree corset in wine red lace and silk, front"
+          },
+          "back": {
+            "src": "img/piece-corset-back-600.webp",
+            "srcset": "img/piece-corset-back-360.webp 360w, img/piece-corset-back-600.webp 600w",
+            "width": 600,
+            "height": 804,
+            "alt": "The same corset from the back: a satin lace-up panel with ribbon ties and gold-tone eyelets"
+          },
+          "reflection": {
+            "src": "img/piece-corset-200.webp"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "la-perla-red-waist-cincher",
+      "brand": "La Perla",
+      "name": "Waist cincher",
+      "colour": "Red",
+      "category": "lingerie",
+      "fabric": "60% silk, 35% polyamide, 5% elastane; lining 100% polyamide. Made in Italy",
+      "size": "2",
+      "size_note": "S / EUR 38",
+      "size_letter": "s",
+      "condition": "Very good",
+      "grade": "LN",
+      "price": 4999,
+      "stock": 1,
+      "featured": false,
+      "archive": true,
+      "images": {
+        "front": {
+          "src": "img/piece-laperla-scene-600.webp",
+          "srcset": "img/piece-laperla-scene-600.webp 600w, img/piece-laperla-scene-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the La Perla red waist cincher on an ivory dress form in a dark burgundy room, front three-quarters"
+        },
+        "back": {
+          "src": "img/piece-laperla-scene-back-600.webp",
+          "srcset": "img/piece-laperla-scene-back-600.webp 600w, img/piece-laperla-scene-back-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the same waist cincher from the back, with its satin lace-up, ribbon ties and ruffled tulle"
+        },
+        "real": {
+          "front": {
+            "src": "img/piece-laperla-600.webp",
+            "srcset": "img/piece-laperla-360.webp 360w, img/piece-laperla-600.webp 600w",
+            "width": 600,
+            "height": 804,
+            "alt": "La Perla red waist cincher in sheer mesh with satin bands and a small satin bow, front"
+          },
+          "back": {
+            "src": "img/piece-laperla-back-600.webp",
+            "srcset": "img/piece-laperla-back-360.webp 360w, img/piece-laperla-back-600.webp 600w",
+            "width": 600,
+            "height": 804,
+            "alt": "The same waist cincher from the back: satin lace-up, ribbon ties and layered ruffled tulle"
+          }
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "lingerie",
+      "name": "Lingerie",
+      "description": "Bras, bralettes, corsets, bodysuits and sets"
+    },
+    {
+      "slug": "underwear",
+      "name": "Underwear",
+      "description": "Briefs, shorts and everyday basics"
+    },
+    {
+      "slug": "homewear",
+      "name": "Homewear",
+      "description": "Lounge sets, knits and soft layers"
+    },
+    {
+      "slug": "sleepwear",
+      "name": "Sleepwear",
+      "description": "Pyjamas, slips and nightdresses"
+    },
+    {
+      "slug": "swimwear",
+      "name": "Swimwear",
+      "description": "One-pieces, two-pieces and cover-ups"
+    },
+    {
+      "slug": "robes",
+      "name": "Robes",
+      "description": "Satin, cotton and towelling"
+    }
+  ],
+  "edits": [
+    {
+      "slug": "soft",
+      "word": "Soft",
+      "title": "The Soft Edit",
+      "accent": false,
+      "product_ids": []
+    },
+    {
+      "slug": "summer",
+      "word": "Summer",
+      "title": "The Summer Edit",
+      "accent": false,
+      "product_ids": []
+    },
+    {
+      "slug": "lounge",
+      "word": "Lounge",
+      "title": "The Lounge Edit",
+      "accent": false,
+      "product_ids": []
+    },
+    {
+      "slug": "signature",
+      "word": "Signature",
+      "title": "The Signature Finds",
+      "accent": true,
+      "product_ids": []
+    },
+    {
+      "slug": "gift",
+      "word": "Gift",
+      "title": "The Gift Edit",
+      "accent": true,
+      "product_ids": []
+    }
+  ]
+}

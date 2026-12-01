@@ -1,0 +1,432 @@
+<title>Pliette Brand Guidelines</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Markazi+Text:wght@400;500&family=Readex+Pro:wght@400;500&display=swap">
+<style>
+/* Layout: one linen sheet. Fifteen numbered sections, each a ruled head over a 12-column board. Square corners, no shadows. */
+:root{
+  color-scheme:light;
+  --burgundy:#5C1426; --rose:#B5475A; --blush:#E9C4C0; --sheet:#FBF8F4; --linen:#F1ECE6; --crease:#DCD2C9; --mauve:#6F5A5E; --deep:#2A0F16; --seal:#A3243B;
+  --display:"Instrument Serif",Georgia,serif;
+  --text:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --data:"DM Mono",ui-monospace,Consolas,monospace;
+  --ar-display:"Markazi Text","Noto Naskh Arabic",serif;
+  --ar-text:"Readex Pro","Noto Sans Arabic",system-ui,sans-serif;
+  --ar-logo:"Alexandria","Readex Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--linen);color:var(--deep);font-family:var(--text);font-size:16px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+svg{display:block;max-width:100%;height:auto;direction:ltr}
+a{color:var(--burgundy)}
+a:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.mono{font-family:var(--data);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mauve)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1;margin:28px 0 16px;color:var(--burgundy);text-wrap:balance}
+.lede{max-width:60ch;margin:0;font-size:17px}
+.cover{display:grid;gap:8px;padding-bottom:40px;border-bottom:1px solid var(--burgundy)}
+.cover .logo{width:min(100%,420px);margin-left:-18px}
+.status{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 24px;margin:28px 0 0;padding:0;list-style:none;counter-reset:t}
+.toc li{counter-increment:t;border-bottom:1px solid var(--crease)}
+.toc a{display:flex;gap:12px;padding:10px 0;text-decoration:none;font-size:15px}
+.toc a::before{content:counter(t,decimal-leading-zero);font-family:var(--data);font-size:12px;color:var(--mauve);padding-top:3px}
+.toc a:hover{color:var(--rose)}
+
+section{margin-top:72px;scroll-margin-top:16px}
+.head{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:baseline;border-top:1px solid var(--burgundy);padding-top:14px;margin-bottom:22px}
+.head .n{font-family:var(--data);font-size:13px;color:var(--mauve)}
+.head h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;color:var(--burgundy)}
+.head p{grid-column:2;margin:0;max-width:62ch;color:var(--mauve)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+@media (max-width:860px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+.t{min-width:0;background:var(--sheet);padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.t.dark{background:var(--burgundy);color:var(--sheet)}
+.t.dark .mono{color:var(--blush)}
+.t.line{background:transparent;border:1px solid var(--crease)}
+.t.center{align-items:center;justify-content:center;min-height:220px}
+:where(.t) p{margin:0;font-size:15px;max-width:58ch}
+.t ul{max-width:70ch;margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.cap{font-family:var(--data);font-size:12px;color:var(--mauve);margin:0}
+.dark .cap{color:var(--blush)}
+.w-xl{width:min(100%,560px)}.w-l{width:min(100%,340px)}.w-m{width:min(100%,220px)}.w-s{width:120px}.w-xs{width:64px}
+
+/* construction */
+.construct{position:relative;width:min(100%,560px)}
+.construct::before,.construct::after{content:"";position:absolute;left:0;right:0;border-top:1px dashed var(--rose)}
+.construct::before{top:28.5%}.construct::after{top:74.2%}
+.sizes{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px}
+.sizes>div{display:grid;gap:8px;justify-items:start}
+.bad{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bad>div{background:var(--sheet);padding:18px;display:grid;gap:12px;align-content:space-between;min-height:150px;overflow:hidden}
+.bad .x{font-family:var(--data);font-size:12px;color:var(--seal)}
+.bad .x::before{content:"✕  "}
+
+/* colour */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw>div{min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-family:var(--data);font-size:12px}
+.sw b{font-family:var(--text);font-weight:600;font-size:15px}
+.ratio{display:flex;height:56px;width:100%}
+.ratio>span{display:block;height:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--crease);vertical-align:top}
+th{font-family:var(--data);font-weight:400;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mauve)}
+td.num{font-family:var(--data);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.chip{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:8px;border:1px solid var(--crease)}
+
+/* type */
+.d1{font-family:var(--display);font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0;color:var(--burgundy)}
+.d2{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0;color:var(--burgundy)}
+.data{font-family:var(--data);font-size:13px;margin:0;color:var(--burgundy)}
+[dir=rtl]{letter-spacing:0}
+.ar-logo{font-family:var(--ar-logo);font-weight:800;font-size:clamp(48px,8vw,84px);line-height:1.3;color:var(--burgundy);margin:0}
+.ar-d{font-family:var(--ar-display);font-size:clamp(32px,4.4vw,46px);line-height:1.35;margin:0;color:var(--burgundy)}
+.ar-b{font-family:var(--ar-text);font-size:16px;line-height:1.9;margin:0}
+
+/* layout principles */
+.crease{background-image:{{bg:pattern/pliette-pattern-crease.svg}};background-size:100% 100%}
+.ear{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.ear::after{content:"";position:absolute;top:0;right:0;width:40px;height:40px;background:linear-gradient(225deg,transparent 50%,var(--rose) 50%)}
+.pat{min-height:190px;background-repeat:repeat}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.icons>div{background:var(--sheet);padding:18px 10px 12px;display:grid;justify-items:center;gap:10px;color:var(--burgundy)}
+.icons svg{width:32px;height:32px}
+
+/* imagery */
+.ph{position:relative;margin:0;display:grid;gap:8px}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ph.ear img{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
+.ratios{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.ratios>div{background:var(--crease);display:flex;align-items:flex-end;padding:8px;width:92px}
+
+/* packaging */
+.pk{min-height:240px;align-items:center;justify-content:center}
+.boxlid{width:min(100%,280px);aspect-ratio:4/3;background:var(--linen);border:1px solid var(--crease);display:flex;align-items:center;justify-content:center;padding:14%}
+.boxlid svg{opacity:.28}
+.tissue{width:min(100%,280px);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid var(--crease)}
+.sealdot{width:44px;height:44px;border-radius:50%;background:var(--burgundy);display:flex;align-items:center;justify-content:center}
+.sealdot svg{width:22px}
+.swing{width:170px;background:var(--sheet);border:1px solid var(--burgundy);padding:16px 14px 14px;font-family:var(--data);font-size:11.5px;color:var(--burgundy);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);position:relative}
+.swing::after{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(225deg,transparent 50%,var(--rose) 50%)}
+.swing svg{width:96px;margin-left:-6px}
+.swing dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0}
+.swing dt{color:var(--mauve)}.swing dd{margin:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--seal)}
+.bagm{width:min(100%,250px);aspect-ratio:5/6;background:var(--burgundy);display:flex;align-items:center;justify-content:center;padding:16%;position:relative}
+.bagm::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:22%;border:3px solid var(--rose);border-top:0;border-radius:0 0 999px 999px}
+.cardm{width:min(100%,250px);aspect-ratio:3/4;background:var(--sheet);border:1px solid var(--crease);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+
+/* social */
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.soc>div{aspect-ratio:4/5;min-width:0;padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative;background:var(--sheet)}
+.soc .story{aspect-ratio:9/16}
+.soc svg{width:84px;margin-left:-5px}
+.soc .big{font-family:var(--display);font-size:clamp(24px,3vw,38px);line-height:1.02;color:var(--burgundy);margin:0}
+.soc .dark{background:var(--burgundy);color:var(--sheet)}
+.soc .dark .big,.soc .dark .mono{color:var(--sheet)}
+.soc .photo{padding:0}
+.soc .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soc .strip{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.soc .strip svg{width:70px}
+@media (max-width:860px){.soc{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;padding-bottom:8px}}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pair h3{font-family:var(--data);font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.yes h3{color:var(--burgundy)}.no h3{color:var(--seal)}
+footer{margin-top:72px;border-top:1px solid var(--burgundy);padding-top:16px;font-size:14px;color:var(--mauve);max-width:72ch}
+</style>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="logo">{{svg:logo/pliette-wordmark-primary.svg}}</div>
+    <h1>Brand identity system</h1>
+    <p class="lede">Pliette is a curated resale boutique for women's lingerie, sleepwear, swimwear and homewear. Every piece is chosen by hand, described honestly and exists once. The identity is built on one object, the folded paper tag.</p>
+    <div class="status">
+      <span class="mono">Version 1.0</span><span class="mono">Direction A + C, burgundy</span><span class="mono">Primary language: English</span><span class="mono">Arabic: provisional</span>
+    </div>
+    <ol class="toc">
+      <li><a href="#s1">Primary logo</a></li><li><a href="#s2">Secondary logo</a></li><li><a href="#s3">Brand mark</a></li><li><a href="#s4">Wordmark</a></li><li><a href="#s5">Logo variations</a></li>
+      <li><a href="#s6">Brand colours</a></li><li><a href="#s7">Typography</a></li><li><a href="#s8">Layout principles</a></li><li><a href="#s9">Graphic patterns</a></li><li><a href="#s10">Iconography</a></li>
+      <li><a href="#s11">Image treatment</a></li><li><a href="#s12">Photography</a></li><li><a href="#s13">Packaging</a></li><li><a href="#s14">Social templates</a></li><li><a href="#s15">Rules and files</a></li>
+    </ol>
+  </header>
+
+  <section id="s1">
+    <div class="head"><span class="n">01</span><h2>Primary logo</h2><p>The two-colour wordmark. Use it wherever the brand introduces itself: site header, packaging, the first frame of a post.</p></div>
+    <div class="g">
+      <div class="t c8 center crease"><div class="w-xl">{{svg:logo/pliette-wordmark-primary.svg}}</div></div>
+      <div class="t c4 center dark"><div class="w-l">{{svg:logo/pliette-wordmark-reversed.svg}}</div><p class="cap">Reversed, on burgundy only</p></div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="head"><span class="n">02</span><h2>Secondary logo</h2><p>The horizontal lockup pairs the tag mark with the wordmark. Use it in tight horizontal spaces: email footers, order documents, the site footer.</p></div>
+    <div class="g">
+      <div class="t c7 center"><div class="w-l">{{svg:logo/pliette-lockup-horizontal.svg}}</div></div>
+      <div class="t c5 center dark"><div class="w-l">{{svg:logo/pliette-lockup-horizontal-reversed.svg}}</div></div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="head"><span class="n">03</span><h2>Brand mark</h2><p>A swing tag with its corner folded over. It is the same object that carries each piece's number, size and condition, so the mark and the product label are one thing.</p></div>
+    <div class="g">
+      <div class="t c4 center"><div class="w-s">{{svg:logo/pliette-mark.svg}}</div><p class="cap">Mark</p></div>
+      <div class="t c4 center dark"><div class="w-s">{{svg:logo/pliette-mark-reversed.svg}}</div><p class="cap">Mark, reversed</p></div>
+      <div class="t c4 center"><div style="display:flex;gap:16px;align-items:flex-end"><div class="w-s">{{svg:logo/pliette-monogram.svg}}</div><div class="w-xs">{{svg:logo/pliette-monogram-light.svg}}</div></div><p class="cap">Monogram for avatars and favicons</p></div>
+    </div>
+  </section>
+
+  <section id="s4">
+    <div class="head"><span class="n">04</span><h2>Wordmark</h2><p>Heavy lowercase letters cut by a single fold. The cut runs at 22° from vertical and always passes through the first e.</p></div>
+    <div class="g">
+      <div class="t c7">
+        <div class="construct">{{svg:logo/pliette-wordmark-primary.svg}}</div>
+        <p class="cap">Dashed lines mark the x-height. Clear space on every side equals one x-height.</p>
+      </div>
+      <div class="t c5">
+        <p class="mono">Minimum size</p>
+        <div class="sizes">
+          <div><div style="width:120px">{{svg:logo/pliette-wordmark-primary.svg}}</div><span class="cap">120 px screen</span></div>
+          <div><div style="width:84px">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><span class="cap">84 px, one colour</span></div>
+          <div><div style="width:20px">{{svg:logo/pliette-mark.svg}}</div><span class="cap">20 px mark</span></div>
+        </div>
+        <ul>
+          <li>Below 120 px wide, switch to the one-colour wordmark.</li>
+          <li>Below 84 px wide, use the tag mark or monogram.</li>
+          <li>In print, the two-colour wordmark is never narrower than 25 mm.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="head"><span class="n">05</span><h2>Logo variations</h2><p>Four colourways, one Arabic companion, and the things not to do.</p></div>
+    <div class="g">
+      <div class="t c3 center"><div class="w-m">{{svg:logo/pliette-wordmark-primary.svg}}</div><p class="cap">Two-colour</p></div>
+      <div class="t c3 center dark"><div class="w-m">{{svg:logo/pliette-wordmark-reversed.svg}}</div><p class="cap">Reversed</p></div>
+      <div class="t c3 center" style="background:var(--linen);border:1px solid var(--crease)"><div class="w-m">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><p class="cap">One colour</p></div>
+      <div class="t c3 center dark"><div class="w-m">{{svg:logo/pliette-wordmark-ivory.svg}}</div><p class="cap">One colour, ivory</p></div>
+      <div class="t c5 center" dir="rtl"><p class="ar-logo">بلييت</p><p class="cap" dir="ltr">Arabic companion, set in Alexandria 800. Provisional.</p></div>
+      <div class="c7 bad">
+        <div><div style="width:150px;transform:scaleX(1.35);transform-origin:left">{{svg:logo/pliette-wordmark-primary.svg}}</div><span class="x">Do not stretch</span></div>
+        <div><div style="width:150px;filter:hue-rotate(150deg)">{{svg:logo/pliette-wordmark-primary.svg}}</div><span class="x">Do not recolour</span></div>
+        <div style="background:var(--rose)"><div style="width:150px">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><span class="x" style="color:var(--sheet)">Not on rose or blush</span></div>
+        <div><div style="width:150px;transform:rotate(-8deg)">{{svg:logo/pliette-wordmark-primary.svg}}</div><span class="x">Do not rotate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s6">
+    <div class="head"><span class="n">06</span><h2>Brand colours</h2><p>Burgundy does the work black usually does. Linen and sheet carry the page. Rose and blush appear only as the other side of a fold.</p></div>
+    <div class="sw">
+      <div style="background:var(--burgundy);color:var(--sheet)"><b>Burgundy</b>#5C1426<span>RGB 92 20 38</span></div>
+      <div style="background:var(--rose);color:var(--sheet)"><b>Rose</b>#B5475A<span>RGB 181 71 90</span></div>
+      <div style="background:var(--blush)"><b>Blush</b>#E9C4C0<span>RGB 233 196 192</span></div>
+      <div style="background:var(--linen);border:1px solid var(--crease)"><b>Linen</b>#F1ECE6<span>RGB 241 236 230</span></div>
+      <div style="background:var(--sheet);border:1px solid var(--crease)"><b>Sheet</b>#FBF8F4<span>RGB 251 248 244</span></div>
+      <div style="background:var(--crease)"><b>Crease</b>#DCD2C9<span>RGB 220 210 201</span></div>
+      <div style="background:var(--mauve);color:var(--sheet)"><b>Mauve grey</b>#6F5A5E<span>RGB 111 90 94</span></div>
+      <div style="background:var(--deep);color:var(--sheet)"><b>Deep</b>#2A0F16<span>RGB 42 15 22</span></div>
+      <div style="background:var(--seal);color:var(--sheet)"><b>Seal</b>#A3243B<span>RGB 163 36 59</span></div>
+    </div>
+    <div class="g" style="margin-top:12px">
+      <div class="t c5">
+        <p class="mono">Proportion on a typical surface</p>
+        <div class="ratio" role="img" aria-label="Linen and sheet 62 percent, burgundy 24, blush 7, rose 5, seal 2">
+          <span style="width:62%;background:var(--sheet);border:1px solid var(--crease)"></span><span style="width:24%;background:var(--burgundy)"></span><span style="width:7%;background:var(--blush)"></span><span style="width:5%;background:var(--rose)"></span><span style="width:2%;background:var(--seal)"></span>
+        </div>
+        <p class="cap">Linen and sheet 62 · Burgundy 24 · Blush 7 · Rose 5 · Seal 2</p>
+        <p>Seal is a dot, never a surface: the sticker, a sold marker, one notification state. CMYK and Pantone values are set with the printer from a physical proof.</p>
+      </div>
+      <div class="t c7">
+        <p class="mono">Text pairings and contrast ratio</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Text</th><th>Ground</th><th>Ratio</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip" style="background:var(--deep)"></span>Deep</td><td>Linen</td><td class="num">{{cr:deep:linen}}</td><td>Long body text</td></tr>
+            <tr><td><span class="chip" style="background:var(--burgundy)"></span>Burgundy</td><td>Sheet</td><td class="num">{{cr:burgundy:sheet}}</td><td>Headlines, labels, data</td></tr>
+            <tr><td><span class="chip" style="background:var(--mauve)"></span>Mauve grey</td><td>Sheet</td><td class="num">{{cr:mauve:sheet}}</td><td>Secondary text, captions</td></tr>
+            <tr><td><span class="chip" style="background:var(--sheet)"></span>Sheet</td><td>Burgundy</td><td class="num">{{cr:sheet:burgundy}}</td><td>Text on dark panels</td></tr>
+            <tr><td><span class="chip" style="background:var(--blush)"></span>Blush</td><td>Burgundy</td><td class="num">{{cr:blush:burgundy}}</td><td>Labels on dark panels</td></tr>
+            <tr><td><span class="chip" style="background:var(--rose)"></span>Rose</td><td>Sheet</td><td class="num">{{cr:rose:sheet}}</td><td>Graphics and large type only</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s7">
+    <div class="head"><span class="n">07</span><h2>Typography</h2><p>Three voices. A light serif speaks, a plain grotesque explains, a typewriter face states the facts of each piece. The heavy logo type is never used for anything else.</p></div>
+    <div class="g">
+      <div class="t c7">
+        <p class="mono">Display · Instrument Serif</p>
+        <p class="d1">One piece, <i>described honestly.</i></p>
+        <p class="mono" style="margin-top:8px">Text · Hanken Grotesk</p>
+        <p>We find pieces from well-known labels, check every seam and say exactly what we see. If something is new with tags, we say so. If it has been worn, we show you where.</p>
+        <p class="mono" style="margin-top:8px">Data · DM Mono</p>
+        <p class="data">No. 0000 · Size M · New with tags · 1 of 1</p>
+      </div>
+      <div class="t c5">
+        <p class="mono">Scale</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Role</th><th>Face</th><th>Size / line</th></tr></thead>
+          <tbody>
+            <tr><td>Display</td><td>Serif</td><td class="num">64 / 66</td></tr>
+            <tr><td>Heading 1</td><td>Serif</td><td class="num">40 / 44</td></tr>
+            <tr><td>Heading 2</td><td>Serif</td><td class="num">28 / 34</td></tr>
+            <tr><td>Body</td><td>Grotesque 400</td><td class="num">16 / 26</td></tr>
+            <tr><td>Small</td><td>Grotesque 400</td><td class="num">14 / 22</td></tr>
+            <tr><td>Label</td><td>Grotesque 600</td><td class="num">13 / 18</td></tr>
+            <tr><td>Data</td><td>Mono 400</td><td class="num">12 / 18</td></tr>
+          </tbody>
+        </table></div>
+        <p class="cap">Sizes in px. Italic is for emphasis inside serif headlines only.</p>
+      </div>
+      <div class="t c12" dir="rtl" lang="ar">
+        <p class="mono" dir="ltr">Arabic · Markazi Text, Readex Pro</p>
+        <p class="ar-d">قطعة واحدة، موصوفة بصدق.</p>
+        <p class="ar-b">بنختار قطع من ماركات معروفة، بنراجع كل تفصيلة، وبنقول اللي شايفينه بالظبط. لو القطعة جديدة ببطاقتها بنقول، ولو اتلبست قبل كده بنوريكي فين.</p>
+        <p class="cap" dir="ltr">Chosen by comparing seven Arabic faces on this copy. Arabic headlines are set 15% larger than Latin, with line height 1.9 for body text and no letter spacing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s8">
+    <div class="head"><span class="n">08</span><h2>Layout principles</h2><p>Every layout behaves like a sheet of paper: folded in thirds, cut square, lying flat.</p></div>
+    <div class="g">
+      <div class="t c6 crease ear" style="min-height:300px;justify-content:flex-end">
+        <p class="d2">Thirds, like a folded sheet.</p>
+        <p>Content aligns to the two vertical crease lines and the horizontal half line.</p>
+      </div>
+      <div class="t c6">
+        <ul>
+          <li><b>Grid.</b> 12 columns on desktop, 4 on phones, with a 24 px gutter and 8 px base spacing.</li>
+          <li><b>Thirds.</b> Major blocks sit on the one-third and two-third lines.</li>
+          <li><b>One fold.</b> One folded corner per composition, top right in English and top left in Arabic.</li>
+          <li><b>Square corners.</b> Radius is zero. Paper is cut, never rounded.</li>
+          <li><b>No shadows.</b> Depth comes from the hard shadows inside photographs.</li>
+          <li><b>Hairlines.</b> One-pixel crease lines separate content. No boxes inside boxes.</li>
+          <li><b>Left aligned.</b> Text is ranged left, or right in Arabic. Centring is reserved for the logo.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s9">
+    <div class="head"><span class="n">09</span><h2>Graphic patterns</h2><p>Three patterns, all taken from the fold. Use one at a time.</p></div>
+    <div class="g">
+      <div class="t c4" style="padding:0"><div class="pat" style="background-image:{{bg:pattern/pliette-pattern-crease.svg}};background-size:240px 160px"></div><p class="cap" style="padding:0 22px 18px">Crease grid. Backgrounds, tissue, document paper.</p></div>
+      <div class="t c4" style="padding:0"><div class="pat" style="background-image:{{bg:pattern/pliette-pattern-fold.svg}};background-size:64px 64px"></div><p class="cap" style="padding:0 22px 18px">Fold tile. Mailer lining, story backgrounds.</p></div>
+      <div class="t c4" style="padding:0"><div class="pat" style="background-image:{{bg:pattern/pliette-pattern-corner.svg}};background-size:56px 56px"></div><p class="cap" style="padding:0 22px 18px">Corner repeat. Bag interior, gift wrap.</p></div>
+    </div>
+  </section>
+
+  <section id="s10">
+    <div class="head"><span class="n">10</span><h2>Iconography</h2><p>Sixteen line icons on a 24 px grid with a 1.5 px stroke and round joins. Anything shaped like a document keeps the folded corner.</p></div>
+    <div class="icons">{{icons}}</div>
+  </section>
+
+  <section id="s11">
+    <div class="head"><span class="n">11</span><h2>Image treatment</h2><p>Photographs are shown as they were taken. The only brand device applied to an image is the folded corner.</p></div>
+    <div class="g">
+      <figure class="ph ear c4"><img src="{{img:A1}}" alt="Folded ivory silk on creased tissue paper with a blank swing tag"><figcaption class="cap">Hero image with the folded corner</figcaption></figure>
+      <div class="t c8">
+        <ul>
+          <li><b>Folded corner.</b> On hero and campaign images only, never on product grid images.</li>
+          <li><b>Colour.</b> White balance to the linen ground. No filters, tints or burgundy overlays on a garment.</li>
+          <li><b>Caption.</b> Each product image carries a typewriter caption with piece number and condition.</li>
+          <li><b>Text on images.</b> Only on empty paper areas, in burgundy. Otherwise text goes in a strip under the image.</li>
+        </ul>
+        <p class="mono" style="margin-top:8px">Ratios</p>
+        <div class="ratios">
+          <div style="aspect-ratio:4/5"><span class="cap">4:5 product</span></div>
+          <div style="aspect-ratio:3/4"><span class="cap">3:4 editorial</span></div>
+          <div style="aspect-ratio:1/1"><span class="cap">1:1 detail</span></div>
+          <div style="aspect-ratio:16/9;width:150px"><span class="cap">16:9 banner</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s12">
+    <div class="head"><span class="n">12</span><h2>Photography</h2><p>The piece alone, on paper, in daylight. No people and no body forms, for any category.</p></div>
+    <div class="g">
+      <figure class="ph c4"><img src="{{img:A2}}" style="aspect-ratio:4/3" alt="Ivory box with folded tissue, a red seal and a paper tag"><figcaption class="cap">Packaging, three-quarter view</figcaption></figure>
+      <figure class="ph c4"><img src="{{img:A3}}" style="aspect-ratio:4/3" alt="Close-up of cream paper with a fold and a turned corner"><figcaption class="cap">Macro of paper and fabric</figcaption></figure>
+      <div class="t c4">
+        <p class="mono">Six shots per piece</p>
+        <ul>
+          <li>Front, laid flat</li><li>Back, laid flat</li><li>Brand label and size label, macro</li><li>Fabric and stitching, macro</li><li>Any flaw, marked with a paper arrow</li><li>Folded hero with its tag</li>
+        </ul>
+      </div>
+      <div class="pair c12">
+        <div class="t yes"><h3>Do</h3><ul><li>Shoot top-down on linen or ivory paper.</li><li>Use window light from one side with hard, clean shadows.</li><li>Fold lingerie and swimwear neatly, or lay them flat.</li><li>Use a plain wooden hanger for robes and sleepwear.</li><li>Keep one prop at most: the tag, a ribbon or a dried stem.</li></ul></div>
+        <div class="t no"><h3>Do not</h3><ul><li>Show people, body parts, mannequins or body forms.</li><li>Use AI-generated models or lifestyle scenes.</li><li>Hide, crop or retouch wear on a pre-loved piece.</li><li>Shoot on coloured or patterned backdrops.</li><li>Use another brand's campaign photos as product images.</li></ul></div>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:12px">The three photographs in sections 11 and 12 are low-resolution generated previews that show the intended look. They are placeholders until the first real shoot.</p>
+  </section>
+
+  <section id="s13">
+    <div class="head"><span class="n">13</span><h2>Packaging</h2><p>Six parts. Opening the parcel repeats the brand idea: unfold, find the tag, read what the piece is.</p></div>
+    <div class="g">
+      <div class="t c4 pk"><div class="boxlid">{{svg:logo/pliette-wordmark-burgundy.svg}}</div><p class="cap">Box or mailer, ivory board, blind deboss</p></div>
+      <div class="t c4 pk"><div class="tissue crease"><span class="sealdot">{{svg:logo/pliette-mark-reversed.svg}}</span></div><p class="cap">Tissue folded in thirds, 30 mm seal sticker</p></div>
+      <div class="t c4 pk"><div class="swing">{{svg:logo/pliette-wordmark-primary.svg}}<dl><dt>No.</dt><dd>0000</dd><dt>Brand</dt><dd>original label</dd><dt>Size</dt><dd>as labelled</dd><dt>Cond.</dt><dd>NWT</dd><dt>Qty</dt><dd>1 of 1 <span class="dot"></span></dd></dl></div><p class="cap">Swing tag 50 × 90 mm, burgundy cotton string</p></div>
+      <div class="t c4 pk"><div class="bagm">{{svg:logo/pliette-wordmark-reversed.svg}}</div><p class="cap">Paper bag, burgundy, rose rope handle</p></div>
+      <div class="t c4 pk"><div class="cardm"><div style="width:90px;margin-left:-6px">{{svg:logo/pliette-wordmark-primary.svg}}</div><p class="d2">Found once.<br><i>Folded with care.</i></p><p class="cap">Care and exchange notes on the back</p></div><p class="cap">Note card A6, sheet stock</p></div>
+      <div class="t c4">
+        <p class="mono">Order of assembly</p>
+        <ul><li>Piece folded, tag tied on.</li><li>Wrapped in tissue, folded in thirds.</li><li>Closed with the seal sticker.</li><li>Note card on top, face up.</li><li>Box or mailer closed without tape on the lid.</li></ul>
+        <p class="cap">Stock weights, print method and unit costs are set with the supplier. None are confirmed yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s14">
+    <div class="head"><span class="n">14</span><h2>Social templates</h2><p>Four recurring posts. Feed posts are 4:5, stories are 9:16. Text in angle brackets is replaced for each post.</p></div>
+    <div class="soc">
+      <div class="photo"><img src="{{img:A1}}" alt=""><div class="strip">{{svg:logo/pliette-wordmark-primary.svg}}<span class="mono">New find · &lt;size&gt;</span></div></div>
+      <div class="dark"><span class="mono">Condition guide</span><p class="data" style="color:var(--sheet);line-height:1.9">NWT · New with tags<br>NWOT · New, no tags<br>LN · Like new<br>PL · Pre-loved</p>{{svg:logo/pliette-wordmark-reversed.svg}}</div>
+      <div class="crease"><span class="mono">Sold</span><p class="big">gone to a<br><i>good home</i> <span class="dot" style="width:12px;height:12px"></span></p>{{svg:logo/pliette-wordmark-burgundy.svg}}</div>
+      <div class="story" style="background:var(--blush)"><span class="mono" style="color:var(--burgundy)">The &lt;name&gt; edit</span><p class="big">&lt;number&gt; pieces.<br><i>One of each.</i></p><div><p class="mono" style="color:var(--burgundy);margin:0 0 10px">&lt;day&gt; · &lt;time&gt;</p>{{svg:logo/pliette-wordmark-burgundy.svg}}</div></div>
+    </div>
+    <div class="g" style="margin-top:12px">
+      <div class="t c12"><ul>
+        <li><b>New find.</b> One photograph, a sheet strip with the wordmark and the size. No price on the image.</li>
+        <li><b>Condition guide.</b> Pinned post that explains the four condition codes.</li>
+        <li><b>Sold.</b> Posted when a piece sells, with the seal dot.</li>
+        <li><b>Edit announcement.</b> Story format on blush, the only template where blush is the ground.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="s15">
+    <div class="head"><span class="n">15</span><h2>Rules and files</h2><p>How the brand speaks, what it never does, and where the files are.</p></div>
+    <div class="pair">
+      <div class="t yes"><h3>Voice</h3><ul><li>State facts first: brand, size, condition, quantity.</li><li>Short sentences, calm tone, no exclamation marks.</li><li>Say "one piece" when there is one. That is the truth, and it is enough.</li><li>Name flaws plainly: "light pilling under the arm".</li></ul></div>
+      <div class="t no"><h3>Never</h3><ul><li>Countdown timers, "hurry" or invented scarcity.</li><li>Other brands' logos in Pliette layouts or ads.</li><li>Images of people or bodies, real or generated.</li><li>"Used" or "second-hand" as a label. Use the four condition codes.</li><li>Pink as a page ground outside the edit story template.</li></ul></div>
+    </div>
+    <div class="t" style="margin-top:12px">
+      <p class="mono">Asset files, in the brand folder</p>
+      <div class="scroll"><table>
+        <thead><tr><th>File</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td class="num">logo/pliette-wordmark-primary.svg</td><td>Default logo on light grounds</td></tr>
+          <tr><td class="num">logo/pliette-wordmark-reversed.svg</td><td>On burgundy</td></tr>
+          <tr><td class="num">logo/pliette-wordmark-burgundy.svg · -ivory.svg</td><td>One colour, small sizes, stamps, deboss</td></tr>
+          <tr><td class="num">logo/pliette-lockup-horizontal.svg · -reversed.svg</td><td>Secondary logo</td></tr>
+          <tr><td class="num">logo/pliette-mark.svg · -reversed.svg</td><td>Brand mark</td></tr>
+          <tr><td class="num">logo/pliette-monogram.svg · -light.svg</td><td>Avatars, favicon, seal sticker</td></tr>
+          <tr><td class="num">pattern/pliette-pattern-*.svg</td><td>Three seamless tiles</td></tr>
+          <tr><td class="num">icons/*.svg</td><td>Sixteen icons, colour set by the parent text colour</td></tr>
+          <tr><td class="num">tokens.css</td><td>Colour and font variables for the website</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">All logo files are vector outlines and need no font installed.</p>
+    </div>
+  </section>
+
+  <footer>Open items before launch: trademark search and registration for the name and mark, Pantone and CMYK matching from a printed proof, review of the Arabic wordmark by an Arabic type designer, licences confirmed for the four typefaces (all are open-source on Google Fonts at the time of writing), and a real photo shoot to replace the generated previews.</footer>
+</div>

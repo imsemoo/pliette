@@ -1,0 +1,14 @@
+# Original photos, 4K stills and film renders (about 300 MB) stay local
+img/src/
+
+# Dependencies
+build/node_modules/
+build/php/vendor/
+
+# Backups and test copies
+*.bak
+dist/test*.html
+dist/_ssr.html
+.claude/
+build/php/cache/
+.impeccable/

@@ -1,0 +1,43 @@
+/* The typographic hero of the Phase 05 homepage (build/home.tpl.html). Not shipped with the
+   Discovery Room site; kept so that page can still be rebuilt. */
+/* ───────── 01 Hero ───────── */
+.hm-hero { position: relative; background-color: var(--color-surface); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%; background-position: 33.33% 0, 66.66% 0; background-repeat: no-repeat; border-block-end: var(--border-strong); overflow: hidden; }
+.hm-hero::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: clamp(48px, 7vw, 96px); aspect-ratio: 1; background: var(--color-accent); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .hm-hero::after { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hm-hero__in { display: grid; gap: var(--space-7) var(--grid-gap); grid-template-columns: minmax(0, 1fr); align-items: center; padding-block: var(--space-8); }
+.hm-hero__copy { display: grid; gap: var(--space-5); justify-items: start; }
+.hm-hero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.25rem, 10vw, 7.5rem); line-height: 0.98; letter-spacing: -0.01em; color: var(--color-brand); margin: 0; }
+.hm-line { display: block; overflow: hidden; padding-block-end: 0.08em; }
+.hm-line > span { display: block; }
+.hm-hero__sub { margin: 0; max-width: 46ch; font-size: 1.0625rem; }
+.hm-still { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; justify-self: center; }
+.hm-tissue { position: absolute; inset: 0 0 14% 16%; background-color: var(--color-bg); border: var(--border); background-image: linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)), linear-gradient(var(--color-line), var(--color-line)); background-size: 1px 100%, 1px 100%, 100% 1px; background-position: 33.33% 0, 66.66% 0, 0 50%; background-repeat: no-repeat; clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%); }
+.hm-tissue::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 44px; height: 44px; background: linear-gradient(225deg, transparent 50%, var(--color-accent-soft) 50%); }
+.hm-sealer { position: absolute; inset-block-start: 22%; inset-inline-end: 22%; width: 64px; height: 64px; border-radius: var(--radius-round); background: var(--color-brand); display: flex; align-items: center; justify-content: center; }
+.hm-sealer svg { width: 30px; }
+.hm-tag { position: absolute; inset-block-end: 0; inset-inline-start: 0; width: 62%; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-4) var(--space-4); background: var(--color-surface); border: var(--border-strong); font: 400 var(--text-data)/1.7 var(--font-data); color: var(--color-brand); clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%); }
+.hm-tag::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 30px; height: 30px; background: linear-gradient(225deg, transparent 50%, var(--color-accent) 50%); }
+.hm-tag svg { width: 74%; margin-inline-start: -7%; }
+.hm-tag ul { margin: 0; padding: var(--space-3) 0 0; list-style: none; border-block-start: var(--border); }
+@media (min-width: 900px) { .hm-hero__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: var(--space-9); } .hm-still { justify-self: end; } }
+
+/* hero entrance: plays once on load, then everything is at rest */
+@keyframes hm-rise { from { transform: translateY(108%); } }
+@keyframes hm-fade { from { opacity: 0; } }
+@keyframes hm-unfold { from { clip-path: polygon(0 0, 0 0, -40% 100%, 0 100%); } to { clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%); } }
+.hm-line > span { animation: hm-rise var(--t-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 70ms + var(--d, 120ms)); }
+.hm-hero__sub, .hm-hero__cta { animation: hm-fade 400ms var(--ease-out) backwards; animation-delay: calc(var(--d, 120ms) + 320ms); }
+.hm-still { animation: hm-unfold var(--t-unfold) var(--ease-out) backwards; animation-delay: calc(var(--d, 120ms) + 100ms); }
+.is-intro { --d: 760ms; }
+
+/* intro: three panels fold away, once per session */
+.hm-intro { position: fixed; inset: 0; z-index: 50; pointer-events: none; display: none; }
+.is-intro .hm-intro { display: block; }
+.hm-intro i { position: absolute; top: 0; bottom: 0; width: 33.5%; background: var(--color-brand); animation: hm-third 520ms var(--ease-in-out) forwards; animation-delay: calc(var(--i) * 110ms); }
+.hm-intro i:nth-child(2) { left: 33.3%; background: #4C101F; }
+.hm-intro i:nth-child(3) { left: 66.6%; }
+@keyframes hm-third { to { clip-path: inset(0 100% 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-line > span, .hm-still { animation: hm-fade 150ms ease backwards; }
+  .hm-intro { display: none !important; }
+}
