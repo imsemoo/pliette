@@ -3,6 +3,9 @@
    script; with it they end in a summary of the answers and the matching pieces, in place. */
 (function () {
   'use strict';
+  var T = window.plT || function (k, r) { for (var x in r || {}) k = k.split(':' + x).join(r[x]); return k; };
+  var N = window.plN || function (k, n) { var p = k.replace(/\{\d+\}|\[\d+,\s*(\d+|\*)\]/g, '').split('|'); return (n === 1 ? p[1] || p[0] : p[p.length - 1]).trim().split(':count').join(n); };
+
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,11 +40,11 @@
       li.hidden = !ok;
       if (ok) n++;
     });
-    box.querySelector('[data-hm-match-count]').textContent = n === 0
-      ? 'Nothing matches these answers right now. New pieces are listed as they arrive.'
-      : n === 1 ? 'One piece matches.' : n + ' pieces match.';
-    // say what was compared, so the other answers are not taken as filters
-    box.querySelector('[data-hm-match-count]').textContent += ' Matched on ' + (by.length > 1 ? by.slice(0, -1).join(', ') + ' and ' + by[by.length - 1] : by[0]) + '; the other answers go to the shop.';
+    var names = by.map(function (k) { return T(k); });
+    var list = names.length > 1 ? names.slice(0, -1).join(T(', ')) + T(' and ') + names[names.length - 1] : names[0];
+    box.querySelector('[data-hm-match-count]').textContent = N('{0} Nothing matches these answers right now. New pieces are listed as they arrive.|{1} One piece matches.|[2,*] :count pieces match.', n)
+      // say what was compared, so the other answers are not taken as filters
+      + ' ' + T('Matched on :list; the other answers go to the shop.', { list: list });
     var url = new URL(form.getAttribute('action'), location.href);
     url.search = new URLSearchParams(answers).toString();
     box.querySelector('[data-hm-shop-link]').href = url.href;
@@ -73,8 +76,8 @@
       dots.forEach(function (d, n) { d.classList.toggle('is-on', n <= i); });
       back.disabled = i === 0;
       next.hidden = i === last;
-      count.textContent = i === last ? 'Your choices' : 'Question ' + (i + 1) + ' of ' + last;
-      if (i === last) { fillSummary(quiz.querySelector('[data-hm-summary]'), picked(quiz), 'No preference'); showMatches(quizForm); }
+      count.textContent = i === last ? T('Your choices') : T('Question :n of :total', { n: i + 1, total: last });
+      if (i === last) { fillSummary(quiz.querySelector('[data-hm-summary]'), picked(quiz), T('No preference')); showMatches(quizForm); }
       if (focus) { var t = steps[i].querySelector('input, [tabindex]'); if (t) t.focus({ preventScroll: true }); }
     };
     quizForm.addEventListener('submit', function (e) { e.preventDefault(); if (at < last) show(at + 1, true); });   // Enter on an answer moves on
@@ -93,7 +96,7 @@
     gift.addEventListener('submit', function (e) {
       e.preventDefault();
       var box = gift.querySelector('[data-hm-gift-result]');
-      fillSummary(box.querySelector('dl'), picked(gift), 'Not chosen');
+      fillSummary(box.querySelector('dl'), picked(gift), T('Not chosen'));
       showMatches(gift);
       box.hidden = false;
       box.setAttribute('tabindex', '-1');
