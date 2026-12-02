@@ -54,6 +54,17 @@
             "src": "img/piece-corset-200.webp"
           }
         }
+      },
+      "ar": {
+        "colour": "أحمر نبيذي",
+        "fabric": "دانتيل؛ حرير وقطن ونايلون",
+        "alt": {
+          "img/piece-corset-scene-600.webp": "صورة تنسيقية: كورسيه ⁨May Soiree⁩ من ⁨Agent Provocateur⁩ على مانيكان عاجي في غرفة بلون النبيذ، من الأمام بزاوية",
+          "img/piece-corset-scene-back-600.webp": "صورة تنسيقية: كورسيه ⁨May Soiree⁩ من ⁨Agent Provocateur⁩ على مانيكان عاجي في غرفة بلون النبيذ، من الظهر",
+          "img/piece-corset-600.webp": "كورسيه ⁨May Soiree⁩ من ⁨Agent Provocateur⁩، صورة حقيقية من الأمام",
+          "img/piece-corset-back-600.webp": "كورسيه ⁨May Soiree⁩ من ⁨Agent Provocateur⁩، صورة حقيقية من الظهر"
+        },
+        "name": "كورسيه ⁨May Soiree⁩"
       }
     },
     {
@@ -107,6 +118,168 @@
             "alt": "The same waist cincher from the back: satin lace-up, ribbon ties and layered ruffled tulle"
           }
         }
+      },
+      "ar": {
+        "colour": "أحمر",
+        "fabric": "60% حرير، 35% بولي أميد، 5% إيلاستين؛ البطانة 100% بولي أميد. صنعت في إيطاليا",
+        "alt": {
+          "img/piece-laperla-scene-600.webp": "صورة تنسيقية: مشد الخصر من ⁨La Perla⁩ على مانيكان عاجي في غرفة بلون النبيذ، من الأمام بزاوية",
+          "img/piece-laperla-scene-back-600.webp": "صورة تنسيقية: مشد الخصر من ⁨La Perla⁩ على مانيكان عاجي في غرفة بلون النبيذ، من الظهر",
+          "img/piece-laperla-600.webp": "مشد الخصر من ⁨La Perla⁩، صورة حقيقية من الأمام",
+          "img/piece-laperla-back-600.webp": "مشد الخصر من ⁨La Perla⁩، صورة حقيقية من الظهر"
+        },
+        "name": "مشد الخصر"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "faux-leather-garter-belt-black",
+      "brand": "Unbranded",
+      "name": "Garter belt",
+      "colour": "Black",
+      "category": "lingerie",
+      "fabric": "Faux leather with black lace panels",
+      "fabric_source": "listing",
+      "size": "42",
+      "size_note": "L",
+      "size_letter": "l",
+      "measurements": "Waist 62 to 80 cm (stretches) · Depth 16 cm, without the straps",
+      "measurements_source": "listing",
+      "details": "Six adjustable clip-on straps",
+      "includes": null,
+      "condition": "New with tags",
+      "grade": "NWT",
+      "price": 2699,
+      "stock": 1,
+      "featured": false,
+      "images": {
+        "front": {
+          "src": "img/piece-garter-scene-600.webp",
+          "srcset": "img/piece-garter-scene-600.webp 600w, img/piece-garter-scene-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the black faux leather garter belt on an ivory dress form in a dark burgundy room, front three-quarters"
+        },
+        "back": {
+          "src": "img/piece-garter-scene-back-600.webp",
+          "srcset": "img/piece-garter-scene-back-600.webp 600w, img/piece-garter-scene-back-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "alt": "Styled image: the same garter belt from the back, plain faux leather with two straps"
+        },
+        "extra": [
+          {
+            "src": "img/piece-garter-front-600.webp",
+            "srcset": "img/piece-garter-front-360.webp 360w, img/piece-garter-front-600.webp 600w",
+            "width": 600,
+            "height": 750,
+            "styled": false,
+            "label": "Front",
+            "alt": "Black faux leather garter belt with lace front panels and six clip-on straps, on a mannequin, front"
+          },
+          {
+            "src": "img/piece-garter-back-600.webp",
+            "srcset": "img/piece-garter-back-360.webp 360w, img/piece-garter-back-600.webp 600w",
+            "width": 600,
+            "height": 750,
+            "styled": false,
+            "label": "Back",
+            "alt": "The same garter belt from the back"
+          },
+          {
+            "src": "img/piece-garter-side-600.webp",
+            "srcset": "img/piece-garter-side-360.webp 360w, img/piece-garter-side-600.webp 600w",
+            "width": 600,
+            "height": 750,
+            "styled": false,
+            "label": "Side",
+            "alt": "The same garter belt from the side, showing the straps and clips"
+          },
+          {
+            "src": "img/piece-garter-side-back-600.webp",
+            "srcset": "img/piece-garter-side-back-360.webp 360w, img/piece-garter-side-back-600.webp 600w",
+            "width": 600,
+            "height": 750,
+            "styled": false,
+            "label": "Back and side",
+            "alt": "The same garter belt from the back and side"
+          }
+        ]
+      },
+      "fit": {
+        "waist_cm": [
+          62,
+          80
+        ]
+      },
+      "ar": {
+        "colour": "أسود",
+        "fabric": "جلد صناعي بألواح من الدانتيل الأسود",
+        "details": "ستة أحزمة تعليق قابلة للضبط بمشابك",
+        "measurements": "الخصر من 62 إلى 80 سم (يتمدد) · العمق 16 سم دون الأحزمة",
+        "alt": {
+          "img/piece-garter-scene-600.webp": "صورة تنسيقية: حزام الجوارب الأسود من الجلد الصناعي على مانيكان عاجي في غرفة بلون النبيذ، من الأمام بزاوية",
+          "img/piece-garter-scene-back-600.webp": "صورة تنسيقية: حزام الجوارب الأسود من الجلد الصناعي على مانيكان عاجي في غرفة بلون النبيذ، من الظهر",
+          "img/piece-garter-front-600.webp": "حزام الجوارب الأسود من الجلد الصناعي على مانيكان، صورة حقيقية من الأمام",
+          "img/piece-garter-back-600.webp": "حزام الجوارب الأسود من الجلد الصناعي على مانيكان، صورة حقيقية من الظهر",
+          "img/piece-garter-side-600.webp": "حزام الجوارب الأسود من الجلد الصناعي على مانيكان، صورة حقيقية من الجانب",
+          "img/piece-garter-side-back-600.webp": "حزام الجوارب الأسود من الجلد الصناعي على مانيكان، صورة حقيقية من الظهر والجانب"
+        },
+        "brand": "بلا علامة تجارية",
+        "name": "حزام الجوارب"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "agent-provocateur-bubbles-string-briefs-black",
+      "brand": "Agent Provocateur",
+      "name": "Bubbles string briefs",
+      "colour": "Black",
+      "category": "underwear",
+      "fabric": "Nylon, elastane; metal ring",
+      "fabric_source": "listing",
+      "size": "2",
+      "size_note": "S / 36 / 8",
+      "size_letter": "s",
+      "details": "Open fishnet-style lace with a gold-tone ring at the back",
+      "condition": "New with tags",
+      "grade": "NWT",
+      "price": 7599,
+      "stock": 1,
+      "featured": false,
+      "images": {
+        "front": {
+          "src": "img/piece-bubbles-scene-back-600.webp",
+          "srcset": "img/piece-bubbles-scene-back-600.webp 600w, img/piece-bubbles-scene-back-1200.webp 1200w",
+          "width": 600,
+          "height": 750,
+          "styled": true,
+          "label": "Back and side",
+          "alt": "Styled image: the Agent Provocateur Bubbles string briefs on an ivory dress form in a dark burgundy room, seen from the back, black lattice with a gold-tone ring"
+        },
+        "extra": [
+          {
+            "src": "img/piece-bubbles-back-side-600.webp",
+            "srcset": "img/piece-bubbles-back-side-360.webp 360w, img/piece-bubbles-back-side-600.webp 600w",
+            "width": 600,
+            "height": 750,
+            "styled": false,
+            "label": "Back and side",
+            "alt": "Agent Provocateur Bubbles string briefs in black open fishnet-style lace with a gold-tone ring, on a mannequin, seen from the back and side, with the brand's tag attached"
+          }
+        ]
+      },
+      "ar": {
+        "colour": "أسود",
+        "fabric": "نايلون وإيلاستين؛ حلقة معدنية",
+        "details": "دانتيل مفرغ على شكل شبكة، وحلقة ذهبية اللون في الخلف",
+        "alt": {
+          "img/piece-bubbles-scene-back-600.webp": "صورة تنسيقية: سروال ⁨Bubbles⁩ من ⁨Agent Provocateur⁩ على مانيكان عاجي في غرفة بلون النبيذ، من الظهر",
+          "img/piece-bubbles-back-side-600.webp": "سروال ⁨Bubbles⁩ من ⁨Agent Provocateur⁩ على مانيكان، صورة حقيقية من الظهر والجانب، وبطاقة الدار معلقة بها"
+        },
+        "name": "سروال ⁨Bubbles⁩"
       }
     }
   ],

@@ -139,7 +139,7 @@
 .hm-tbc { font: 400 var(--text-data)/1.6 var(--font-data); color: var(--color-error); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-rule.is-waiting { clip-path: inset(0); }
+  .hm-rule.is-waiting, [dir="rtl"] .hm-rule.is-waiting { clip-path: inset(0); }
   .hm-link .pl-icon, .hm-cat__end .pl-icon { transition: none; }
 }
 
@@ -165,3 +165,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hm-one, .pl-newsletter, .pl-menu, .hm-top.is-dark { --color-focus: var(--pl-blush); }
 /* a category with nothing in it yet steps back */
 .hm-cat.is-empty .hm-cat__name { color: var(--color-text-muted); }
+
+/* ── Arabic: arrows point the way the page reads; headings get room for their marks ── */
+[dir="rtl"] .hm-link .pl-icon, [dir="rtl"] .hm-cat__end .pl-icon { transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .hm-link:hover .pl-icon, [dir="rtl"] .hm-cat:hover .hm-cat__end .pl-icon { transform: scaleX(-1) translateX(4px); }
+}
+html[lang="ar"] .hm-head__title, html[lang="ar"] .hm-cat__name, html[lang="ar"] .pl-collection__title { line-height: 1.35; }

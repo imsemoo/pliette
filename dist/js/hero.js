@@ -7,6 +7,7 @@
   else root.PlietteHero = factory(root.React);
 })(typeof self !== 'undefined' ? self : this, function (React) {
   'use strict';
+  var T = (typeof window !== 'undefined' && window.plT) || function (k) { return k; };   // the page's translations (layout); English when absent
   var h = React.createElement;
   var useRef = React.useRef, useState = React.useState, useEffect = React.useEffect;
   var useLayout = typeof window !== 'undefined' ? React.useLayoutEffect : React.useEffect;
@@ -72,16 +73,16 @@
   function Hotspot(p) {
     var piece = p.piece;
     return h(React.Fragment, null,
-      h('button', { className: 'dr__hot', type: 'button', 'aria-expanded': p.open ? 'true' : 'false', 'aria-controls': 'dr-card', 'aria-label': p.open ? 'Hide piece details' : 'Show piece details', onClick: p.onToggle }),
+      h('button', { className: 'dr__hot', type: 'button', 'aria-expanded': p.open ? 'true' : 'false', 'aria-controls': 'dr-card', 'aria-label': p.open ? T('Hide piece details') : T('Show piece details'), onClick: p.onToggle }),
       h('div', { className: 'dr__card', id: 'dr-card', hidden: !p.open },
         h('dl', null,
-          h('dt', null, 'Brand'), h('dd', null, piece.brand),
-          h('dt', null, 'Piece'), h('dd', null, piece.name),
-          piece.fabric ? h('dt', null, 'Fabric') : null, piece.fabric ? h('dd', null, piece.fabric) : null,
-          h('dt', null, 'Size'), h('dd', null, piece.size),
-          h('dt', null, 'Cond.'), h('dd', null, piece.condition),
-          h('dt', null, 'Qty'), h('dd', null, piece.stock + ' ', h('span', { className: 'pl-seal' }))),   // one text node, so server markup from Blade hydrates cleanly
-        h('a', { href: piece.href, tabIndex: p.open ? 0 : -1 }, 'View this piece')));
+          h('dt', null, T('Brand')), h('dd', null, piece.brand),
+          h('dt', null, T('Piece')), h('dd', null, piece.name),
+          piece.fabric ? h('dt', null, T('Fabric')) : null, piece.fabric ? h('dd', null, piece.fabric) : null,
+          h('dt', null, T('Size')), h('dd', null, piece.size),
+          h('dt', null, T('Cond.')), h('dd', null, piece.condition),
+          h('dt', null, T('Qty')), h('dd', null, piece.stock + ' ', h('span', { className: 'pl-seal' }))),   // one text node, so server markup from Blade hydrates cleanly
+        h('a', { href: piece.href, tabIndex: p.open ? 0 : -1 }, T('View this piece'))));
   }
   // The piece is shown from real photographs only: a front, and a back when the shop has one.
   function DisplayCase(p) {
@@ -97,7 +98,7 @@
       h('div', { className: 'dr__plinth', 'aria-hidden': 'true' }, h('div', { className: 'dr__refl' }, h('img', { src: piece.reflection || piece.image, alt: '' }))),
       back ? h('button', { className: 'dr__flip', type: 'button', onClick: p.onFlip },
         h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, h('path', { d: 'M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4' })),
-        p.flipped ? 'See the front' : 'See the back') : null,
+        p.flipped ? T('See the front') : T('See the back')) : null,
       p.children);
   }
   function Copy(p) {
@@ -293,7 +294,7 @@
         h(Curtain, { side: 'l' }), h(Curtain, { side: 'r' })),
       h('canvas', { className: 'dr__ribbon', ref: canvasRef, 'aria-hidden': 'true' }),
       h('div', { className: 'dr__mark', 'aria-hidden': 'true', dangerouslySetInnerHTML: { __html: props.wordmark } }),
-      intro ? h('button', { className: 'dr__skip', type: 'button', onClick: function () { if (tlRef.current) tlRef.current.progress(1); } }, 'Skip intro') : null,
+      intro ? h('button', { className: 'dr__skip', type: 'button', onClick: function () { if (tlRef.current) tlRef.current.progress(1); } }, T('Skip intro')) : null,
       h('div', { className: 'pl-container dr__in' }, h(Copy, props.copy)));
   }
 

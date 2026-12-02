@@ -23,10 +23,10 @@
   <div class="dr-after" data-room-after>
     <div class="pl-container">
       <ul class="hm-facts">
-        <li><b>Hand-picked</b><span>From labels you already know</span></li>
-        <li><b>Four grades</b><span>Condition stated on every piece</span></li>
-        <li><b>One of one</b><span>No restocks, no repeats</span></li>
-        <li><b>Measured flat</b><span>Sizes given in centimetres</span></li>
+        <li><b>{{ __('Hand-picked') }}</b><span>{{ __('From labels you already know') }}</span></li>
+        <li><b>{{ __('Four grades') }}</b><span>{{ __('Condition stated on every piece') }}</span></li>
+        <li><b>{{ __('One of one') }}</b><span>{{ __('No restocks, no repeats') }}</span></li>
+        <li><b>{{ __('Sized as labelled') }}</b><span>{{ __('The size from the label, as written') }}</span></li>
       </ul>
     </div>
     @include('home.catalogue')
@@ -49,6 +49,6 @@
 <script src="{{ asset('js/discovery.js') }}" defer></script>
 @if ($artifact ?? false)
 {{-- preview only: no mailing service is connected, so say so instead of posting --}}
-<script>document.addEventListener('pl:subscribe',function(e){e.preventDefault();e.detail.help.textContent='Preview only. No address was stored.';});</script>
+<script>document.addEventListener('pl:subscribe',function(e){e.preventDefault();e.detail.help.textContent=plT('Preview only. No address was stored.');});</script>
 @endif
 @endpush

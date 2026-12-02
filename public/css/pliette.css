@@ -36,8 +36,8 @@
   --font-display: "Instrument Serif", Georgia, serif;
   --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-data: "DM Mono", ui-monospace, Consolas, monospace;
-  --font-display-ar: "Markazi Text", "Noto Naskh Arabic", serif;
-  --font-text-ar: "Readex Pro", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display-ar: "Amiri", "Noto Naskh Arabic", serif;
+  --font-text-ar: "Almarai", "Noto Sans Arabic", system-ui, sans-serif;
 
   --text-display: clamp(2.75rem, 6vw, 4rem);     /* 44 → 64 */
   --text-h1: clamp(2rem, 4vw, 2.5rem);            /* 32 → 40 */
@@ -353,3 +353,51 @@ a { color: var(--color-brand); }
 .pl-views button:focus-visible { outline: 2px solid var(--pl-blush); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .pl-feature__media .pl-view { transition: none; } }
 .pl-media-note { position: absolute; inset-block-end: var(--space-2); inset-inline-start: var(--space-3); z-index: 1; font: 400 var(--text-data)/1.4 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--pl-blush); pointer-events: none; }
+
+/* ───────── Page head: a large title, the brand's fold (one rule turned up once at 22°), a short lede ───────── */
+.pl-pagehead { display: grid; gap: var(--space-3); margin-block-end: var(--space-6); }
+.pl-pagehead__title { margin: 0; font: 400 clamp(3rem, 9vw, 6rem)/0.95 var(--font-display); letter-spacing: -0.02em; color: var(--color-brand); text-wrap: balance; }
+.pl-fold { display: block; width: 100%; height: 24px; overflow: hidden; }
+.pl-fold line { stroke: var(--color-brand); stroke-width: 1; }
+.pl-pagehead__lede { margin: 0; max-width: 62ch; color: var(--color-text-muted); }
+.pl-pagehead__n { font: italic 400 1.5rem/1 var(--font-display); color: var(--color-brand); }
+
+/* selected text in the palette, not the browser's blue */
+::selection { background: var(--pl-blush); color: var(--pl-deep); }
+
+/* ───────── My size: a small sheet, a paper card on a dim room ───────── */
+.pl-size { width: min(440px, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - 2 * var(--space-5)); padding: 0; border: 0; border-block-start: 2px solid var(--color-brand); background: var(--color-surface); color: var(--color-text); box-shadow: 0 24px 64px -16px rgb(42 15 22 / 0.45); }
+.pl-size:not([open]) { display: none; }
+.pl-size::backdrop { background: rgb(42 15 22 / 0.55); }
+.pl-size[open] { animation: pl-size-in var(--t-ui) var(--ease-out); }
+@keyframes pl-size-in { from { opacity: 0; transform: translateY(12px); } }
+.pl-size__form { display: grid; gap: var(--space-4); padding: var(--space-5); }
+.pl-size__head { display: flex; justify-content: space-between; align-items: center; margin-inline-end: calc(-1 * var(--space-2)); }
+.pl-size__title { margin: 0; font: 400 2rem/1.05 var(--font-display); color: var(--color-brand); }
+.pl-size__lede { color: var(--color-text-muted); }
+.pl-size__set { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.pl-size__legend { padding: 0; font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.pl-size__optional { text-transform: none; letter-spacing: 0; font-style: italic; }
+.pl-size__opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+.pl-size__opt { display: grid; place-items: center; min-height: var(--control-height); border: var(--border); font: 400 1.25rem/1 var(--font-display); color: var(--color-brand); cursor: pointer; transition: background-color var(--t-hover) ease, color var(--t-hover) ease, border-color var(--t-hover) ease; }
+.pl-size__opt:has(:checked) { background: var(--color-brand); border-color: var(--color-brand); color: var(--color-on-brand); }
+.pl-size__opt:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pl-size__opt:hover { border-color: var(--color-brand); } }
+.pl-size__waist .pl-input { max-width: 160px; }
+.pl-size__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+@media (prefers-reduced-motion: reduce) { .pl-size[open] { animation: none; } }
+
+/* ───────── Arabic: Amiri for the display voice, Almarai for text and data ─────────
+   Arabic is joined script: no tracking at all, no slanted <i> (a fake oblique breaks the joins),
+   and display lines get room for the dots and marks above and below. */
+html[lang="ar"] { --font-display: var(--font-display-ar); --font-text: var(--font-text-ar); --font-data: var(--font-text-ar); }
+html[lang="ar"] body { line-height: var(--leading-body-ar); }
+html[lang="ar"] body *, html[lang="ar"] body *::before, html[lang="ar"] body *::after { letter-spacing: normal !important; }
+html[lang="ar"] i, html[lang="ar"] em { font-style: normal; font-weight: 700; }
+html[lang="ar"] body * { font-style: normal !important; }   /* no synthetic oblique anywhere, including italic set in a font shorthand */
+html[lang="ar"] .pl-pagehead__title { line-height: 1.3; font-weight: 400; }
+html[lang="ar"] .pl-h1, html[lang="ar"] .pl-h2, html[lang="ar"] .pl-display { line-height: 1.35; }
+html[lang="ar"] .pl-data, html[lang="ar"] .pl-strip { text-transform: none; font-size: 0.8125rem; }
+html[lang="ar"] .pl-btn { font-weight: 700; }
+/* a Latin name or size inside Arabic keeps its own direction */
+html[lang="ar"] .pl-card__brand, html[lang="ar"] .pl-card__meta { unicode-bidi: plaintext; }

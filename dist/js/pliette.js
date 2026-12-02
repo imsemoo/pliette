@@ -2,6 +2,7 @@
    so server-rendered (Blade) markup works without it and gains behaviour when it loads. */
 (function () {
   'use strict';
+  var T = window.plT || function (k, r) { for (var x in r || {}) k = k.split(':' + x).join(r[x]); return k; };
 
   // Saved pieces: hearts with data-pl-save are remembered in this browser only (no account yet).
   var SAVED = 'pl-saved', saved = [];
@@ -14,7 +15,7 @@
   function showSavedCount() {
     var n = saved.length;
     document.querySelectorAll('[data-pl-saved-count]').forEach(function (c) { c.textContent = n; c.hidden = n === 0; });
-    document.querySelectorAll('[data-pl-saved-link]').forEach(function (a) { a.setAttribute('aria-label', n ? 'Wishlist, ' + n + ' saved' : 'Wishlist'); });
+    document.querySelectorAll('[data-pl-saved-link]').forEach(function (a) { a.setAttribute('aria-label', n ? T('Wishlist, :n saved', { n: n }) : T('Wishlist')); });
   }
   showSavedCount();
 

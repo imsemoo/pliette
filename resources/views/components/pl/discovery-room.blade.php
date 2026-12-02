@@ -20,14 +20,14 @@
       --}}@isset($p['back'])<img class="dr__piece dr__piece--back" src="{{ $p['back']['image'] }}" srcset="{{ $p['back']['srcSet'] }}" sizes="{{ $p['sizes'] }}" alt="{{ $p['back']['alt'] }}" aria-hidden="true" width="{{ $p['width'] }}" height="{{ $p['height'] }}" decoding="async" draggable="false"><i class="dr__sweep" aria-hidden="true"></i>@endisset{{--
     --}}</div></div>{{--
     --}}<div class="dr__plinth" aria-hidden="true"><div class="dr__refl"><img src="{{ $p['reflection'] ?? $p['image'] }}" alt=""></div></div>{{--
-    --}}@isset($p['back'])<button class="dr__flip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"></path></svg>See the back</button>@endisset{{--
-    --}}<button class="dr__hot" type="button" aria-expanded="false" aria-controls="dr-card" aria-label="Show piece details"></button>{{--
+    --}}@isset($p['back'])<button class="dr__flip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"></path></svg>{{ __('See the back') }}</button>@endisset{{--
+    --}}<button class="dr__hot" type="button" aria-expanded="false" aria-controls="dr-card" aria-label="{{ __('Show piece details') }}"></button>{{--
     --}}<div class="dr__card" id="dr-card" hidden=""><dl>{{--
-      --}}<dt>Brand</dt><dd>{{ $p['brand'] }}</dd><dt>Piece</dt><dd>{{ $p['name'] }}</dd>{{--
-      --}}@if (!empty($p['fabric']))<dt>Fabric</dt><dd>{{ $p['fabric'] }}</dd>@endif{{--
-      --}}<dt>Size</dt><dd>{{ $p['size'] }}</dd><dt>Cond.</dt><dd>{{ $p['condition'] }}</dd>{{--
-      --}}<dt>Qty</dt><dd>{{ $p['stock'] }} <span class="pl-seal"></span></dd>{{--
-    --}}</dl><a href="{{ $p['href'] }}" tabindex="-1">View this piece</a></div>{{--
+      --}}<dt>{{ __('Brand') }}</dt><dd>{{ $p['brand'] }}</dd><dt>{{ __('Piece') }}</dt><dd>{{ $p['name'] }}</dd>{{--
+      --}}@if (!empty($p['fabric']))<dt>{{ __('Fabric') }}</dt><dd>{{ $p['fabric'] }}</dd>@endif{{--
+      --}}<dt>{{ __('Size') }}</dt><dd>{{ $p['size'] }}</dd><dt>{{ __('Cond.') }}</dt><dd>{{ $p['condition'] }}</dd>{{--
+      --}}<dt>{{ __('Qty') }}</dt><dd>{{ $p['stock'] }} <span class="pl-seal"></span></dd>{{--
+    --}}</dl><a href="{{ $p['href'] }}" tabindex="-1">{{ __('View this piece') }}</a></div>{{--
   --}}</div>{{--
   --}}<div class="dr__drape dr__drape--l" data-depth="1.3"><div class="dr__curtain"><i></i></div></div>{{--
   --}}<div class="dr__drape dr__drape--r" data-depth="1.3"><div class="dr__curtain"><i></i></div></div>{{--

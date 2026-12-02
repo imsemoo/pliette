@@ -38,7 +38,7 @@
 .dr__pool { position: absolute; inset-block-end: -34px; inset-inline-start: -55%; width: 210%; height: 110px; background: radial-gradient(closest-side, rgb(233 196 192 / 0.26), transparent); pointer-events: none; }
 .dr__glass { position: relative; aspect-ratio: 3 / 4.1; border: 1px solid var(--dr-edge); background: linear-gradient(104deg, rgb(251 248 244 / 0.12) 0 11%, transparent 11% 58%, rgb(251 248 244 / 0.06) 58% 66%, transparent 66%); }
 .dr__glass::before { content: ""; position: absolute; inset-inline: -1px; inset-block-end: 100%; height: 16px; transform-origin: bottom; transform: skewX(-50deg); border: 1px solid var(--dr-edge); border-block-end: 0; background: rgb(251 248 244 / 0.06); }
-.dr__glass::after { content: ""; position: absolute; inset-block: -1px; left: 100%; width: 19px; transform-origin: left; transform: skewY(-40deg); border: 1px solid var(--dr-edge); border-inline-start: 0; background: rgb(251 248 244 / 0.04); }
+.dr__glass::after { content: ""; position: absolute; inset-block: -1px; left: 100%; width: 19px; transform-origin: left; transform: skewY(-40deg); border: 1px solid var(--dr-edge); border-left: 0; background: rgb(251 248 244 / 0.04); }
 /* The piece is a cut-out with its own alpha, so the room shows through the glass around it.
    The stage carries a blush haze behind it, so a dark or red piece still separates from the wall. */
 .dr__stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; perspective: 900px; background: radial-gradient(62% 50% at 50% 50%, rgb(233 196 192 / 0.36), transparent); }
@@ -79,7 +79,7 @@
 
 /* ── curtains: gathered at the sides at rest ── */
 .dr__drape { position: absolute; inset-block: 0; width: 50%; pointer-events: none; }
-.dr__drape--l { inset-inline-start: 0; } .dr__drape--r { inset-inline-end: 0; }
+.dr__drape--l { left: 0; } .dr__drape--r { right: 0; }   /* physical: the curtains hang at the room's walls in either direction */
 .dr__curtain { position: absolute; inset: 0; transform: scaleX(0.16); }
 .dr__drape--l .dr__curtain { transform-origin: left center; } .dr__drape--r .dr__curtain { transform-origin: right center; }
 .dr__curtain i { position: absolute; inset: 0 -2%; background: linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 22%, transparent 78%, rgb(0 0 0 / 0.5)), repeating-linear-gradient(90deg, var(--dr-shade) 0, var(--pl-burgundy) 10px, color-mix(in srgb, var(--pl-burgundy) 74%, var(--pl-rose)) 14px, var(--dr-shade) 24px); }
@@ -148,3 +148,8 @@
   .dr__card, .dr__card[hidden] { transform: none; }
 }
 .dr-after--flat { margin-block-start: 0; clip-path: none; padding-block-start: 0; }
+
+/* ── Arabic: the title's lines are clipped for the reveal, so they need room for the marks ── */
+html[lang="ar"] .dr__title { line-height: 1.3; font-weight: 400; }
+html[lang="ar"] .dr__line { padding-block: 0.12em; margin-block: -0.12em; }
+html[lang="ar"] .dr__eyebrow { text-transform: none; font-size: 0.875rem; }

@@ -1,0 +1,43 @@
+/* Utility pages (pg-): saved pieces, search, help. The title block is .pl-pagehead (pliette.css). */
+
+.pg { padding-block: var(--space-7) var(--space-9); }
+.pg-grid { margin: 0; padding: 0; list-style: none; }
+
+/* empty states speak in the display face, then offer the way back to the pieces */
+.pg-empty { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-6) var(--space-8); }
+.pg-empty__title { margin: 0; font: italic 400 clamp(2rem, 5vw, 3rem)/1.05 var(--font-display); color: var(--color-brand); }
+
+/* search: one large underlined field */
+.pg-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-block-end: var(--space-7); }   /* the field may not grow past the column: an input keeps a wide intrinsic size */
+.pg-search__field { gap: var(--space-3); padding-block-end: var(--space-2); }
+.pg-search__field .pl-icon { width: 28px; height: 28px; }
+.pg-search__input { font: 400 clamp(1.5rem, 4vw, 2.25rem)/1.2 var(--font-display); color: var(--color-brand); min-height: 56px; }
+.pg-search__input::placeholder { font-style: italic; color: var(--color-text-muted); }
+.pg-search__count { min-height: 1.5em; }
+
+/* help: an index beside the text from 1024 */
+.pg-help { display: grid; gap: var(--space-6); }
+@media (min-width: 1024px) {
+  .pg-help { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-8); align-items: start; }
+  .pg-help__index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 120px); }
+}
+.pg-help__index ol { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+@media (min-width: 1024px) { .pg-help__index ol { flex-direction: column; } }
+.pg-help__index a { display: inline-flex; align-items: center; min-height: var(--tap-min); font: 400 1.375rem/1.1 var(--font-display); color: var(--color-text-muted); text-decoration: none; transition: color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .pg-help__index a:hover { color: var(--color-brand); } }
+.pg-help__body { display: grid; gap: var(--space-8); min-width: 0; }
+.pg-help__sec { display: grid; gap: var(--space-4); padding-block-start: var(--space-5); border-block-start: 1px solid var(--color-brand); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 120px); }
+.pg-help__title { margin: 0; font: 400 clamp(2rem, 4vw, 2.75rem)/1.05 var(--font-display); color: var(--color-brand); }
+.pg-help__sub { margin: var(--space-4) 0 0; font: 600 1rem/1.3 var(--font-text); color: var(--color-text); }
+.pg-help__lead { margin: 0; font: italic 400 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-display); color: var(--color-brand); }
+.pg-mono { font-family: var(--font-data); font-size: 0.9em; }
+
+.pg-grades { display: grid; margin: 0; border-block-start: var(--border); }
+.pg-grades__row { display: grid; gap: var(--space-1) var(--space-5); padding-block: var(--space-4); border-block-end: var(--border); }
+@media (min-width: 768px) { .pg-grades__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; } }
+.pg-grades dt { display: flex; align-items: center; gap: var(--space-3); font: 400 1.375rem/1.2 var(--font-display); color: var(--color-brand); }
+.pg-grades dd { margin: 0; color: var(--color-text); }
+
+/* ── Arabic ── */
+html[lang="ar"] .pg-help__title, html[lang="ar"] .pg-help__lead, html[lang="ar"] .pg-empty__title, html[lang="ar"] .pg-search__input,
+html[lang="ar"] .pg-help__index a, html[lang="ar"] .pg-grades dt { line-height: 1.4; }
