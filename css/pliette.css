@@ -263,6 +263,9 @@ a { color: var(--color-brand); }
 .pl-filters__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); border-block-end: var(--border); padding-block-end: var(--space-3); }
 
 /* ───────── Navigation ───────── */
+/* site header: sticky on every page; the reversed logo only shows on the homepage's dark bar (hero.css) */
+.hm-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky); background: var(--color-bg); }
+.hm-top .lg-dark { display: none; }
 .pl-strip { margin: 0; padding: var(--space-2) var(--gutter); background: var(--color-brand); color: var(--color-on-brand); text-align: center; font: 400 var(--text-data)/1.5 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; }
 .pl-nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; background: var(--color-bg); border-block-end: var(--border); }
 .pl-nav__logo { display: block; width: 120px; margin-inline-start: -8px; }
