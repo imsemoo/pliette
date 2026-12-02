@@ -1,0 +1,51 @@
+/* Product page (pd-). Builds on pliette.css: gallery, badges, buttons, tag list and product cards come from there. */
+
+.pd { padding-block: var(--space-5) var(--space-8); }
+
+/* breadcrumb */
+.pd-crumbs ol { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-5); padding: 0; list-style: none; font: 400 var(--text-data)/1.6 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.pd-crumbs li { display: inline-flex; gap: var(--space-2); min-width: 0; }
+.pd-crumbs li + li::before { content: "/"; color: var(--color-line); }
+.pd-crumbs a { color: var(--color-text-muted); text-decoration: none; }
+.pd-crumbs [aria-current="page"] { color: var(--color-brand); }
+@media (hover: hover) and (pointer: fine) { .pd-crumbs a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; } }
+
+/* two columns from 1024: images on the start side, the tag on the end side, held in view while the images scroll */
+.pd-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+@media (min-width: 1024px) {
+  .pd-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); }
+  .pd-info { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 120px); }
+}
+.pd-media { display: grid; gap: var(--space-3); min-width: 0; }
+
+/* photographs of the piece are cut-outs: shown whole on the paper ground, never cropped */
+.pl-gallery__main img.is-cutout { object-fit: contain; padding: var(--space-6) var(--space-6) var(--space-8); }
+.pl-gallery__thumb img.is-cutout { object-fit: contain; padding: 4px; }
+.pd-note { margin: 0; max-width: 62ch; font-size: var(--text-small); color: var(--color-text-muted); }
+
+/* the tag */
+.pd-info { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.pd-name { margin: 0; }
+.pd-price { margin: 0; font: 600 1.25rem/1.2 var(--font-text); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.pd-grade { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); font-size: var(--text-small); color: var(--color-text-muted); }
+.pd-grade b { color: var(--color-text); font-weight: 600; }
+.pd-tag { max-width: none; }
+
+.pd-buy { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+.pd-buy .pl-wish { width: var(--control-height); height: var(--control-height); }
+.pd-buy__help { grid-column: 1 / -1; min-height: 1.4em; }
+
+/* details: native disclosure, one line per fact */
+.pd-more { border-block-start: var(--border); }
+.pd-more details { border-block-end: var(--border); }
+.pd-more summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: var(--tap-min); font-size: 0.9375rem; font-weight: 600; color: var(--color-text); cursor: pointer; list-style: none; }
+.pd-more summary::-webkit-details-marker { display: none; }
+.pd-more summary::after { content: "+"; font: 400 1.125rem/1 var(--font-data); color: var(--color-brand); }
+.pd-more details[open] summary::after { content: "\2212"; }
+.pd-more details > :not(summary) { margin-block-end: var(--space-4); }
+.pd-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-5); margin: 0; font-size: var(--text-small); }
+.pd-rows dt { font: 400 var(--text-data)/1.9 var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
+.pd-rows dd { margin: 0; min-width: 0; }
+
+/* other pieces */
+.pd-related { display: grid; gap: var(--space-5); margin-block-start: var(--space-9); padding-block-start: var(--space-6); border-block-start: var(--border-strong); }

@@ -64,6 +64,7 @@
       "colour": "Red",
       "category": "lingerie",
       "fabric": "60% silk, 35% polyamide, 5% elastane; lining 100% polyamide. Made in Italy",
+      "fabric_source": "label",
       "size": "2",
       "size_note": "S / EUR 38",
       "size_letter": "s",

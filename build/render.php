@@ -34,19 +34,23 @@ const PL_ROUTES = [
     'edits.index' => '#edits', 'edits.show' => '#edits', 'one-of-one' => '#one', 'gift' => '#gift',
     'story' => '#story', 'help.condition' => '#trust', 'help.size' => '#trust', 'help.shipping' => '#trust',
     'help.exchanges' => '#trust', 'contact' => '#top', 'locale' => '#top', 'search' => '#top',
-    'wishlist' => '#top', 'bag' => '#top', 'newsletter.store' => '#newsletter',
+    'wishlist' => '#top', 'bag' => '#top', 'bag.add' => '#top', 'newsletter.store' => '#newsletter',
 ];
+// Pages below the site root (products/<slug>.html) set this to '../' so every link and asset stays relative
+$GLOBALS['PL_BASE'] = '';
 function route($name, $parameters = [], $absolute = true)
 {
+    $base = $GLOBALS['PL_BASE'];
+    if ($name === 'products.show') return $base . 'products/' . (is_array($parameters) ? reset($parameters) : $parameters) . '.html';
     if (!isset(PL_ROUTES[$name])) throw new RuntimeException("Unknown route [$name]");
-    return PL_ROUTES[$name];
+    return ($base === '' ? '' : $base . 'index.html') . PL_ROUTES[$name];
 }
 // asset(): relative path plus a content hash, so a changed file is never served stale from cache
 function asset($path, $secure = null)
 {
     $file = dirname(__DIR__) . '/public/' . $path;
     if (!is_file($file)) throw new RuntimeException("Missing asset [$path]");
-    return $path . '?v=' . substr(md5_file($file), 0, 8);
+    return $GLOBALS['PL_BASE'] . $path . '?v=' . substr(md5_file($file), 0, 8);
 }
 function base_path($path = '') { return dirname(__DIR__) . ($path ? '/' . $path : ''); }
 function csrf_field() { return ''; }   // Laravel prints the hidden _token field here
@@ -74,8 +78,14 @@ $app->instance(Illuminate\Contracts\Foundation\Application::class, new class { p
 $data = json_decode(file_get_contents($ROOT . '/resources/data/catalogue.json'));
 // grade_name stands in for a Product accessor: the condition shown is the house grade, not the seller's words
 $gradeNames = ['NWT' => 'New with tags', 'NWOT' => 'New, no tags', 'LN' => 'Like new', 'PL' => 'Pre-loved'];
-$products = collect($data->products)->map(function ($p) use ($gradeNames) {
+// the same wording as the grade list on the homepage (home/story.blade.php)
+$gradeNotes = [
+    'NWT' => 'Never worn. The original tags are still attached.', 'NWOT' => 'Never worn. Tags removed or missing.',
+    'LN' => 'Gently worn. No visible signs of wear.', 'PL' => 'Worn. Any sign of wear is photographed and described.',
+];
+$products = collect($data->products)->map(function ($p) use ($gradeNames, $gradeNotes) {
     $p->grade_name = $gradeNames[$p->grade] ?? null;
+    $p->grade_note = $gradeNotes[$p->grade] ?? null;
     return $p;
 });
 $categories = collect($data->categories)->map(function ($c) use ($products) {
@@ -136,3 +146,21 @@ foreach ($pages as $name => $extra) {
     file_put_contents("$DIST/$name", $html);
     echo "ok dist/$name " . strlen($html) . " bytes\n";
 }
+
+// ── ProductController@show: one page per listed piece ──────────────────
+$files->ensureDirectoryExists("$DIST/products");
+$GLOBALS['PL_BASE'] = '../';
+foreach ($products as $product) {
+    $category = $categories->firstWhere('slug', $product->category);
+    $more = $products->where('slug', '!=', $product->slug)->where('stock', '>', 0)->values();
+    $name = $product->name . ', ' . strtolower($product->colour);
+    $html = $view->make('products.show', [
+        'product' => $product, 'category' => $category, 'more' => $more, 'static' => true,
+        'title' => $name . ' · ' . $product->brand . ' | Pliette',
+        'description' => $product->brand . ' ' . $name . '. Size ' . $product->size . ($product->size_note ? ' (' . $product->size_note . ')' : '')
+            . '. ' . ($product->grade_name ? $product->grade_name . '. ' : '') . 'One of one at Pliette.',
+    ])->render();
+    file_put_contents("$DIST/products/{$product->slug}.html", $html);
+    echo "ok dist/products/{$product->slug}.html " . strlen($html) . " bytes\n";
+}
+$GLOBALS['PL_BASE'] = '';

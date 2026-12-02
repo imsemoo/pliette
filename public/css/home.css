@@ -2,7 +2,6 @@
    Layout: a sticky bar, a typographic hero on a creased sheet, then ruled sections that alternate
    between the linen ground and two full-width bands (burgundy for One of a kind and Newsletter). */
 
-.hm-top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-sticky); background: var(--color-bg); }
 .hm-section { padding-block: var(--space-8); }
 @media (min-width: 768px) { .hm-section { padding-block: var(--space-9); } }
 .hm-head { display: grid; gap: var(--space-4); margin-block-end: var(--space-6); }

@@ -135,7 +135,6 @@
 .dr-after .hm-section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 
 /* top bar reads light-on-dark while it sits over the room */
-.hm-top .lg-dark { display: none; }
 .hm-top.is-dark { --color-bg: var(--pl-deep); --color-text: var(--pl-sheet); --color-brand: var(--pl-sheet); --color-line: rgb(233 196 192 / 0.22); --color-accent: var(--pl-blush); }
 .hm-top.is-dark .pl-strip { background: var(--pl-burgundy); color: var(--pl-sheet); }
 .hm-top.is-dark .lg-light { display: none; } .hm-top.is-dark .lg-dark { display: block; }

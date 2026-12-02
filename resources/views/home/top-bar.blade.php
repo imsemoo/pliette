@@ -1,6 +1,8 @@
-{{-- Strip and main navigation. Light-on-dark while it sits over the room (is-dark), linen once the page covers it. --}}
+{{-- Strip and main navigation. On the homepage it starts light-on-dark over the room (is-dark) and turns linen once the page covers it;
+     other pages pass barDark = false and get the linen bar from the start. --}}
+@php($barDark = $barDark ?? true)
 @php($links = ['shop' => 'New arrivals', 'categories.index' => 'Categories', 'edits.index' => 'The edits', 'one-of-one' => 'One of a kind', 'gift' => 'Gift finder'])
-<header class="hm-top is-dark" data-room-bar>
+<header @class(['hm-top', 'is-dark' => $barDark]) @if ($barDark) data-room-bar @endif>
   <p class="pl-strip">Every piece is one of one</p>
   <div class="pl-container">
     <nav class="pl-nav" aria-label="Main">

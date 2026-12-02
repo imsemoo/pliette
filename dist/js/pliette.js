@@ -77,8 +77,11 @@
         thumbs.forEach(function (o) { o.removeAttribute('aria-current'); });
         t.setAttribute('aria-current', 'true');
         var img = t.querySelector('img');
+        // srcset first: while it is set, the browser ignores src
+        if (t.hasAttribute('data-srcset')) main.srcset = t.getAttribute('data-srcset'); else main.removeAttribute('srcset');
         main.src = t.getAttribute('data-full') || img.src;
-        main.alt = img.alt;
+        main.alt = t.getAttribute('data-alt') || img.alt;
+        main.classList.toggle('is-cutout', t.hasAttribute('data-cutout'));
         if (label) label.textContent = t.getAttribute('data-label') || '';
         if (count) count.textContent = (i + 1) + ' / ' + thumbs.length;
       });
