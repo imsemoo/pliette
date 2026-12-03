@@ -140,6 +140,14 @@
   window.plBag.count();
   window.addEventListener('storage', function (e) { if (e.key === BAG) window.plBag.count(); });
 
+  // Language switch: the other language opens on the same filters, search and section as this page.
+  // Read at click time, because the shop and search pages rewrite the address as filters change.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[hreflang]');
+    if (!a || !(location.search || location.hash)) return;
+    a.href = a.href.split(/[?#]/)[0] + location.search + location.hash;
+  });
+
   // Swap button: shows its "done" label for a moment when the page calls plDone(button).
   window.plDone = function (btn, ms) {
     btn.classList.add('is-done');
