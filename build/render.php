@@ -41,6 +41,10 @@ const PL_ROUTES = [
 $GLOBALS['PL_BASE'] = ''; $GLOBALS['PL_ASSET'] = ''; $GLOBALS['PL_FILE'] = 'index.html';
 // where the built site is served from (GitHub Pages: /pliette/; a local server at the root: PL_SITE_BASE=/)
 define('PL_SITE_BASE', rtrim(getenv('PL_SITE_BASE') ?: '/pliette', '/') . '/');
+// the public address, for links that leave the site: canonical, language alternates, share images, sitemap
+define('PL_SITE_URL', rtrim(getenv('PL_SITE_ORIGIN') ?: 'https://imsemoo.github.io', '/') . PL_SITE_BASE);
+const PL_LOCALES = ['en' => '', 'ar' => 'ar/'];
+$GLOBALS['PL_SITEMAP'] = [];
 function route($name, $parameters = [], $absolute = true)
 {
     $base = $GLOBALS['PL_BASE'];
@@ -125,15 +129,24 @@ $files->ensureDirectoryExists($DIST);
 foreach (['css', 'js', 'img', 'brand'] as $dir) $files->copyDirectory("$PUBLIC/$dir", "$DIST/$dir");
 $files->copy("$PUBLIC/favicon.ico", "$DIST/favicon.ico");   // browsers ask for it at the root even with the SVG icon linked
 
-foreach (['en' => '', 'ar' => 'ar/'] as $locale => $dir) {
+foreach (PL_LOCALES as $locale => $dir) {
     pl_locale($locale);
     $out = $DIST . '/' . rtrim($dir, '/');
     $files->ensureDirectoryExists("$out/products");
     $up = $dir === '' ? '' : '../';            // from a locale's root to the site root
 
     // a page: where it sits inside the locale, so links stay inside the language and assets reach the site root
-    $render = function ($file, $view_name, $data) use ($view, $out, $up, $dir) {
+    $render = function ($file, $view_name, $data) use ($view, $out, $up, $dir, $locale) {
         $depth = substr_count($file, '/');
+        // the page's public address and its other languages (Laravel: url()->current() and a locale-aware route)
+        $listed = !isset($data['siteRoot']) && empty($data['artifact']);
+        if ($listed) {
+            $at = fn ($d) => PL_SITE_URL . $d . ($file === 'index.html' ? '' : $file);
+            $data += ['canonical' => $at($dir), 'alternates' => array_map($at, PL_LOCALES)];
+            // pages that only show this browser's own state are not worth a search engine's visit
+            if (!in_array($file, ['bag.html', 'wishlist.html', 'search.html'])) $GLOBALS['PL_SITEMAP'][$file] = $data['alternates'];
+        }
+        $data += ['ogImage' => PL_SITE_URL . "img/og/site-$locale.jpg"];
         $GLOBALS['PL_BASE'] = isset($data['siteRoot']) ? $data['siteRoot'] . $dir : str_repeat('../', $depth);
         $GLOBALS['PL_ASSET'] = isset($data['siteRoot']) ? $data['siteRoot'] : str_repeat('../', $depth) . $up;
         $GLOBALS['PL_FILE'] = $file;
@@ -227,6 +240,7 @@ foreach (['en' => '', 'ar' => 'ar/'] as $locale => $dir) {
         $name = $product->name . __(', ') . mb_strtolower($product->colour);
         $render("products/{$product->slug}.html", 'products.show', [
             'product' => $product, 'category' => $category, 'more' => $more, 'static' => true,
+            'ogImage' => PL_SITE_URL . "img/og/{$product->slug}-$locale.jpg",
             'title' => __(':name · :brand | Pliette', ['name' => $name, 'brand' => $product->brand]),
             'description' => __(':brand :name. Size :size.', ['brand' => $product->brand, 'name' => $name, 'size' => $product->size . ($product->size_note ? ' (' . $product->size_note . ')' : '')])
                 . ' ' . ($product->grade_name ? $product->grade_name . '. ' : '') . __('One of one at Pliette.'),
@@ -260,4 +274,30 @@ foreach (['en' => '', 'ar' => 'ar/'] as $locale => $dir) {
     // from the site root, not from the missing address. Laravel renders errors/404 itself.
     $render('404.html', 'errors.404', ['siteRoot' => PL_SITE_BASE, 'title' => __('Page not found | Pliette'), 'description' => __('This page does not exist at Pliette.')]);
 }
+// sitemap.xml: every listed page with its language versions; robots.txt points to it.
+// (robots.txt is read only at a domain's root, so under /pliette/ it waits for the shop's own domain.)
+$xml = '<?xml version="1.0" encoding="UTF-8"?>' . "
+" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "
+";
+foreach ($GLOBALS['PL_SITEMAP'] as $alternates) {
+    foreach ($alternates as $href) {
+        $xml .= "  <url>
+    <loc>" . htmlspecialchars($href, ENT_XML1) . "</loc>
+";
+        foreach ($alternates as $lang => $alt) $xml .= '    <xhtml:link rel="alternate" hreflang="' . $lang . '" href="' . htmlspecialchars($alt, ENT_XML1) . "\" />
+";
+        $xml .= "  </url>
+";
+    }
+}
+file_put_contents("$DIST/sitemap.xml", $xml . "</urlset>
+");
+file_put_contents("$DIST/robots.txt", "User-agent: *
+Allow: /
+
+Sitemap: " . PL_SITE_URL . "sitemap.xml
+");
+echo "ok dist/sitemap.xml " . count($GLOBALS['PL_SITEMAP']) * count(PL_LOCALES) . " addresses
+";
+
 pl_locale('en');

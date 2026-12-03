@@ -23,11 +23,27 @@
 <meta name="description" content="{{ $description }}">
 @isset($canonical)
 <link rel="canonical" href="{{ $canonical }}">
+<meta property="og:url" content="{{ $canonical }}">
 @endisset
-<meta property="og:type" content="website">
+@foreach ($alternates ?? [] as $lang => $href)
+<link rel="alternate" hreflang="{{ $lang }}" href="{{ $href }}">
+@endforeach
+@isset($alternates['en'])
+<link rel="alternate" hreflang="x-default" href="{{ $alternates['en'] }}">
+@endisset
+<meta property="og:type" content="{{ $ogType ?? 'website' }}">
 <meta property="og:site_name" content="Pliette">
+<meta property="og:locale" content="{{ $locale === 'ar' ? 'ar_EG' : 'en_GB' }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
+@isset($ogImage)
+{{-- 1200 x 630, drawn by build/make-og.py; a styled image, and labelled as one on the card --}}
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $title }}">
+<meta name="twitter:card" content="summary_large_image">
+@endisset
 <meta name="theme-color" content="#2A0F16">
 <link rel="icon" href="{{ asset('brand/pliette-mark.svg') }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
