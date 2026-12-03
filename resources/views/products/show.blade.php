@@ -109,8 +109,8 @@
           <p class="pd-fit__note">{{ __('A guide from the label and its measurements, not a promise of fit.') }}</p>
         </div>
 
-        {{-- Laravel posts this to the bag. Until the bag exists, the static build ($static) stops it and says so (see the end of the file). --}}
-        <form class="pd-buy" method="post" action="{{ route('bag.add') }}" data-pl-bag>
+        {{-- Laravel posts this to the bag. The static build ($static) keeps the bag in this browser instead (see the end of the file). --}}
+        <form class="pd-buy" method="{{ ($static ?? false) ? 'get' : 'post' }}" action="{{ route('bag.add') }}" data-pl-bag="{{ $p->slug }}">
           {!! csrf_field() !!}
           <input type="hidden" name="product" value="{{ $p->id }}">
           @if ($sold)
@@ -170,7 +170,18 @@
 <script src="{{ asset('js/pliette.js') }}" defer></script>
 <script src="{{ asset('js/fit.js') }}" defer></script>
 @if ($static ?? false)
-{{-- static build only: no bag exists yet, so say so instead of posting --}}
-<script>document.addEventListener('submit',function(e){var f=e.target.closest('[data-pl-bag]');if(!f)return;e.preventDefault();f.querySelector('[data-pl-bag-help]').textContent=plT('The bag is not open yet. Nothing was added.');});</script>
+{{-- static build only: the bag lives in this browser (pliette.js), so add the piece there instead of posting --}}
+<script>
+document.addEventListener('submit', function (e) {
+  var f = e.target.closest('[data-pl-bag]');
+  if (!f || !window.plBag) return;
+  e.preventDefault();
+  var slug = f.getAttribute('data-pl-bag'), bag = plBag.get(), help = f.querySelector('[data-pl-bag-help]');
+  if (bag.indexOf(slug) > -1) { help.textContent = plT('Already in your bag.'); return; }
+  bag.push(slug); plBag.set(bag);
+  plDone(f.querySelector('[type="submit"]'));
+  help.textContent = plT('Added to your bag. It is not held for you: checkout is not open yet.');
+});
+</script>
 @endif
 @endpush

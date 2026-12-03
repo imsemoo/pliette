@@ -32,13 +32,15 @@ $DIST = $ROOT . '/dist';
 const PL_ROUTES = [
     'home' => '#top', 'shop' => 'shop.html', 'products.show' => '#top', 'categories.index' => '#categories', 'categories.show' => '#categories',
     'edits.index' => '#edits', 'edits.show' => '#edits', 'one-of-one' => '#one', 'gift' => '#gift',
-    'story' => '#story', 'help.condition' => 'help.html#condition', 'help.size' => 'help.html#sizing', 'help.shipping' => '#trust',
-    'help.exchanges' => 'help.html#exchanges', 'contact' => '#top', 'search' => 'search.html',
-    'wishlist' => 'wishlist.html', 'bag' => '#top', 'bag.add' => '#top', 'newsletter.store' => '#newsletter',
+    'story' => 'story.html', 'help.condition' => 'help.html#condition', 'help.size' => 'help.html#sizing', 'help.shipping' => '#trust',
+    'help.exchanges' => 'help.html#exchanges', 'contact' => 'contact.html', 'search' => 'search.html',
+    'wishlist' => 'wishlist.html', 'bag' => 'bag.html', 'bag.add' => 'bag.html', 'bag.remove' => 'bag.html', 'newsletter.store' => '#newsletter',
 ];
 // Relative paths: PL_BASE reaches the language's root (links stay in the language), PL_ASSET the site root
 // (assets are shared). PL_FILE is the page's own path inside its language, for the language switch.
 $GLOBALS['PL_BASE'] = ''; $GLOBALS['PL_ASSET'] = ''; $GLOBALS['PL_FILE'] = 'index.html';
+// where the built site is served from (GitHub Pages: /pliette/; a local server at the root: PL_SITE_BASE=/)
+define('PL_SITE_BASE', rtrim(getenv('PL_SITE_BASE') ?: '/pliette', '/') . '/');
 function route($name, $parameters = [], $absolute = true)
 {
     $base = $GLOBALS['PL_BASE'];
@@ -132,8 +134,8 @@ foreach (['en' => '', 'ar' => 'ar/'] as $locale => $dir) {
     // a page: where it sits inside the locale, so links stay inside the language and assets reach the site root
     $render = function ($file, $view_name, $data) use ($view, $out, $up, $dir) {
         $depth = substr_count($file, '/');
-        $GLOBALS['PL_BASE'] = str_repeat('../', $depth);
-        $GLOBALS['PL_ASSET'] = str_repeat('../', $depth) . $up;
+        $GLOBALS['PL_BASE'] = isset($data['siteRoot']) ? $data['siteRoot'] . $dir : str_repeat('../', $depth);
+        $GLOBALS['PL_ASSET'] = isset($data['siteRoot']) ? $data['siteRoot'] : str_repeat('../', $depth) . $up;
         $GLOBALS['PL_FILE'] = $file;
         $GLOBALS['PL_PAGE'] = $file === 'index.html' || $file === 'preview.html' ? 'home' : $file;
         $html = $view->make($view_name, $data)->render();
@@ -246,8 +248,16 @@ foreach (['en' => '', 'ar' => 'ar/'] as $locale => $dir) {
         'search.html' => ['search.index', ['title' => __('Search | Pliette'), 'description' => __('Search every piece at Pliette by brand, piece, colour or fabric.')]],
         'help.html' => ['help.index', ['grades' => $grades, 'title' => __('Condition, sizing and exchanges | Pliette'), 'description' => __('How Pliette grades condition, gives sizes and handles exchanges.')]],
     ];
+    $pages += [
+        'story.html' => ['story.index', ['grades' => $grades, 'title' => __('How we choose | Pliette'), 'description' => __('How a piece reaches Pliette: found, checked seam by seam, graded, photographed as it is and listed once.')]],
+        'contact.html' => ['contact.index', ['title' => __('Contact | Pliette'), 'description' => __('Ask Pliette about a piece, a size or an order.')]],
+        'bag.html' => ['bag.index', ['title' => __('Your bag | Pliette'), 'description' => __('The pieces in your bag at Pliette, kept in this browser.')]],
+    ];
     foreach ($pages as $file => [$name, $data]) {
         $render($file, $name, $data + ['products' => $products->sortByDesc('id')->values(), 'static' => true]);
     }
+    // the not-found page. A static host serves it at whatever address was asked for, so its links start
+    // from the site root, not from the missing address. Laravel renders errors/404 itself.
+    $render('404.html', 'errors.404', ['siteRoot' => PL_SITE_BASE, 'title' => __('Page not found | Pliette'), 'description' => __('This page does not exist at Pliette.')]);
 }
 pl_locale('en');

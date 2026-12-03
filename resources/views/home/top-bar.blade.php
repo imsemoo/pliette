@@ -14,7 +14,7 @@
       <div class="pl-nav__actions">
         <a class="pl-icon-btn" href="{{ route('search') }}" aria-label="{{ __('Search') }}"><x-pl.icon name="search" /></a>
         <a class="pl-icon-btn" href="{{ route('wishlist') }}" aria-label="{{ __('Wishlist') }}" data-pl-saved-link><x-pl.icon name="wishlist" /><span class="pl-count" data-pl-saved-count hidden></span></a>
-        <a class="pl-icon-btn" href="{{ route('bag') }}" aria-label="{{ __('Bag') }}"><x-pl.icon name="bag" /></a>
+        <a class="pl-icon-btn" href="{{ route('bag') }}" aria-label="{{ __('Bag') }}" data-pl-bag-link><x-pl.icon name="bag" /><span class="pl-count" data-pl-bag-count hidden></span></a>
         <button class="pl-icon-btn pl-nav__toggle" type="button" data-pl-menu-button aria-expanded="false" aria-controls="menu" aria-label="{{ __('Open menu') }}" data-label-open="{{ __('Open menu') }}" data-label-close="{{ __('Close menu') }}"><x-pl.icon name="menu" /></button>
       </div>
       <ul class="pl-menu" id="menu">

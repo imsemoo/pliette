@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var T = window.plT || function (k, r) { for (var x in r || {}) k = k.split(':' + x).join(r[x]); return k; };
+  var N = window.plN || function (k, n) { var p = k.replace(/\{\d+\}|\[\d+,\s*(\d+|\*)\]/g, '').split('|'); return (n === 1 ? p[0] : p[p.length - 1]).trim().split(':count').join(n); };
 
   // Saved pieces: hearts with data-pl-save are remembered in this browser only (no account yet).
   var SAVED = 'pl-saved', saved = [];
@@ -124,6 +125,20 @@
       if (!go) e.preventDefault();
     });
   });
+
+  // Bag, static build: the slugs of the pieces added on their pages, kept in this browser. Nothing is held.
+  var BAG = 'pl-bag';
+  window.plBag = {
+    get: function () { try { var b = JSON.parse(localStorage.getItem(BAG) || '[]'); return Array.isArray(b) ? b : []; } catch (e) { return []; } },
+    set: function (list) { try { localStorage.setItem(BAG, JSON.stringify(list)); } catch (e) {} window.plBag.count(); },
+    count: function () {
+      var n = window.plBag.get().length;
+      document.querySelectorAll('[data-pl-bag-count]').forEach(function (c) { c.textContent = n; c.hidden = n === 0; });
+      document.querySelectorAll('[data-pl-bag-link]').forEach(function (a) { a.setAttribute('aria-label', n ? N('{1} Bag, 1 piece|[2,*] Bag, :count pieces', n) : T('Bag')); });
+    }
+  };
+  window.plBag.count();
+  window.addEventListener('storage', function (e) { if (e.key === BAG) window.plBag.count(); });
 
   // Swap button: shows its "done" label for a moment when the page calls plDone(button).
   window.plDone = function (btn, ms) {
